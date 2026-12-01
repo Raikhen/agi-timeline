@@ -377,6 +377,8 @@ export interface Scene {
   plates: ScenePlate[];
   leaders: SceneLeader[];
   axisY: number;
+  /** Cloud: how far the portraits had to shrink to pack (1 = not at all). */
+  scale: number;
 }
 
 export type PhotoMode = "off" | "plates" | "strip" | "medals" | "dots";
@@ -401,6 +403,8 @@ export interface SceneOpts {
   lines?: LineStyle;
   /** Lab: "hover" places no static labels at all — titles show on hover. */
   labels?: "auto" | "hover";
+  /** Cloud: fixed size factor for the portraits (default: from stage area). */
+  fit?: number;
   selectedSlug: string | null;
   measureUi: (text: string, px: number, weight: number) => number;
   measureMono: (text: string, px: number) => number;
@@ -601,6 +605,7 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   }
 
   const leaders: SceneLeader[] = [];
+  let packScale = 1;
   const eligible = (m: SceneMarker) =>
     m.ev.importance >= o.tier || m.ev.slug === o.selectedSlug;
 
@@ -611,7 +616,8 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   if (dots) {
     // Textless: every marker is sized by importance (radius linear in the
     // score), shrunk a little on small stages so the cloud still fits.
-    const fit = clamp(Math.sqrt((o.w * half * 2) / 820000), 0.62, 1.15);
+    const fit =
+      o.fit ?? clamp(Math.sqrt((o.w * half * 2) / 820000), 0.62, 1.15);
     for (const m of markers) {
       if (textless) {
         m.r = (CLOUD_R[m.ev.importance] ?? 12) * fit;
@@ -674,6 +680,7 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
         if (cell) cell.push(m);
         else grid.set(c, [m]);
       }
+      packScale = k;
       if (misses === 0 || !textless) break;
     }
   }
@@ -1031,7 +1038,7 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     }
   }
 
-  return { markers, labels, plates, leaders, axisY };
+  return { markers, labels, plates, leaders, axisY, scale: packScale };
 }
 
 /* ------------------------------------------------------------ lab config

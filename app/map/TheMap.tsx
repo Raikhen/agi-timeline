@@ -35,6 +35,7 @@ import {
   easeOutQuart,
   eraSpans,
   hoverVine,
+  type SceneMarker,
   CAT_GLYPH,
   eventYear,
   labQuery,
@@ -60,6 +61,8 @@ const ERA_STRIP_H = 26;
 
 /** Seconds for the playhead to cross the whole record. */
 const INTRO_SECS = 5;
+/** Vertical layout: left gutter that holds the year ticks. */
+const V_GUTTER = 38;
 /** Log/linear switch: how long the glide lasts (matches map.css). */
 const MORPH_MS = 800;
 
@@ -121,6 +124,15 @@ export default function TheMap({
 
   const dimsRef = useRef(dims);
   dimsRef.current = dims;
+  // Narrow screens get a different instrument: time runs down the page and
+  // the browser's own scrolling moves through it (no pan, zoom or pinch).
+  const vertical = dims.w > 0 && dims.w < 720;
+  const verticalRef = useRef(vertical);
+  verticalRef.current = vertical;
+  const vScrollRef = useRef<HTMLDivElement>(null);
+  const vWorldRef = useRef<HTMLDivElement>(null);
+  const vEraRef = useRef<HTMLDivElement>(null);
+  const vTodayRef = useRef<HTMLButtonElement>(null);
   const viewRef = useRef(view);
   viewRef.current = view;
   const modeRef = useRef(mode);
@@ -392,6 +404,7 @@ export default function TheMap({
 
   const onStagePointerDown = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (verticalRef.current) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       stopAnim();
       endMorph();
@@ -479,6 +492,7 @@ export default function TheMap({
     const el = stageRef.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
+      if (verticalRef.current) return; // native scroll
       e.preventDefault();
       stopAnim();
       endMorph();
@@ -505,6 +519,7 @@ export default function TheMap({
 
   const onStageDoubleClick = useCallback(
     (e: ReactMouseEvent<HTMLDivElement>) => {
+      if (verticalRef.current) return;
       const rect = stageRef.current!.getBoundingClientRect();
       const px = e.clientX - rect.left;
       const v = viewRef.current;
@@ -628,7 +643,7 @@ export default function TheMap({
   // Crosshair + date readout + marker hover: direct DOM writes, no re-render.
   const onStagePointerMove = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || verticalRef.current) return;
       const stage = stageRef.current;
       const cross = crossRef.current;
       const readout = readoutRef.current;
@@ -745,7 +760,96 @@ export default function TheMap({
         ? Math.min(baseTier, 4)
         : baseTier;
 
+  // Vertical: the world is as long as it needs to be for every portrait to
+  // sit at full size — grow it until nothing has to shrink.
+  const vScene = useMemo(() => {
+    if (!vertical || dims.h <= 0) return null;
+    let L = Math.max(2400, dims.h * 3);
+    let sc = null as ReturnType<typeof layoutScene> | null;
+    for (let i = 0; i < 9; i++) {
+      sc = layoutScene(filtered, {
+        mode,
+        s: L,
+        w: dims.h,
+        h: dims.w,
+        axisH: V_GUTTER,
+        tier: 1,
+        photos: "dots",
+        lines: "vine",
+        labels: "hover",
+        fit: 1,
+        selectedSlug: null,
+        measureUi: measure.ui,
+        measureMono: measure.mono,
+      });
+      if (sc.scale >= 0.89) break; // one notch of shrink is fine
+      L *= 1.3;
+    }
+    return sc && { scene: sc, L: Math.round(L) };
+  }, [vertical, filtered, mode, dims, measure]);
+  const vSceneRef = useRef(vScene);
+  vSceneRef.current = vScene;
+  const vTerrain = useMemo(
+    () =>
+      vScene && lab.terrain
+        ? terrainLayers(filtered, {
+            mode,
+            s: vScene.L,
+            viewO: 0,
+            w: vScene.L,
+            axisY: vScene.scene.axisY,
+            maxH: Math.max(90, dims.w - V_GUTTER - 28),
+          })
+        : null,
+    [vScene, lab, filtered, mode, dims.w],
+  );
+  const vTicks = useMemo(
+    () => (vScene ? genTicks(0, 1, vScene.L, mode) : []),
+    [vScene, mode],
+  );
+  const vEras = useMemo(() => (vertical ? eraSpans(mode) : []), [vertical, mode]);
+
+  // The era under the reader's eye rides in a pill at the top; a "Today"
+  // button jumps to the end until you're there.
+  const syncVScroll = useCallback(() => {
+    const sc = vScrollRef.current;
+    const vs = vSceneRef.current;
+    if (!sc || !vs) return;
+    const u = (sc.scrollTop + sc.clientHeight * 0.35) / vs.L;
+    const era = eraSpans(modeRef.current).find((e) => u < e.u1);
+    if (vEraRef.current && era) vEraRef.current.textContent = era.name;
+    const atEnd = sc.scrollTop + sc.clientHeight > vs.L - 240;
+    vTodayRef.current?.toggleAttribute("data-hidden", atEnd);
+  }, []);
+  useEffect(() => {
+    syncVScroll();
+  }, [vScene, syncVScroll]);
+
+  const onVClick = useCallback((e: ReactMouseEvent<HTMLDivElement>) => {
+    const world = vWorldRef.current;
+    const vs = vSceneRef.current;
+    if (!world || !vs) return;
+    const r = world.getBoundingClientRect();
+    const cx = e.clientX - r.left;
+    const cy = e.clientY - r.top;
+    const pu = playURef.current;
+    let best: string | null = null;
+    let bestD = Infinity;
+    // transposed: a marker's x runs down the page, its y across it
+    for (const m of vs.scene.markers) {
+      if (pu !== null && m.u > pu) continue;
+      const thr = Math.max(22, m.r + 8);
+      const d = (m.y - cx) ** 2 + (m.x - cy) ** 2;
+      if (d <= thr * thr && d < bestD) {
+        bestD = d;
+        best = m.ev.slug;
+      }
+    }
+    if (best) setSelected(best);
+  }, []);
+
   const scene = useMemo(() => {
+    if (vertical) return null;
     if (dims.w <= 0 || dims.h <= 0) return null;
     return layoutScene(filtered, {
       mode,
@@ -761,7 +865,7 @@ export default function TheMap({
       measureUi: measure.ui,
       measureMono: measure.mono,
     });
-  }, [filtered, mode, s, dims, tier, selected, measure, lab, AXIS_H]);
+  }, [vertical, filtered, mode, s, dims, tier, selected, measure, lab, AXIS_H]);
   sceneRef.current = scene;
   // Zooming repacks the cloud: keep the vine on its portrait.
   useEffect(() => {
@@ -886,6 +990,67 @@ export default function TheMap({
   const allCatsOn = cats.length === CATEGORIES.length;
 
   /* ------------------------------------------------------------ render */
+
+  const cloud = textless || vertical;
+  const markEl = (m: SceneMarker, left: number, top: number, below: boolean) => (
+                <button
+                  key={m.ev.slug}
+                  className="tm-mark"
+                  data-slug={m.ev.slug}
+                  data-imp={m.ev.importance}
+                  data-future={future(m.u)}
+                  data-photo={m.photo || undefined}
+                  data-kind={(m.photo && m.ev.image?.kind) || undefined}
+                  data-sel={selected === m.ev.slug || undefined}
+                  style={
+                    {
+                      left,
+                      top,
+                      "--c": `var(--tm-cat-${m.ev.category})`,
+                      "--r": `${m.r * 2}px`,
+                    } as CSSProperties
+                  }
+                  onClick={() => guardedSelect(m.ev.slug)}
+                  onFocus={() => {
+                    ensureVisible(m.u);
+                    if (textless) applyHover(m.ev.slug);
+                  }}
+                  onBlur={textless ? () => applyHover(null) : undefined}
+                  aria-label={`${m.ev.title} — ${fmtEventDate(m.ev)} — ${CAT_LABEL[m.ev.category]}, importance ${m.ev.importance} of 5`}
+                >
+                  <span className="tm-dot" aria-hidden>
+                    {m.photo && m.ev.image && (
+                      <img
+                        src={thumbUrl(m.ev.image.url, m.r > 30 ? 250 : 120)}
+                        alt=""
+                        decoding="async"
+                        draggable={false}
+                        style={{
+                          objectPosition: m.ev.image.focus ?? "50% 25%",
+                        }}
+                      />
+                    )}
+                    {cloud && !m.photo && lab.fallback === "glyph" && (
+                      <svg className="tm-fb" viewBox="0 0 24 24">
+                        <path d={CAT_GLYPH[m.ev.category]} />
+                      </svg>
+                    )}
+                    {cloud && !m.photo && lab.fallback === "year" && (
+                      <span className="tm-fb">
+                        ’{eventYear(m.ev).slice(-2)}
+                      </span>
+                    )}
+                  </span>
+                  <span
+                    className={`tm-hover${below ? " below" : ""}`}
+                    aria-hidden
+                  >
+                    <b>{m.ev.title}</b>
+                    <i>{fmtEventDate(m.ev)}</i>
+                  </span>
+                </button>
+  );
+
 
   return (
     <div className="tm-root" ref={rootRef} onKeyDown={onKeyDown}>
@@ -1066,7 +1231,8 @@ export default function TheMap({
         className="tm-stage"
         inert={!!selectedEv}
         data-motion={lab.motion || undefined}
-        data-textless={lab.labels === "hover" || undefined}
+        data-textless={cloud || undefined}
+        data-vertical={vertical || undefined}
         data-fallback={lab.fallback}
         data-playing={playing || undefined}
         ref={stageRef}
@@ -1086,6 +1252,92 @@ export default function TheMap({
         }}
       >
         <div className="tm-ruler" aria-hidden />
+
+        {vertical && vScene && (
+          <>
+            <div
+              className="tm-vscroll"
+              ref={vScrollRef}
+              onScroll={syncVScroll}
+              onClick={onVClick}
+            >
+              <div
+                className="tm-vworld"
+                ref={vWorldRef}
+                style={{ height: vScene.L }}
+              >
+                {vTerrain && (
+                  <svg
+                    className="tm-terrain"
+                    width={dims.w}
+                    height={vScene.L}
+                    aria-hidden
+                    style={
+                      playU !== null
+                        ? { clipPath: `inset(0 0 ${Math.max(0, (1 - playU) * vScene.L)}px 0)` }
+                        : undefined
+                    }
+                  >
+                    {/* computed along x; mirrored onto the page's y */}
+                    <g transform="matrix(0 1 1 0 0 0)">
+                      {vTerrain.map((l) => (
+                        <path
+                          key={l.cat}
+                          d={l.d}
+                          style={{ "--c": `var(--tm-cat-${l.cat})` } as CSSProperties}
+                        />
+                      ))}
+                    </g>
+                  </svg>
+                )}
+                <div
+                  className="tm-vaxis"
+                  style={{ left: vScene.scene.axisY }}
+                  aria-hidden
+                />
+                {vEras.slice(1).map((e) => (
+                  <div
+                    key={e.from}
+                    className="tm-vera-line"
+                    style={{ top: e.u0 * vScene.L }}
+                    aria-hidden
+                  />
+                ))}
+                {vTicks.map((t) => (
+                  <span
+                    key={t.u}
+                    className="tm-vtick"
+                    data-major={t.major || undefined}
+                    style={{ top: t.u * vScene.L }}
+                  >
+                    {t.label}
+                  </span>
+                ))}
+                {vScene.scene.markers.map((m) => markEl(m, m.y, m.x, false))}
+              </div>
+            </div>
+            <div className="tm-vera" ref={vEraRef} aria-hidden />
+            <button
+              className="tm-vtoday"
+              ref={vTodayRef}
+              onClick={() =>
+                vScrollRef.current?.scrollTo({
+                  top: vScene.L,
+                  behavior: "smooth",
+                })
+              }
+            >
+              Today ↓
+            </button>
+            {filtered.length === 0 && (
+              <div className="tm-empty">
+                <div>
+                  <p>Nothing charted here</p>
+                </div>
+              </div>
+            )}
+          </>
+        )}
 
         {scene && (
           <>
@@ -1234,64 +1486,9 @@ export default function TheMap({
               ))}
 
               {/* markers */}
-              {scene.markers.map((m) => (
-                <button
-                  key={m.ev.slug}
-                  className="tm-mark"
-                  data-slug={m.ev.slug}
-                  data-imp={m.ev.importance}
-                  data-future={future(m.u)}
-                  data-photo={m.photo || undefined}
-                  data-kind={(m.photo && m.ev.image?.kind) || undefined}
-                  data-sel={selected === m.ev.slug || undefined}
-                  style={
-                    {
-                      left: m.x,
-                      top: m.y,
-                      "--c": `var(--tm-cat-${m.ev.category})`,
-                      "--r": `${m.r * 2}px`,
-                    } as CSSProperties
-                  }
-                  onClick={() => guardedSelect(m.ev.slug)}
-                  onFocus={() => {
-                    ensureVisible(m.u);
-                    if (textless) applyHover(m.ev.slug);
-                  }}
-                  onBlur={textless ? () => applyHover(null) : undefined}
-                  aria-label={`${m.ev.title} — ${fmtEventDate(m.ev)} — ${CAT_LABEL[m.ev.category]}, importance ${m.ev.importance} of 5`}
-                >
-                  <span className="tm-dot" aria-hidden>
-                    {m.photo && m.ev.image && (
-                      <img
-                        src={thumbUrl(m.ev.image.url, m.r > 30 ? 250 : 120)}
-                        alt=""
-                        decoding="async"
-                        draggable={false}
-                        style={{
-                          objectPosition: m.ev.image.focus ?? "50% 25%",
-                        }}
-                      />
-                    )}
-                    {textless && !m.photo && lab.fallback === "glyph" && (
-                      <svg className="tm-fb" viewBox="0 0 24 24">
-                        <path d={CAT_GLYPH[m.ev.category]} />
-                      </svg>
-                    )}
-                    {textless && !m.photo && lab.fallback === "year" && (
-                      <span className="tm-fb">
-                        ’{eventYear(m.ev).slice(-2)}
-                      </span>
-                    )}
-                  </span>
-                  <span
-                    className={`tm-hover${m.y <= scene.axisY ? " below" : ""}`}
-                    aria-hidden
-                  >
-                    <b>{m.ev.title}</b>
-                    <i>{fmtEventDate(m.ev)}</i>
-                  </span>
-                </button>
-              ))}
+              {scene.markers.map((m) =>
+                markEl(m, m.x, m.y, m.y <= scene.axisY),
+              )}
 
               {/* cloud hover vine: above the other portraits, beneath the
                   hovered one and its title chip */}
@@ -1384,6 +1581,7 @@ export default function TheMap({
       </div>
 
       {/* ---- minimap ---- */}
+      {!vertical && (
       <Minimap
         filtered={filtered}
         view={view}
@@ -1395,6 +1593,7 @@ export default function TheMap({
           setView((v) => clampView(o, v.z));
         }}
       />
+      )}
 
       {/* ---- an open event takes over: the map greys out behind it and a
           click anywhere outside the panel closes it ---- */}

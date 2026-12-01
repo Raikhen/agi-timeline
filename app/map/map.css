@@ -2205,3 +2205,152 @@ span.tm-fb {
   pointer-events: auto;
   cursor: pointer;
 }
+
+/* ================================================== vertical (narrow screens)
+   Time runs down the page; the browser scrolls it. Positions come from the
+   same layout, transposed: a marker's x is its `top`, its y its `left`. */
+.tm-stage[data-vertical] {
+  cursor: default;
+  touch-action: pan-y;
+}
+.tm-vscroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.tm-vworld {
+  position: relative;
+  width: 100%;
+}
+.tm-vworld .tm-terrain {
+  inset: 0 auto auto 0;
+}
+.tm-vaxis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--tm-ink);
+  opacity: 0.45;
+}
+.tm-vtick {
+  position: absolute;
+  left: 6px;
+  translate: 0 -50%;
+  font-family: var(--tm-font-m);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--tm-ink-faint);
+  z-index: 3;
+}
+.tm-vtick[data-major] {
+  color: var(--tm-ink);
+  font-weight: 500;
+}
+.tm-vera-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--tm-hair-strong);
+}
+/* current era, pinned to the top of the stage */
+.tm-vera {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 28;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: color-mix(in oklch, var(--tm-bg) 88%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px var(--tm-hair-strong);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tm-vera:empty {
+  display: none;
+}
+.tm-root .tm-vtoday {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  z-index: 28;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--tm-ink);
+  color: var(--tm-bg);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, translate 0.2s;
+}
+.tm-vtoday[data-hidden] {
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  /* header: wordmark and categories on top; importance and scale below */
+  .tm-bar {
+    padding: 10px 12px 9px;
+    row-gap: 9px;
+  }
+  .tm-bar::after {
+    content: "";
+    order: 4;
+    flex-basis: 100%;
+    height: 0;
+    margin-top: -9px;
+  }
+  .tm-wordmark b {
+    font-size: 16px;
+  }
+  .tm-imp {
+    order: 5;
+    margin-right: auto;
+  }
+  .tm-imp-cap {
+    display: inline;
+  }
+  .tm-scale {
+    order: 6;
+  }
+  .tm-zoom {
+    display: none;
+  }
+  .tm-imp-steps button {
+    width: 30px;
+  }
+  /* an open event is a tall sheet */
+  .tm-panel {
+    height: 88%;
+  }
+}
+.tm-catpop {
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 720px) {
+  .tm-imp {
+    gap: 7px;
+  }
+  .tm-imp-cap {
+    font-size: 9px;
+    letter-spacing: 0.07em;
+  }
+  .tm-imp-steps button {
+    width: 28px;
+  }
+  .tm-scale button {
+    padding-inline: 9px;
+  }
+}
