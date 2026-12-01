@@ -2,7 +2,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LAB_PRESETS, labQuery } from "../map/lib";
+import { LAB_ARCHIVE, LAB_PRESETS, labQuery } from "../map/lib";
 
 export const metadata: Metadata = { title: "Lab — AGI Trajectory" };
 
@@ -21,12 +21,12 @@ export default function LabPage() {
         AGI Trajectory — lab
       </h1>
       <p style={{ opacity: 0.7, margin: "6px 0 32px", fontSize: 14 }}>
-        Visual experiments on the map. Each version is only a set of URL
-        parameters, so any combination is a link; the bar under the map&apos;s
-        controls switches between them live.
+        Two live versions of the map, River and Cloud, then the retired
+        experiments. Each is only a set of URL parameters, so any combination
+        is still a link.
       </p>
       <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
-        {LAB_PRESETS.map((p) => {
+        {[...LAB_PRESETS, ...LAB_ARCHIVE].map((p, n) => {
           const qs = new URLSearchParams(labQuery(p.cfg)).toString();
           const href = qs ? `/?${qs}` : "/";
           return (
@@ -44,6 +44,11 @@ export default function LabPage() {
                 {p.id}
               </span>
               <div>
+                {n === LAB_PRESETS.length && (
+                  <p style={{ margin: "0 0 10px", fontSize: 12, opacity: 0.55, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                    Archived
+                  </p>
+                )}
                 <Link href={href} style={{ fontWeight: 600, textDecoration: "underline" }}>
                   {p.name}
                 </Link>

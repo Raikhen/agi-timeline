@@ -424,6 +424,8 @@ const HOOK: Record<LineStyle, number> = {
 };
 /** Lab "dots": radius of a marker drawn as a photograph. */
 const PHOTO_R: Record<number, number> = { 1: 8, 2: 9, 3: 12, 4: 16, 5: 22 };
+/** Cloud (textless dots): radius by importance — area grows ~2.5x a step. */
+const CLOUD_R: Record<number, number> = { 1: 5, 2: 8, 3: 12, 4: 19, 5: 32 };
 const MEDAL_ROWS = 3; // label rows a medallion spans
 
 interface Interval {
@@ -612,7 +614,7 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     const fit = clamp(Math.sqrt((o.w * half * 2) / 820000), 0.62, 1.15);
     for (const m of markers) {
       if (textless) {
-        m.r = (3.6 * m.ev.importance + 4) * fit;
+        m.r = (CLOUD_R[m.ev.importance] ?? 12) * fit;
         m.photo = m.ev.image != null;
       } else if (m.ev.image != null && eligible(m)) {
         m.r = PHOTO_R[m.ev.importance] ?? 12;
@@ -623,10 +625,10 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     // notch and pack again rather than let circles pile up on the axis.
     const base = markers.map((m) => m.r);
     const order = [...markers].sort((a, b) => b.r - a.r || a.x - b.x);
-    const CELL = 64;
+    const CELL = 96; // > two radii + pad, so neighbours are one cell away
     const STEP = 4;
     const pad = textless ? 4.5 : 2.5;
-    for (let attempt = 0, k = 1; attempt < 6; attempt++, k *= 0.9) {
+    for (let attempt = 0, k = 1; attempt < 8; attempt++, k *= 0.9) {
       if (attempt > 0) markers.forEach((m, i) => (m.r = base[i] * k));
       // Placed circles, bucketed by x so each test only sees its neighbours.
       const grid = new Map<number, SceneMarker[]>();
@@ -885,7 +887,7 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
         yearW,
       );
       medal = { image: m.ev.image, d, lines };
-      w = d + 9 + textW + 4;
+      w = d + 9 + textW + 16;
       span = MEDAL_ROWS;
     } else {
       let titleW = o.measureUi(title, fontPx, fontWt);
@@ -896,7 +898,7 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
         title = `${title.replace(/…$/, "").slice(0, Math.floor(title.length * ratio) - 1).trimEnd()}…`;
         titleW = o.measureUi(title, fontPx, fontWt);
       }
-      w = titleW + 7 + yearW + 12;
+      w = titleW + 7 + yearW + 14;
     }
 
     // Horizontal placements to try, in order: [left edge, direction].
@@ -1114,9 +1116,13 @@ export const LAB_PRESETS: LabPreset[] = [
     id: "C",
     name: "Cloud",
     blurb:
-      "Experiment: every dot is a portrait sized by importance, packed into a cloud around the axis. No text until you hover.",
+      "Every dot is a portrait sized by importance, packed into a cloud around the axis. No text until you hover, when a vine grows out to the title.",
     cfg: { ...LAB_DEFAULT, photos: "dots", labels: "hover" },
   },
+];
+
+/** Retired experiments: off the map's bar, still reachable by URL. */
+export const LAB_ARCHIVE: LabPreset[] = [
   {
     id: "c",
     name: "Cloud, no terrain",
@@ -1129,6 +1135,18 @@ export const LAB_PRESETS: LabPreset[] = [
     blurb:
       "Landmark events become photo dots on the line, with text labels; more appear as you zoom.",
     cfg: { ...LAB_DEFAULT, photos: "dots" },
+  },
+  {
+    id: "S",
+    name: "Strip",
+    blurb: "A row of photographs along the top, tied to their events by S-curves.",
+    cfg: { ...LAB_DEFAULT, photos: "strip", lines: "curve" },
+  },
+  {
+    id: "P",
+    name: "Plates",
+    blurb: "Framed photographs along both edges on straight leaders.",
+    cfg: { ...LAB_DEFAULT, photos: "plates", lines: "straight" },
   },
   {
     id: "1",
@@ -1149,6 +1167,12 @@ export const LAB_PRESETS: LabPreset[] = [
     cfg: { ...LAB_DEFAULT, lines: "arc" },
   },
   {
+    id: "B",
+    name: "Era bands",
+    blurb: "Eras tint and divide the whole stage instead of sitting in a strip.",
+    cfg: { ...LAB_DEFAULT, eras: "bands" },
+  },
+  {
     id: "0",
     name: "Plain",
     blurb: "The map as it is on main: no pictures, straight leaders, no terrain.",
@@ -1162,6 +1186,31 @@ export const LAB_PRESETS: LabPreset[] = [
     },
   },
 ];
+
+/**
+ * Cloud hover: a vine from a marker out to a title chip. Rises (or drops,
+ * when there's no headroom) and leans toward the middle of the viewport.
+ * The chip is anchored by the corner nearest the marker, so its size never
+ * needs measuring.
+ */
+export function hoverVine(
+  m: { x: number; y: number; r: number },
+  o: { screenX: number; w: number; top: number },
+): { d: string; x: number; y: number; dir: 1 | -1; up: boolean } {
+  const dir: 1 | -1 = o.screenX > o.w * 0.5 ? -1 : 1;
+  const rr = m.r * 1.12 + 2; // the hovered dot is scaled up
+  const rise = 46 + m.r * 0.35;
+  const up = m.y - rr - rise - 70 > o.top;
+  const ex = m.x + dir * (m.r * 0.7 + 38);
+  const ey = up ? m.y - rr - rise : m.y + rr + rise;
+  return {
+    d: curveS(m.x, up ? m.y - rr : m.y + rr, ex, ey),
+    x: ex - dir * 14,
+    y: ey,
+    dir,
+    up,
+  };
+}
 
 /* -------------------------------------------------------------- terrain
  *
@@ -1264,7 +1313,10 @@ export function eraSpans(mode: ScaleMode): Array<Era & { u0: number; u1: number 
  * width in the file name and only serve a fixed set of sizes; other hosts
  * are returned unchanged.
  */
-export function thumbUrl(url: string, width: 250 | 330 | 500 | 960): string {
+export function thumbUrl(
+  url: string,
+  width: 120 | 250 | 330 | 500 | 960,
+): string {
   if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(url)) return url;
   return url.replace(/\/\d+px-([^/?]+)(\?.*)?$/, `/${width}px-$1`);
 }

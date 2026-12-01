@@ -30,6 +30,7 @@ import {
   easeOutQuart,
   eraSpans,
   LAB_PRESETS,
+  hoverVine,
   labQuery,
   type LabConfig,
   fmtCursorDate,
@@ -127,6 +128,8 @@ export default function TheMap({
   const animRef = useRef<number | null>(null);
   const sceneRef = useRef<ReturnType<typeof layoutScene> | null>(null);
   const hoverSlugRef = useRef<string | null>(null);
+  const vineRef = useRef<SVGGElement>(null);
+  const vineLblRef = useRef<HTMLDivElement>(null);
 
   /* --------------------------------------------------- layout plumbing */
 
@@ -493,10 +496,70 @@ export default function TheMap({
     return best;
   }, []);
 
+  // Cloud: the hovered portrait's title hangs off a vine that grows out of
+  // it. One path pair + one chip, written directly — no re-render.
+  const textless = lab.labels === "hover";
+  const placeVine = useCallback(
+    (slug: string | null, animate: boolean) => {
+      const g = vineRef.current;
+      const lbl = vineLblRef.current;
+      if (!g || !lbl) return;
+      const m =
+        slug && textless
+          ? sceneRef.current?.markers.find((k) => k.ev.slug === slug)
+          : undefined;
+      if (!m) {
+        g.style.display = "none";
+        lbl.style.display = "none";
+        return;
+      }
+      const v = viewRef.current;
+      const W = dimsRef.current.w || 1;
+      const geo = hoverVine(m, {
+        screenX: m.x - v.o * Math.max(1, v.z * W),
+        w: W,
+        top: AXIS_H,
+      });
+      const c = `var(--tm-cat-${m.ev.category})`;
+      g.style.display = "";
+      g.style.setProperty("--c", c);
+      const paths = g.querySelectorAll("path");
+      paths.forEach((p) => p.setAttribute("d", geo.d));
+      lbl.style.display = "flex";
+      lbl.style.setProperty("--c", c);
+      lbl.style.left = `${geo.x}px`;
+      lbl.style.top = `${geo.y}px`;
+      lbl.style.transform = `translate(${geo.dir === 1 ? "0" : "-100%"}, ${geo.up ? "-100%" : "0"})`;
+      lbl.dataset.up = String(geo.up);
+      lbl.children[0].textContent = m.ev.title;
+      lbl.children[1].textContent = fmtEventDate(m.ev);
+      if (
+        animate &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        paths.forEach((p) =>
+          p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
+            duration: 260,
+            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+          }),
+        );
+        lbl.animate(
+          [
+            { opacity: 0, translate: `0 ${geo.up ? 6 : -6}px` },
+            { opacity: 1, translate: "0 0" },
+          ],
+          { duration: 200, delay: 150, easing: "ease-out", fill: "backwards" },
+        );
+      }
+    },
+    [textless, AXIS_H],
+  );
+
   const applyHover = useCallback((slug: string | null) => {
     if (slug === hoverSlugRef.current) return;
     const stage = stageRef.current;
     if (!stage) return;
+    placeVine(slug, true);
     if (hoverSlugRef.current) {
       stage
         .querySelector(`.tm-mark[data-slug="${CSS.escape(hoverSlugRef.current)}"]`)
@@ -509,7 +572,7 @@ export default function TheMap({
         ?.setAttribute("data-hover", "true");
     }
     stage.classList.toggle("mark-hover", slug !== null);
-  }, []);
+  }, [placeVine]);
 
   // Crosshair + date readout + marker hover: direct DOM writes, no re-render.
   const onStagePointerMove = useCallback(
@@ -648,6 +711,10 @@ export default function TheMap({
     });
   }, [filtered, mode, s, dims, tier, selected, measure, lab, AXIS_H]);
   sceneRef.current = scene;
+  // Zooming repacks the cloud: keep the vine on its portrait.
+  useEffect(() => {
+    placeVine(hoverSlugRef.current, false);
+  }, [scene, placeVine]);
 
   const terrain = useMemo(() => {
     if (!lab.terrain || !scene || dims.w <= 0) return null;
@@ -897,66 +964,9 @@ export default function TheMap({
           })}
         </div>
         <div className="tm-bar-spacer" />
-        <label className="tm-pick">
-          Photos
-          <select
-            value={lab.photos}
-            onChange={(e) =>
-              setLabKey("photos", e.target.value as LabConfig["photos"])
-            }
-          >
-            <option value="medals">Portraits</option>
-            <option value="dots">In the dots</option>
-            <option value="strip">Strip</option>
-            <option value="plates">Plates</option>
-            <option value="off">Off</option>
-          </select>
-        </label>
-        <label className="tm-pick">
-          Eras
-          <select
-            value={lab.eras}
-            onChange={(e) =>
-              setLabKey("eras", e.target.value as LabConfig["eras"])
-            }
-          >
-            <option value="off">Off</option>
-            <option value="strip">Strip</option>
-            <option value="bands">Bands</option>
-          </select>
-        </label>
-        <label className="tm-pick">
-          Lines
-          <select
-            value={lab.lines}
-            onChange={(e) =>
-              setLabKey("lines", e.target.value as LabConfig["lines"])
-            }
-          >
-            <option value="vine">Vine</option>
-            <option value="curve">Sweep</option>
-            <option value="elbow">Elbow</option>
-            <option value="arc">Arc</option>
-            <option value="straight">Straight</option>
-          </select>
-        </label>
-        <div className="tm-seg">
-          <button
-            aria-pressed={lab.terrain}
-            onClick={() => setLabKey("terrain", !lab.terrain)}
-          >
-            Terrain
-          </button>
-          <button
-            aria-pressed={lab.labels === "auto"}
-            title="Off: no text on the map until you hover"
-            onClick={() =>
-              setLabKey("labels", lab.labels === "auto" ? "hover" : "auto")
-            }
-          >
-            Labels
-          </button>
-        </div>
+        <a className="tm-labbar-cap" href="/lab">
+          Archive
+        </a>
       </div>
 
       {/* ---- stage ---- */}
@@ -1148,15 +1158,19 @@ export default function TheMap({
                     } as CSSProperties
                   }
                   onClick={() => guardedSelect(m.ev.slug)}
-                  onFocus={() => ensureVisible(m.u)}
+                  onFocus={() => {
+                    ensureVisible(m.u);
+                    if (textless) applyHover(m.ev.slug);
+                  }}
+                  onBlur={textless ? () => applyHover(null) : undefined}
                   aria-label={`${m.ev.title} — ${fmtEventDate(m.ev)} — ${CAT_LABEL[m.ev.category]}, importance ${m.ev.importance} of 5`}
                 >
                   <span className="tm-dot" aria-hidden>
                     {m.photo && m.ev.image && (
                       <img
-                        src={thumbUrl(m.ev.image.url, 250)}
+                        src={thumbUrl(m.ev.image.url, m.r > 30 ? 250 : 120)}
                         alt=""
-                        loading="lazy"
+                        decoding="async"
                         draggable={false}
                         style={{
                           objectPosition: m.ev.image.focus ?? "50% 25%",
@@ -1173,6 +1187,11 @@ export default function TheMap({
                   </span>
                 </button>
               ))}
+
+              <div className="tm-vine-lbl" ref={vineLblRef} aria-hidden>
+                <b />
+                <i />
+              </div>
 
               {/* static labels */}
               {scene.labels.map((l) => (
@@ -1226,6 +1245,16 @@ export default function TheMap({
                 </div>
               ))}
             </div>
+
+            {/* cloud hover vine (world coordinates, above the portraits) */}
+            <svg className="tm-vine" width={dims.w} height={dims.h} aria-hidden>
+              <g transform={`translate(${-view.o * s},0)`}>
+                <g ref={vineRef} style={{ display: "none" }}>
+                  <path className="halo" pathLength={1} />
+                  <path className="line" pathLength={1} />
+                </g>
+              </g>
+            </svg>
 
             <div className="tm-cross" ref={crossRef} aria-hidden />
             <div className="tm-readout" ref={readoutRef} aria-hidden />

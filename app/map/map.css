@@ -469,8 +469,9 @@
   display: flex;
   align-items: baseline;
   gap: 7px;
-  padding: 1px 6px;
-  background: var(--tm-bg);
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: color-mix(in oklch, var(--tm-bg) 92%, transparent);
   white-space: nowrap;
   cursor: pointer;
   z-index: 12;
@@ -1553,20 +1554,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* one treatment for every source: ink on paper */
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: multiply;
-  transition: filter 0.2s;
 }
 .tm-plate[data-kind="logo"] .tm-plate-frame img,
 .tm-plate[data-kind="diagram"] .tm-plate-frame img {
   object-fit: contain;
   padding: 8px;
-}
-.tm-plate:hover .tm-plate-frame img,
-.tm-plate[data-sel="true"] .tm-plate-frame img {
-  filter: none;
-  mix-blend-mode: normal;
 }
 .tm-plate[data-sel="true"] .tm-plate-frame {
   outline: 2px solid var(--tm-ink);
@@ -1606,7 +1598,7 @@
 /* ---- medallions: a round photograph in the label rows ---- */
 .tm-lbl.tm-medal {
   align-items: center;
-  gap: 9px;
+  gap: 5px;
   padding: 0;
   background: none;
   white-space: normal;
@@ -1631,14 +1623,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: multiply;
-  transition: filter 0.2s;
-}
-.tm-lbl.tm-medal:hover .tm-medal-img img,
-.tm-lbl.tm-medal[data-sel="true"] .tm-medal-img img {
-  filter: none;
-  mix-blend-mode: normal;
 }
 .tm-lbl.tm-medal:hover .tm-medal-img {
   transform: scale(1.08);
@@ -1648,15 +1632,13 @@
   flex-direction: column;
   min-width: 0;
   line-height: 1.22;
-  padding: 2px 4px 2px 0;
-  background: color-mix(in oklch, var(--tm-bg) 82%, transparent);
-  border-radius: 2px;
+  padding: 4px 8px 5px;
+  background: color-mix(in oklch, var(--tm-bg) 90%, transparent);
+  border-radius: 5px;
 }
 .tm-lbl.tm-medal .tm-medal-text b {
   font-size: 12px;
   white-space: nowrap;
-  /* a paper halo so text stays legible over the terrain */
-  text-shadow: 0 0 3px var(--tm-bg), 0 0 3px var(--tm-bg), 0 0 6px var(--tm-bg);
 }
 .tm-medal-text i {
   margin-top: 1px;
@@ -1679,14 +1661,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: multiply;
-  transition: filter 0.2s;
-}
-.tm-mark[data-photo="true"][data-hover="true"] .tm-dot img,
-.tm-mark[data-photo="true"][data-sel="true"] .tm-dot img {
-  filter: none;
-  mix-blend-mode: normal;
 }
 .tm-mark[data-photo="true"][data-hover="true"] .tm-dot {
   transform: scale(1.12);
@@ -1835,10 +1809,60 @@
 .tm-hover {
   width: max-content;
 }
+
+/* ---- cloud hover: a vine grows from the portrait out to its title ---- */
 .tm-stage[data-textless] .tm-hover {
-  max-width: 260px;
-  padding: 7px 10px;
+  display: none;
 }
-.tm-stage[data-textless] .tm-hover b {
+.tm-vine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+.tm-vine path {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+}
+.tm-vine path.halo {
+  stroke: var(--tm-bg);
+  stroke-width: 5;
+}
+.tm-vine path.line {
+  stroke: var(--c);
+  stroke-width: 1.75;
+}
+.tm-vine-lbl {
+  position: absolute;
+  z-index: 26;
+  pointer-events: none;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  width: max-content;
+  max-width: 250px;
+  padding: 7px 11px 7px;
+  background: var(--tm-bg);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--tm-ink) 16%, transparent),
+    0 8px 20px -10px color-mix(in oklch, var(--tm-ink) 45%, transparent);
+  border-bottom: 2.5px solid var(--c);
+}
+.tm-vine-lbl[data-up="false"] {
+  border-bottom: 0;
+  border-top: 2.5px solid var(--c);
+}
+.tm-vine-lbl b {
+  font-weight: 600;
   font-size: 13px;
+  line-height: 1.28;
+  color: var(--tm-ink);
+}
+.tm-vine-lbl i {
+  font-family: var(--tm-font-m);
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--tm-ink-faint);
 }
