@@ -1961,16 +1961,22 @@ span.tm-fb {
   filter: blur(22px) saturate(1.1) brightness(0.8);
 }
 .tm-head-cover[data-fit] {
-  min-height: 300px;
+  min-height: 244px;
   background: oklch(0.2 0.012 76);
 }
 .tm-head-cover[data-fit] .tm-cover-blur {
   display: block;
 }
+/* a centred window a little wider than it is tall: most of the picture,
+   cropped around its focus point, edges melting into the blur */
 .tm-head-cover[data-fit] .tm-cover-img {
-  object-fit: contain;
-  object-position: 50% 50% !important;
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+  width: min(100%, 340px);
+  object-fit: cover;
   background: none;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
 }
 .tm-head-cover[data-fit]::before {
   background: none;
