@@ -30,6 +30,8 @@ import {
   easeOutQuart,
   eraSpans,
   hoverVine,
+  CAT_GLYPH,
+  eventYear,
   labQuery,
   type LabConfig,
   fmtCursorDate,
@@ -962,9 +964,6 @@ export default function TheMap({
           </button>
         </div>
 
-        <span className="tm-count" role="status">
-          <b>{filtered.length}</b>/{events.length}
-        </span>
       </div>
 
       {/* ---- stage ---- */}
@@ -972,6 +971,7 @@ export default function TheMap({
         className="tm-stage"
         data-motion={lab.motion || undefined}
         data-textless={lab.labels === "hover" || undefined}
+        data-fallback={lab.fallback}
         data-playing={playing || undefined}
         ref={stageRef}
         tabIndex={0}
@@ -1174,6 +1174,16 @@ export default function TheMap({
                           objectPosition: m.ev.image.focus ?? "50% 25%",
                         }}
                       />
+                    )}
+                    {textless && !m.photo && lab.fallback === "glyph" && (
+                      <svg className="tm-fb" viewBox="0 0 24 24">
+                        <path d={CAT_GLYPH[m.ev.category]} />
+                      </svg>
+                    )}
+                    {textless && !m.photo && lab.fallback === "year" && (
+                      <span className="tm-fb">
+                        ’{eventYear(m.ev).slice(-2)}
+                      </span>
                     )}
                   </span>
                   <span

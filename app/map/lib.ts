@@ -1044,7 +1044,23 @@ export interface LabConfig {
   motion: boolean;
   /** "hover": no static labels; titles appear on hover. */
   labels: "auto" | "hover";
+  /** Cloud: what a dot with no picture shows instead. */
+  fallback: Fallback;
 }
+
+export type Fallback = "glyph" | "year" | "rings" | "plain";
+const FALLBACKS = ["glyph", "year", "rings", "plain"] as const;
+
+/** One line-drawn sign per category (24 x 24, stroked). */
+export const CAT_GLYPH: Record<Category, string> = {
+  capabilities: "M13 2.5 4.5 14H11l-1 7.5L18.5 10H12z",
+  safety: "M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6z",
+  governance: "M3 9.5 12 4l9 5.5M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20.5h18",
+  industry: "M5 20v-6M12 20V5M19 20v-10M2.5 20.5h19",
+  research:
+    "M9 3h6M10 3v6.5L4.8 19a1.4 1.4 0 0 0 1.3 2h11.8a1.4 1.4 0 0 0 1.3-2L14 9.5V3M7.5 15h9",
+  culture: "M4 5h16v11H10.5L6 20v-4H4z",
+};
 
 /** What a bare URL shows: the portrait cloud. */
 export const LAB_DEFAULT: LabConfig = {
@@ -1054,6 +1070,7 @@ export const LAB_DEFAULT: LabConfig = {
   eras: "strip",
   motion: true,
   labels: "hover",
+  fallback: "glyph",
 };
 
 /** The retired "River" look, which the other archived versions vary. */
@@ -1084,6 +1101,7 @@ export function parseLab(
     eras: pick(sp.eras, ERA_MODES, D.eras),
     motion: flag(sp.motion, D.motion),
     labels: pick(sp.labels, ["auto", "hover"] as const, D.labels),
+    fallback: pick(sp.fallback, FALLBACKS, D.fallback),
   };
 }
 
@@ -1097,6 +1115,7 @@ export function labQuery(c: LabConfig): Record<string, string> {
   if (c.eras !== D.eras) q.eras = c.eras;
   if (c.motion !== D.motion) q.motion = c.motion ? "1" : "0";
   if (c.labels !== D.labels) q.labels = c.labels;
+  if (c.fallback !== D.fallback) q.fallback = c.fallback;
   return q;
 }
 
@@ -1186,6 +1205,7 @@ export const LAB_ARCHIVE: LabPreset[] = [
       eras: "off",
       motion: false,
       labels: "auto",
+      fallback: "plain",
     },
   },
 ];

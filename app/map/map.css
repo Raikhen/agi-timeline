@@ -1669,11 +1669,49 @@
   inset: -5px;
 }
 
-/* textless cloud: a dot with no picture yet reads as an empty frame */
+/* cloud: a dot with no picture. "plain" is an empty tinted frame; the
+   others fill it with something that still says what kind of event it is */
 .tm-stage[data-textless] .tm-mark:not([data-photo]) .tm-dot {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   background: color-mix(in oklch, var(--c) 30%, var(--tm-bg));
-  box-shadow: 0 0 0 1.5px color-mix(in oklch, var(--c) 75%, var(--tm-bg)),
-    0 0 0 3px var(--tm-bg);
+  box-shadow: 0 0 0 2px var(--c), 0 0 0 3.5px var(--tm-bg);
+}
+/* glyph: the category's sign, paper on solid category colour */
+.tm-stage[data-textless][data-fallback="glyph"] .tm-mark:not([data-photo]) .tm-dot {
+  background: radial-gradient(
+    circle at 35% 28%,
+    color-mix(in oklch, var(--c) 82%, white),
+    var(--c) 62%,
+    color-mix(in oklch, var(--c) 86%, black)
+  );
+}
+svg.tm-fb {
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: var(--tm-bg);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* year: two digits in the mono face on a tinted disc */
+span.tm-fb {
+  font-family: var(--tm-font-m);
+  font-size: calc(var(--r) * 0.36);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: color-mix(in oklch, var(--c) 70%, var(--tm-ink));
+}
+/* rings: ripples in the category colour */
+.tm-stage[data-textless][data-fallback="rings"] .tm-mark:not([data-photo]) .tm-dot {
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    color-mix(in oklch, var(--c) 78%, var(--tm-bg)) 0 calc(var(--r) * 0.07),
+    color-mix(in oklch, var(--c) 22%, var(--tm-bg)) calc(var(--r) * 0.07) calc(var(--r) * 0.16)
+  );
 }
 
 /* ---- motion: playback ---- */
