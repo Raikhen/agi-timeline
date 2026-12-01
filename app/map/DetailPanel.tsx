@@ -221,6 +221,7 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
                   key={shown.image.url}
                   ref={checkCover}
                   data-url={shown.image.url}
+                  data-kind={shown.image.kind}
                   onLoad={(e) => checkCover(e.currentTarget)}
                   style={{ objectPosition: shown.image.focus ?? undefined }}
                   src={shown.image.url}

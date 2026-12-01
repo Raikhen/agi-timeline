@@ -49,7 +49,20 @@ export default async function CropsPage({
               <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
                 {/* eslint-disable @next/next/no-img-element */}
                 <img src={src} alt="" style={{ ...box, width: 84, height: 84, objectFit: "contain" }} />
-                <img src={src} alt="" style={{ ...box, width: 84, height: 84, borderRadius: "50%", objectPosition: pos }} />
+                <img
+                  src={src}
+                  alt=""
+                  style={{
+                    ...box,
+                    width: 84,
+                    height: 84,
+                    borderRadius: "50%",
+                    objectPosition: pos,
+                    ...(im.kind === "logo"
+                      ? { objectFit: "contain", padding: 13, background: "#fff", border: "1px solid #999" }
+                      : {}),
+                  }}
+                />
                 <img src={src} alt="" style={{ ...box, width: 117, height: 84, objectPosition: pos }} />
                 <img src={src} alt="" style={{ ...box, width: 150, height: 56, objectPosition: pos }} />
               </div>

@@ -2139,3 +2139,29 @@ span.tm-fb {
 .tm-stage[data-textless] .tm-mark:not([data-photo])[data-sel="true"] {
   z-index: 24;
 }
+
+/* logos sit whole inside the dot on white, instead of being cropped */
+.tm-mark[data-photo="true"][data-kind="logo"] .tm-dot {
+  background: #fff;
+}
+.tm-mark[data-photo="true"][data-kind="logo"] .tm-dot img {
+  object-fit: contain;
+  object-position: 50% 50% !important;
+  padding: 16%;
+}
+
+/* panel cover: logos and diagrams are shown whole on white, above the title */
+.tm-head-cover .tm-cover-img[data-kind="logo"],
+.tm-head-cover .tm-cover-img[data-kind="diagram"] {
+  left: 0;
+  translate: none;
+  width: 100%;
+  object-fit: contain;
+  object-position: 50% 50% !important;
+  background: #fff;
+  padding: 46px 40px 104px;
+  mask-image: none;
+}
+.tm-head-cover .tm-cover-img[data-kind="diagram"] {
+  padding: 40px 20px 96px;
+}

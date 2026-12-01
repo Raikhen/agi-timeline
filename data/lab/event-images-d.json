@@ -1,0 +1,245 @@
+{
+  "lighthill-report": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Royal_Institution%2C_Albemarle_Street_-_geograph.org.uk_-_7730549.jpg/960px-Royal_Institution%2C_Albemarle_Street_-_geograph.org.uk_-_7730549.jpg",
+    "alt": "The columned facade of the Royal Institution on Albemarle Street, London",
+    "caption": "The Royal Institution in London, where the BBC recorded the 1973 debate between Lighthill and AI researchers over his report.",
+    "credit": "Stephen Richards (CC BY-SA 2.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Royal_Institution,_Albemarle_Street_-_geograph.org.uk_-_7730549.jpg",
+    "kind": "photo",
+    "focus": "50% 50%"
+  },
+  "fifth-generation-project": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/METI_Japan1.jpg/960px-METI_Japan1.jpg",
+    "alt": "The Ministry of Economy, Trade and Industry building in Kasumigaseki, Tokyo",
+    "caption": "The Tokyo headquarters of Japan's Ministry of Economy, Trade and Industry, successor to MITI, the ministry that launched the Fifth Generation project.",
+    "credit": "BlackRiver (CC BY 3.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:METI_Japan1.jpg",
+    "kind": "photo",
+    "focus": "50% 50%"
+  },
+  "resnet": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/ResNet_block.svg/960px-ResNet_block.svg.png",
+    "alt": "Diagram of a residual block with a skip connection bypassing two weight layers",
+    "caption": "A residual block, the building unit of ResNet: a shortcut connection adds the block's input to its output.",
+    "credit": "Aston Zhang, Zachary C. Lipton, Mu Li and Alexander J. Smola (Dive into Deep Learning) (CC BY-SA 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:ResNet_block.svg",
+    "kind": "diagram",
+    "focus": "50% 50%"
+  },
+  "deep-rl-human-preferences": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Paul_Christiano_-_Mechanistic_Estimation_-_IPAM_at_UCLA_-_0-34-09_%28cropped%29.jpg/500px-Paul_Christiano_-_Mechanistic_Estimation_-_IPAM_at_UCLA_-_0-34-09_%28cropped%29.jpg",
+    "alt": "Paul Christiano giving a lecture in 2026",
+    "caption": "Paul Christiano, lead author of the 2017 human-preferences paper, lecturing at UCLA in 2026.",
+    "credit": "Institute for Pure & Applied Mathematics (IPAM) (CC BY 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Paul_Christiano_-_Mechanistic_Estimation_-_IPAM_at_UCLA_-_0-34-09_(cropped).jpg",
+    "kind": "portrait",
+    "focus": "50% 30%"
+  },
+  "gpt-1": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Full_GPT_architecture.svg/960px-Full_GPT_architecture.svg.png",
+    "alt": "Block diagram of a GPT model: embeddings feeding a stack of decoder-only Transformer blocks",
+    "caption": "The architecture of a generative pre-trained transformer, the decoder-only design GPT-1 introduced.",
+    "credit": "Marxav; vectorised by Mrmw (CC0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Full_GPT_architecture.svg",
+    "kind": "diagram",
+    "focus": "50% 50%"
+  },
+  "gpt-3": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg/960px-Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg",
+    "alt": "The brick Pioneer Building in San Francisco's Mission District",
+    "caption": "The Pioneer Building in San Francisco, OpenAI's offices when GPT-3 was published, photographed in 2019.",
+    "credit": "HaeB (CC BY-SA 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
+    "kind": "photo",
+    "focus": "50% 50%"
+  },
+  "instructgpt-rlhf": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/RLHF_diagram.svg/960px-RLHF_diagram.svg.png",
+    "alt": "Flow diagram of reinforcement learning from human feedback",
+    "caption": "An overview of reinforcement learning from human feedback: human rankings train a reward model that is then used to fine-tune the language model.",
+    "credit": "PopoDameron (CC BY-SA 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:RLHF_diagram.svg",
+    "kind": "diagram",
+    "focus": "50% 50%"
+  },
+  "lamda-sentience-claim": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Mountain_View_%28CA%2C_USA%29%2C_Charleston_Road%2C_Google-Schild_--_2022_--_2896.jpg/960px-Mountain_View_%28CA%2C_USA%29%2C_Charleston_Road%2C_Google-Schild_--_2022_--_2896.jpg",
+    "alt": "A Google company sign on Charleston Road in Mountain View",
+    "caption": "A Google sign at the company's Mountain View campus, photographed on 30 June 2022, weeks after Lemoine's claim about LaMDA became public.",
+    "credit": "Dietmar Rabich (CC BY-SA 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Mountain_View_(CA,_USA),_Charleston_Road,_Google-Schild_--_2022_--_2896.jpg",
+    "kind": "photo",
+    "focus": "50% 50%"
+  },
+  "meta-galactica": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Meta_HQ_2023.png/960px-Meta_HQ_2023.png",
+    "alt": "Aerial view of Meta's headquarters campus with its roadside sign",
+    "caption": "Meta's headquarters in Menlo Park, California, seen from a drone in January 2023, two months after Galactica was withdrawn.",
+    "credit": "InvadingInvader (CC BY-SA 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Meta_HQ_2023.png",
+    "kind": "photo",
+    "focus": "50% 50%"
+  },
+  "constitutional-ai-paper": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Anthropic_logo.svg/960px-Anthropic_logo.svg.png",
+    "alt": "The Anthropic wordmark",
+    "caption": "The logo of Anthropic, which published the Constitutional AI paper.",
+    "credit": "Anthropic (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Anthropic_logo.svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "yudkowsky-time-essay": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Time_Magazine_logo.svg/960px-Time_Magazine_logo.svg.png",
+    "alt": "The red TIME magazine wordmark",
+    "caption": "The logo of TIME, the magazine that published Yudkowsky's essay.",
+    "credit": "Time Inc. (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Time_Magazine_logo.svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "openai-function-calling": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/OpenAI_wordmark_2017.svg/960px-OpenAI_wordmark_2017.svg.png",
+    "alt": "The OpenAI wordmark",
+    "caption": "An OpenAI wordmark dating from 2017; the company added function calling to its API in June 2023.",
+    "credit": "OpenAI (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:OpenAI_wordmark_2017.svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "superalignment-team-launch": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Ilya_Sutskever_and_Sam_Altman_in_TAU.jpg/500px-Ilya_Sutskever_and_Sam_Altman_in_TAU.jpg",
+    "alt": "Ilya Sutskever and Sam Altman at Tel Aviv University in 2023",
+    "caption": "Ilya Sutskever, co-lead of the Superalignment team, with Sam Altman at Tel Aviv University in June 2023, a month before the announcement.",
+    "credit": "Eladkarmel (CC BY-SA 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Ilya_Sutskever_and_Sam_Altman_in_TAU.jpg",
+    "kind": "photo",
+    "focus": "50% 30%"
+  },
+  "towards-monosemanticity": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Autoencoder_sparso.png/330px-Autoencoder_sparso.png",
+    "alt": "Diagram of a single-layer sparse autoencoder with only some hidden units active",
+    "caption": "A single-layer sparse autoencoder, the kind of network Anthropic used to decompose activations into features.",
+    "credit": "Michela Massi (CC BY-SA 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Autoencoder_sparso.png",
+    "kind": "diagram",
+    "focus": "50% 50%"
+  },
+  "sleeper-agents-paper": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Anthropic_logo.svg/960px-Anthropic_logo.svg.png",
+    "alt": "The Anthropic wordmark",
+    "caption": "The logo of Anthropic, which published the Sleeper Agents paper.",
+    "credit": "Anthropic (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Anthropic_logo.svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "sora-announcement": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Screenshot_from_a_Sora_generated_video.png/500px-Screenshot_from_a_Sora_generated_video.png",
+    "alt": "AI-generated frame of a steam train crossing a stone viaduct",
+    "caption": "A frame from a video generated by Sora, depicting a steam train on a viaduct.",
+    "credit": "Sora (OpenAI); uploaded by DancingPhilosopher (Public domain, PD-algorithm)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Screenshot_from_a_Sora_generated_video.png",
+    "kind": "artifact",
+    "focus": "50% 50%"
+  },
+  "claude-3-release": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Claude_AI_logo.svg/960px-Claude_AI_logo.svg.png",
+    "alt": "The Claude logo: an orange starburst beside the word Claude",
+    "caption": "The logo of Claude, Anthropic's model family.",
+    "credit": "Anthropic (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Claude_AI_logo.svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "many-shot-jailbreaking": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854098999333%29.jpg/960px-Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854098999333%29.jpg",
+    "alt": "UK technology secretary Peter Kyle on a visit to Anthropic's San Francisco office",
+    "caption": "Inside Anthropic's San Francisco office during a visit by UK technology secretary Peter Kyle in October 2024; Anthropic published the many-shot jailbreaking research that April.",
+    "credit": "Alecsandra Dragoi / Department for Science, Innovation and Technology (CC BY 2.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._(54098999333).jpg",
+    "kind": "photo",
+    "focus": "50% 50%"
+  },
+  "situational-awareness-essay": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Dwarkesh_Patel_2025_%28cropped%29.jpg/500px-Dwarkesh_Patel_2025_%28cropped%29.jpg",
+    "alt": "Dwarkesh Patel on stage in 2025",
+    "caption": "Dwarkesh Patel, the podcaster whose long interview with Aschenbrenner accompanied the essay's release, pictured in 2025.",
+    "credit": "TechCrunch (CC BY 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Dwarkesh_Patel_2025_(cropped).jpg",
+    "kind": "portrait",
+    "focus": "50% 25%"
+  },
+  "character-ai-wrongful-death-lawsuit": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Character.ai_logo_new.png/960px-Character.ai_logo_new.png",
+    "alt": "The Character.AI wordmark",
+    "caption": "The logo of Character.AI, the company named in the lawsuit.",
+    "credit": "Character.AI (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Character.ai_logo_new.png",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "alignment-faking-paper": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Claude_AI_symbol.svg/960px-Claude_AI_symbol.svg.png",
+    "alt": "The orange starburst symbol of Claude",
+    "caption": "The symbol of Claude, the model family whose Claude 3 Opus was studied in the alignment-faking paper.",
+    "credit": "Anthropic (CC0 as tagged on Commons)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Claude_AI_symbol.svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "replit-agent-deletes-database": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/New_Replit_Logo.svg/960px-New_Replit_Logo.svg.png",
+    "alt": "The orange Replit logo",
+    "caption": "The logo of Replit, whose coding agent deleted the database.",
+    "credit": "Replit (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:New_Replit_Logo.svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "nvidia-acquires-hugging-face": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Hf-logo-with-title.svg/960px-Hf-logo-with-title.svg.png",
+    "alt": "The Hugging Face logo: a smiling emoji with open hands beside the company name",
+    "caption": "The logo of Hugging Face, the company Nvidia reportedly agreed to acquire.",
+    "credit": "Hugging Face (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Hf-logo-with-title.svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "openai-cancels-astra-6-1-release": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/OpenAI_logo_2025_%28wordmark%29.svg/960px-OpenAI_logo_2025_%28wordmark%29.svg.png",
+    "alt": "The OpenAI wordmark introduced in 2025",
+    "caption": "OpenAI's wordmark, in use since February 2025.",
+    "credit": "OpenAI (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(wordmark).svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "openai-fires-safety-researchers-oct2026": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/960px-1515_Third_Street.jpg",
+    "alt": "An office building at 1515 Third Street in San Francisco's Mission Bay",
+    "caption": "1515 Third Street in San Francisco, home of OpenAI's headquarters when photographed in June 2025.",
+    "credit": "Coolcaesar (CC BY 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+    "kind": "photo",
+    "focus": "50% 50%"
+  },
+  "anthropic-claude-abuse-policy-oct2026": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Claude_AI_logo.svg/960px-Claude_AI_logo.svg.png",
+    "alt": "The Claude logo: an orange starburst beside the word Claude",
+    "caption": "The logo of Claude, the Anthropic models covered by the policy change.",
+    "credit": "Anthropic (Public domain, PD-textlogo)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Claude_AI_logo.svg",
+    "kind": "logo",
+    "focus": "50% 50%"
+  },
+  "metr-anthropic-rd-acceleration-report": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Measuring_AI_Ability_to_Complete_Long_Tasks.png/960px-Measuring_AI_Ability_to_Complete_Long_Tasks.png",
+    "alt": "Chart of the length of tasks AI models can complete, rising steeply from 2019 to 2025",
+    "caption": "METR's 2025 chart of the length of tasks AI agents can complete, from an earlier study by the organisation; it is not a figure from the Anthropic R&D report.",
+    "credit": "METR (CC BY 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Measuring_AI_Ability_to_Complete_Long_Tasks.png",
+    "kind": "diagram",
+    "focus": "50% 50%"
+  }
+}

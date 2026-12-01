@@ -1240,6 +1240,7 @@ export default function TheMap({
                   data-imp={m.ev.importance}
                   data-future={future(m.u)}
                   data-photo={m.photo || undefined}
+                  data-kind={(m.photo && m.ev.image?.kind) || undefined}
                   data-sel={selected === m.ev.slug || undefined}
                   style={
                     {
