@@ -53,7 +53,7 @@ const RULER_H = 30;
 const ERA_STRIP_H = 26;
 
 /** Seconds for the playhead to cross the whole record. */
-const INTRO_SECS = 7;
+const INTRO_SECS = 5;
 
 /* ------------------------------------------------------- text measurement */
 
