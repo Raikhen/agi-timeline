@@ -1695,6 +1695,13 @@
   inset: -5px;
 }
 
+/* textless cloud: a dot with no picture yet reads as an empty frame */
+.tm-stage[data-textless] .tm-mark:not([data-photo]) .tm-dot {
+  background: color-mix(in oklch, var(--c) 30%, var(--tm-bg));
+  box-shadow: 0 0 0 1.5px color-mix(in oklch, var(--c) 75%, var(--tm-bg)),
+    0 0 0 3px var(--tm-bg);
+}
+
 /* ---- motion: playback ---- */
 .tm-playhead {
   position: absolute;
@@ -1816,4 +1823,22 @@
 }
 .tm-source-card .tm-tweet-lcard > img {
   max-height: 200px;
+}
+
+/* photo dots: the hovered/selected one (and its title chip) rides on top */
+.tm-mark[data-photo="true"][data-hover="true"],
+.tm-mark[data-photo="true"]:focus-visible,
+.tm-mark[data-photo="true"][data-sel="true"],
+.tm-stage[data-textless] .tm-mark[data-hover="true"] {
+  z-index: 24;
+}
+.tm-hover {
+  width: max-content;
+}
+.tm-stage[data-textless] .tm-hover {
+  max-width: 260px;
+  padding: 7px 10px;
+}
+.tm-stage[data-textless] .tm-hover b {
+  font-size: 13px;
 }

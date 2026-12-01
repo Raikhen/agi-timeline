@@ -40,6 +40,7 @@ import {
   terrainLayers,
   thumbUrl,
   timeToU,
+  U_PAD,
   uToTime,
   type ScaleMode,
   type View,
@@ -237,7 +238,7 @@ export default function TheMap({
     else p.delete("min");
     if (mode !== "log") p.set("scale", mode);
     else p.delete("scale");
-    for (const k of ["lab", "photos", "lines", "terrain", "eras", "motion"])
+    for (const k of ["lab", "photos", "lines", "terrain", "eras", "motion", "labels"])
       p.delete(k);
     for (const [k, v] of Object.entries(labQuery(lab))) p.set(k, v);
     const qs = p.toString();
@@ -322,10 +323,15 @@ export default function TheMap({
       const v = viewRef.current;
       const prev = modeRef.current;
       const span = 1 / v.z;
-      const tL = uToTime(Math.max(0, v.o), prev);
-      const tR = uToTime(Math.min(1, v.o + span), prev);
-      const u0 = timeToU(tL, next);
-      const u1 = Math.max(u0 + 1 / 200, timeToU(tR, next));
+      // An edge sitting in the blank margin past the first/last date has no
+      // time to convert — it keeps its place, so a fitted view stays fitted.
+      const uL = v.o;
+      const uR = v.o + span;
+      const u0 = uL <= U_PAD ? uL : timeToU(uToTime(uL, prev), next);
+      const u1 = Math.max(
+        u0 + 1 / 200,
+        uR >= 1 - U_PAD ? uR : timeToU(uToTime(uR, prev), next),
+      );
       setMode(next);
       setView(clampView(u0, 1 / (u1 - u0)));
       setInteracted(true);
@@ -635,6 +641,7 @@ export default function TheMap({
       tier,
       photos: lab.photos,
       lines: lab.lines,
+      labels: lab.labels,
       selectedSlug: selected,
       measureUi: measure.ui,
       measureMono: measure.mono,
@@ -926,10 +933,10 @@ export default function TheMap({
               setLabKey("lines", e.target.value as LabConfig["lines"])
             }
           >
+            <option value="vine">Vine</option>
             <option value="curve">Sweep</option>
             <option value="elbow">Elbow</option>
             <option value="arc">Arc</option>
-            <option value="vine">Vine</option>
             <option value="straight">Straight</option>
           </select>
         </label>
@@ -940,6 +947,15 @@ export default function TheMap({
           >
             Terrain
           </button>
+          <button
+            aria-pressed={lab.labels === "auto"}
+            title="Off: no text on the map until you hover"
+            onClick={() =>
+              setLabKey("labels", lab.labels === "auto" ? "hover" : "auto")
+            }
+          >
+            Labels
+          </button>
         </div>
       </div>
 
@@ -947,6 +963,7 @@ export default function TheMap({
       <div
         className="tm-stage"
         data-motion={lab.motion || undefined}
+        data-textless={lab.labels === "hover" || undefined}
         data-playing={playU !== null || undefined}
         ref={stageRef}
         tabIndex={0}

@@ -47,7 +47,7 @@ const YEAR_MS = 365.25 * 24 * 3600 * 1000;
  * pad is deliberately zero, so without this the 1943 markers (r up to 7.5px)
  * would straddle the screen edge.
  */
-const U_PAD = 0.012;
+export const U_PAD = 0.012;
 
 /**
  * Reverse-log warp: u(t) = ln(A0/a) / ln(A0/TAIL), where a = T_MAX − t + TAIL
@@ -399,6 +399,8 @@ export interface SceneOpts {
   /** Lab: leader shape. Anything but "straight" hangs labels off their
    *  leaders like flags. */
   lines?: LineStyle;
+  /** Lab: "hover" places no static labels at all — titles show on hover. */
+  labels?: "auto" | "hover";
   selectedSlug: string | null;
   measureUi: (text: string, px: number, weight: number) => number;
   measureMono: (text: string, px: number) => number;
@@ -549,8 +551,14 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   const curve = lines !== "straight";
   const hook = HOOK[lines];
   const dots = photos === "dots";
-  // Photograph markers are far bigger than dots, so the swarm gets more room.
-  const zone = dots ? Math.max(SWARM_ZONE, Math.min(108, half * 0.36)) : SWARM_ZONE;
+  const textless = o.labels === "hover";
+  // Photograph markers are far bigger than dots, so the swarm gets more room
+  // — and with no labels to leave space for, the whole stage.
+  const zone = !dots
+    ? SWARM_ZONE
+    : textless
+      ? half - 10
+      : Math.max(SWARM_ZONE, Math.min(108, half * 0.36));
 
   /* ---- markers: beeswarm around the axis ---- */
   const swarmLast: Array<{ x: number; r: number }> = SWARM_OFFSETS.map(() => ({
@@ -599,38 +607,67 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   // rows, so pack circles instead — biggest first, each as close to the axis
   // as the ones already placed allow.
   if (dots) {
+    // Textless: every marker is sized by importance (radius linear in the
+    // score), shrunk a little on small stages so the cloud still fits.
+    const fit = clamp(Math.sqrt((o.w * half * 2) / 820000), 0.62, 1.15);
     for (const m of markers) {
-      if (m.ev.image != null && eligible(m)) {
+      if (textless) {
+        m.r = (3.6 * m.ev.importance + 4) * fit;
+        m.photo = m.ev.image != null;
+      } else if (m.ev.image != null && eligible(m)) {
         m.r = PHOTO_R[m.ev.importance] ?? 12;
         m.photo = true;
       }
     }
-    const placed: SceneMarker[] = [];
-    const STEP = 5;
-    for (const m of [...markers].sort((a, b) => b.r - a.r || a.x - b.x)) {
-      let y = axisY;
-      search: for (let k = 0; k * STEP + m.r <= zone + 6 || k === 0; k++) {
-        for (const sgn of k === 0 ? [1] : [-1, 1]) {
-          const ty = axisY + sgn * k * STEP;
-          let ok = true;
-          for (const p of placed) {
-            const lim = p.r + m.r + 2.5;
-            const dx = p.x - m.x;
-            if (dx >= lim || dx <= -lim) continue;
-            const dy = p.y - ty;
-            if (dx * dx + dy * dy < lim * lim) {
-              ok = false;
-              break;
+    // Pack; if a column is too full for some circle, shrink everything a
+    // notch and pack again rather than let circles pile up on the axis.
+    const base = markers.map((m) => m.r);
+    const order = [...markers].sort((a, b) => b.r - a.r || a.x - b.x);
+    const CELL = 64;
+    const STEP = 4;
+    const pad = textless ? 4.5 : 2.5;
+    for (let attempt = 0, k = 1; attempt < 6; attempt++, k *= 0.9) {
+      if (attempt > 0) markers.forEach((m, i) => (m.r = base[i] * k));
+      // Placed circles, bucketed by x so each test only sees its neighbours.
+      const grid = new Map<number, SceneMarker[]>();
+      let misses = 0;
+      for (const m of order) {
+        const c = Math.floor(m.x / CELL);
+        const near = [
+          ...(grid.get(c - 1) ?? []),
+          ...(grid.get(c) ?? []),
+          ...(grid.get(c + 1) ?? []),
+        ];
+        let y = axisY;
+        let found = false;
+        search: for (let n = 0; n * STEP + m.r <= zone || n === 0; n++) {
+          for (const sgn of n === 0 ? [1] : [-1, 1]) {
+            const ty = axisY + sgn * n * STEP;
+            let ok = true;
+            for (const p of near) {
+              const lim = p.r + m.r + pad;
+              const dx = p.x - m.x;
+              if (dx >= lim || dx <= -lim) continue;
+              const dy = p.y - ty;
+              if (dx * dx + dy * dy < lim * lim) {
+                ok = false;
+                break;
+              }
+            }
+            if (ok) {
+              y = ty;
+              found = true;
+              break search;
             }
           }
-          if (ok) {
-            y = ty;
-            break search;
-          }
         }
+        if (!found) misses++;
+        m.y = y;
+        const cell = grid.get(c);
+        if (cell) cell.push(m);
+        else grid.set(c, [m]);
       }
-      m.y = y;
-      placed.push(m);
+      if (misses === 0 || !textless) break;
     }
   }
 
@@ -805,13 +842,15 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
       : axisY + labelBase + row * gapBelow;
 
   /* ---- labels: importance desc, then recency desc ---- */
-  const candidates = markers
-    .filter((m) => m.ev.importance >= o.tier && !pictured.has(m.ev.slug))
-    .sort(byPriority);
+  const candidates = textless
+    ? []
+    : markers
+        .filter((m) => m.ev.importance >= o.tier && !pictured.has(m.ev.slug))
+        .sort(byPriority);
   // Selected event's label is always attempted first.
   if (o.selectedSlug) {
     const sel = bySlug.get(o.selectedSlug);
-    if (sel && !pictured.has(sel.ev.slug)) {
+    if (sel && !textless && !pictured.has(sel.ev.slug)) {
       const i = candidates.indexOf(sel);
       if (i > 0) {
         candidates.splice(i, 1);
@@ -1001,15 +1040,18 @@ export interface LabConfig {
   eras: "off" | "bands" | "strip";
   /** Play the record in once on arrival. */
   motion: boolean;
+  /** "hover": no static labels; titles appear on hover. */
+  labels: "auto" | "hover";
 }
 
 /** What a bare URL shows: the "River" look. */
 export const LAB_DEFAULT: LabConfig = {
   photos: "medals",
-  lines: "curve",
+  lines: "vine",
   terrain: true,
   eras: "strip",
   motion: true,
+  labels: "auto",
 };
 
 const PHOTO_MODES = ["off", "plates", "strip", "medals", "dots"] as const;
@@ -1036,6 +1078,7 @@ export function parseLab(
     terrain: flag(sp.terrain, D.terrain),
     eras: pick(sp.eras, ERA_MODES, D.eras),
     motion: flag(sp.motion, D.motion),
+    labels: pick(sp.labels, ["auto", "hover"] as const, D.labels),
   };
 }
 
@@ -1048,6 +1091,7 @@ export function labQuery(c: LabConfig): Record<string, string> {
   if (c.terrain !== D.terrain) q.terrain = c.terrain ? "1" : "0";
   if (c.eras !== D.eras) q.eras = c.eras;
   if (c.motion !== D.motion) q.motion = c.motion ? "1" : "0";
+  if (c.labels !== D.labels) q.labels = c.labels;
   return q;
 }
 
@@ -1063,51 +1107,59 @@ export const LAB_PRESETS: LabPreset[] = [
     id: "R",
     name: "River",
     blurb:
-      "The default: portraits beside their titles on curved leaders, over the category streamgraph, with the era strip. History plays in once on arrival.",
+      "The default: portraits beside their titles on vine leaders, over the category streamgraph, with the era strip. History plays in once on arrival.",
     cfg: LAB_DEFAULT,
+  },
+  {
+    id: "C",
+    name: "Cloud",
+    blurb:
+      "Experiment: every dot is a portrait sized by importance, packed into a cloud around the axis. No text until you hover.",
+    cfg: { ...LAB_DEFAULT, photos: "dots", labels: "hover" },
+  },
+  {
+    id: "c",
+    name: "Cloud, no terrain",
+    blurb: "The portrait cloud on plain paper.",
+    cfg: { ...LAB_DEFAULT, photos: "dots", labels: "hover", terrain: false },
   },
   {
     id: "D",
     name: "Dots",
     blurb:
-      "Experiment: the photographs sit in the timeline circles themselves. Landmark events become large photo dots on the line; more appear as you zoom.",
+      "Landmark events become photo dots on the line, with text labels; more appear as you zoom.",
     cfg: { ...LAB_DEFAULT, photos: "dots" },
   },
   {
     id: "1",
-    name: "Elbow",
-    blurb: "Curve experiment: straight leaders that turn a tight rounded corner into the label.",
-    cfg: { ...LAB_DEFAULT, lines: "elbow" },
+    name: "Sweep",
+    blurb: "Earlier curve: leaves the dot vertically and sweeps sideways into the label.",
+    cfg: { ...LAB_DEFAULT, lines: "curve" },
   },
   {
     id: "2",
-    name: "Arc",
-    blurb: "Curve experiment: one even bend over the whole run, labels hung further out.",
-    cfg: { ...LAB_DEFAULT, lines: "arc" },
+    name: "Elbow",
+    blurb: "Straight leaders that turn a tight rounded corner into the label.",
+    cfg: { ...LAB_DEFAULT, lines: "elbow" },
   },
   {
     id: "3",
-    name: "Vine",
-    blurb: "Curve experiment: S-curves that land on the base of each portrait, like stems.",
-    cfg: { ...LAB_DEFAULT, lines: "vine" },
-  },
-  {
-    id: "4",
-    name: "Dots + vine",
-    blurb: "Photo dots with S-curve leaders to the text labels.",
-    cfg: { ...LAB_DEFAULT, photos: "dots", lines: "vine" },
-  },
-  {
-    id: "T",
-    name: "Threads",
-    blurb: "Earlier idea: a strip of photographs along the top tied down by threads.",
-    cfg: { ...LAB_DEFAULT, photos: "strip" },
+    name: "Arc",
+    blurb: "One even bend over the whole run, labels hung further out.",
+    cfg: { ...LAB_DEFAULT, lines: "arc" },
   },
   {
     id: "0",
     name: "Plain",
     blurb: "The map as it is on main: no pictures, straight leaders, no terrain.",
-    cfg: { photos: "off", lines: "straight", terrain: false, eras: "off", motion: false },
+    cfg: {
+      photos: "off",
+      lines: "straight",
+      terrain: false,
+      eras: "off",
+      motion: false,
+      labels: "auto",
+    },
   },
 ];
 
