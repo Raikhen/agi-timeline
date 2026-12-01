@@ -2057,3 +2057,85 @@ span.tm-fb {
 .tm-stage[data-textless] .tm-mark[data-sel="true"] {
   z-index: 24;
 }
+
+/* ---- about: "?" beside the wordmark opens a small dialog ---- */
+.tm-wordmark {
+  align-items: center;
+}
+.tm-root .tm-about-btn {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--tm-hair-strong);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tm-ink-dim);
+  cursor: pointer;
+}
+.tm-about-btn:hover {
+  color: var(--tm-ink);
+  border-color: var(--tm-ink);
+}
+.tm-about {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--tm-hair-strong);
+  border-radius: 6px;
+  background: var(--tm-bg);
+  color: var(--tm-ink);
+  max-width: min(420px, calc(100vw - 32px));
+  box-shadow: 0 24px 60px -20px color-mix(in oklch, var(--tm-ink) 55%, transparent);
+}
+.tm-about::backdrop {
+  background: color-mix(in oklch, var(--tm-ink) 38%, transparent);
+}
+.tm-about-body {
+  position: relative;
+  padding: 26px 28px 24px;
+}
+.tm-about h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.tm-about p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.tm-about .tm-about-by {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: var(--tm-ink-dim);
+}
+.tm-about-by a {
+  color: var(--tm-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tm-root .tm-about-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  color: var(--tm-ink-dim);
+  font-size: 13px;
+  cursor: pointer;
+}
+.tm-about-close:hover {
+  color: var(--tm-ink);
+}
+/* hovered / focused / selected pictureless dots ride above the vine too */
+.tm-stage[data-textless] .tm-mark:not([data-photo])[data-hover="true"],
+.tm-stage[data-textless] .tm-mark:not([data-photo]):focus-visible,
+.tm-stage[data-textless] .tm-mark:not([data-photo])[data-sel="true"] {
+  z-index: 24;
+}

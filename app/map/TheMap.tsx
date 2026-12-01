@@ -21,7 +21,12 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { SITE_NAME } from "@/lib/site";
+import {
+  SITE_ABOUT,
+  SITE_AUTHOR,
+  SITE_AUTHOR_URL,
+  SITE_NAME,
+} from "@/lib/site";
 import { CATEGORIES, type Category, type TimelineEvent } from "@/lib/types";
 import {
   CAT_LABEL,
@@ -158,6 +163,7 @@ export default function TheMap({
       window.removeEventListener("keydown", key);
     };
   }, [catsOpen]);
+  const aboutRef = useRef<HTMLDialogElement>(null);
   const vineRef = useRef<SVGGElement>(null);
   const vineLblRef = useRef<HTMLDivElement>(null);
 
@@ -886,7 +892,46 @@ export default function TheMap({
       <div className="tm-bar">
         <div className="tm-wordmark">
           <b>{SITE_NAME}</b>
+          <button
+            className="tm-about-btn"
+            aria-label={`About ${SITE_NAME}`}
+            title="About"
+            onClick={() => aboutRef.current?.showModal()}
+          >
+            ?
+          </button>
         </div>
+        <dialog
+          className="tm-about"
+          ref={aboutRef}
+          aria-labelledby="tm-about-title"
+          // a click on the backdrop (the dialog element itself) closes it
+          onClick={(e) => {
+            if (e.target === e.currentTarget) e.currentTarget.close();
+          }}
+        >
+          <div className="tm-about-body">
+            <h2 id="tm-about-title">{SITE_NAME}</h2>
+            <p>{SITE_ABOUT}</p>
+            <p className="tm-about-by">
+              Created by{" "}
+              {SITE_AUTHOR_URL ? (
+                <a href={SITE_AUTHOR_URL} target="_blank" rel="noreferrer">
+                  {SITE_AUTHOR}
+                </a>
+              ) : (
+                SITE_AUTHOR
+              )}
+            </p>
+            <button
+              className="tm-about-close"
+              aria-label="Close"
+              onClick={() => aboutRef.current?.close()}
+            >
+              ✕
+            </button>
+          </div>
+        </dialog>
 
         <div className="tm-bar-spacer" />
 
