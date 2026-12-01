@@ -1950,3 +1950,28 @@ span.tm-fb {
 .tm-stage[data-morph] .tm-lbl {
   animation: tm-fade-in 0.45s 0.35s backwards;
 }
+
+/* cover picture that is square or taller: shown whole over a blurred copy */
+.tm-cover-blur {
+  display: none;
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: 50% 30%;
+  filter: blur(22px) saturate(1.1) brightness(0.8);
+}
+.tm-head-cover[data-fit] {
+  min-height: 300px;
+  background: oklch(0.2 0.012 76);
+}
+.tm-head-cover[data-fit] .tm-cover-blur {
+  display: block;
+}
+.tm-head-cover[data-fit] .tm-cover-img {
+  object-fit: contain;
+  object-position: 50% 50% !important;
+  background: none;
+}
+.tm-head-cover[data-fit]::before {
+  background: none;
+}

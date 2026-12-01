@@ -74,6 +74,16 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
 
   // Resizable width (desktop slide-over only; the mobile bottom sheet
   // overrides width in CSS). null = default width from the stylesheet.
+  // Cover pictures that are square or taller can't fill a wide banner
+  // without slicing a face in half: those are shown whole over a blurred
+  // copy of themselves. Keyed by URL so it resets with the event.
+  const [tallCover, setTallCover] = useState<string | null>(null);
+  const checkCover = (img: HTMLImageElement | null) => {
+    if (!img || !img.complete || !img.naturalHeight) return;
+    const url = img.dataset.url ?? "";
+    const tall = img.naturalWidth / img.naturalHeight < 1.25;
+    setTallCover((cur) => (tall ? url : cur === url ? null : cur));
+  };
   const [width, setWidth] = useState<number | null>(null);
   const [resizing, setResizing] = useState(false);
   useEffect(() => {
@@ -192,10 +202,27 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
           </div>
 
           <div className="tm-panel-body" ref={bodyRef}>
-            <header className={shown.image ? "tm-head-cover" : undefined}>
+            <header
+              className={shown.image ? "tm-head-cover" : undefined}
+              data-fit={
+(shown.image && tallCover === shown.image.url) || undefined
+              }
+            >
+              {shown.image && (
+                <span
+                  className="tm-cover-blur"
+                  style={{ backgroundImage: `url("${shown.image.url}")` }}
+                  aria-hidden
+                />
+              )}
               {shown.image && (
                 <img
                   className="tm-cover-img"
+                  key={shown.image.url}
+                  ref={checkCover}
+                  data-url={shown.image.url}
+                  onLoad={(e) => checkCover(e.currentTarget)}
+                  style={{ objectPosition: shown.image.focus ?? undefined }}
                   src={shown.image.url}
                   // credit rides along in alt/tooltip instead of on-screen
                   alt={
