@@ -88,7 +88,11 @@ export default function TheMap({
   const lab = initialLab;
   const AXIS_H = RULER_H + (lab.eras !== "off" ? ERA_STRIP_H : 0);
   // Playback: world-u of the playhead while history is playing in, else null.
-  const [playU, setPlayU] = useState<number | null>(null);
+  // Starts at 0 (everything still offstage) so the record is never shown
+  // whole before the intro hides it.
+  const [playU, setPlayU] = useState<number | null>(
+    initialLab.motion ? 0 : null,
+  );
   const [playing, setPlaying] = useState(false);
   const playRef = useRef<{ raf: number | null; u: number }>({ raf: null, u: 0 });
   const [selected, setSelected] = useState<string | null>(null);
@@ -808,7 +812,10 @@ export default function TheMap({
   // Play the record in once on arrival; it is not replayable.
   useEffect(() => {
     if (!initialLab.motion) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPlayU(null);
+      return;
+    }
     const id = window.setTimeout(() => startPlay(0, INTRO_SECS), 350);
     return () => {
       window.clearTimeout(id);
