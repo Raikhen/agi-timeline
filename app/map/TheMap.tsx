@@ -768,7 +768,7 @@ export default function TheMap({
     let sc = null as ReturnType<typeof layoutScene> | null;
     for (let i = 0; i < 9; i++) {
       sc = layoutScene(filtered, {
-        mode,
+        mode: "log",
         s: L,
         w: dims.h,
         h: dims.w,
@@ -793,7 +793,7 @@ export default function TheMap({
     () =>
       vScene && lab.terrain
         ? terrainLayers(filtered, {
-            mode,
+            mode: "log",
             s: vScene.L,
             viewO: 0,
             w: vScene.L,
@@ -804,10 +804,10 @@ export default function TheMap({
     [vScene, lab, filtered, mode, dims.w],
   );
   const vTicks = useMemo(
-    () => (vScene ? genTicks(0, 1, vScene.L, mode) : []),
+    () => (vScene ? genTicks(0, 1, vScene.L, "log") : []),
     [vScene, mode],
   );
-  const vEras = useMemo(() => (vertical ? eraSpans(mode) : []), [vertical, mode]);
+  const vEras = useMemo(() => (vertical ? eraSpans("log") : []), [vertical, mode]);
 
   // The era under the reader's eye rides in a pill at the top; a "Today"
   // button jumps to the end until you're there.
@@ -816,7 +816,7 @@ export default function TheMap({
     const vs = vSceneRef.current;
     if (!sc || !vs) return;
     const u = (sc.scrollTop + sc.clientHeight * 0.35) / vs.L;
-    const era = eraSpans(modeRef.current).find((e) => u < e.u1);
+    const era = eraSpans("log").find((e) => u < e.u1);
     if (vEraRef.current && era) vEraRef.current.textContent = era.name;
     const atEnd = sc.scrollTop + sc.clientHeight > vs.L - 240;
     vTodayRef.current?.toggleAttribute("data-hidden", atEnd);
@@ -1118,7 +1118,9 @@ export default function TheMap({
                 />
               ))}
             </span>
-            {allCatsOn ? "Categories" : `${cats.length} of ${CATEGORIES.length}`}
+            <span className="tm-catbtn-text">
+              {allCatsOn ? "Categories" : `${cats.length} of ${CATEGORIES.length}`}
+            </span>
             <span className="tm-catbtn-caret" aria-hidden>
               ▾
             </span>

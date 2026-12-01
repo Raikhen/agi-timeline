@@ -2354,3 +2354,46 @@ span.tm-fb {
     padding-inline: 9px;
   }
 }
+
+/* narrow header: one row — title, categories, minimum importance */
+@media (max-width: 720px) {
+  .tm-bar::after {
+    display: none;
+  }
+  .tm-bar {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .tm-about-btn,
+  .tm-scale,
+  .tm-imp-cap,
+  .tm-catbtn-text {
+    display: none !important;
+  }
+  .tm-imp {
+    order: 0;
+    margin-right: 0;
+  }
+  .tm-imp-steps button {
+    width: 27px;
+    height: 30px;
+  }
+  .tm-root .tm-catbtn {
+    height: 32px;
+    padding: 0 8px;
+  }
+}
+@media (max-width: 720px) {
+  .tm-bar {
+    padding: 9px 10px;
+  }
+  .tm-wordmark {
+    margin-right: 0;
+  }
+  .tm-wordmark b {
+    font-size: 15px;
+  }
+  .tm-imp-steps button {
+    width: 25px;
+  }
+}
