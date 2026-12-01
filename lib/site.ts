@@ -14,4 +14,4 @@ export const SITE_ABOUT =
   "Documenting the trajectory towards AGI and beyond, to try to make sense of what's happening.";
 export const SITE_AUTHOR = "Dylan Fridman";
 /** The author's website; the name is plain text while this is empty. */
-export const SITE_AUTHOR_URL = "";
+export const SITE_AUTHOR_URL = "https://dylanfridman.com";
