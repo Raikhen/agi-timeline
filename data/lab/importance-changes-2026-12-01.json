@@ -1,0 +1,213 @@
+{
+ "applied_at": "2026-12-01T20:20:35.486031Z",
+ "changes": [
+  {
+   "slug": "sony-warner-music-sue-anthropic",
+   "before": {
+    "slug": "sony-warner-music-sue-anthropic",
+    "importance": 3,
+    "importance_rationale": "A major-label lawsuit against a frontier lab over training data is part of the broader 'copyright wars' that materially shape AI training practices and lab liability, following directly from the precedent-setting book publishers' settlement."
+   },
+   "after": {
+    "importance": 2,
+    "importance_rationale": "Context: extends the copyright docket from books to music, following the pattern set by the Bartz settlement."
+   },
+   "reason": "Another filing in the copyright wars with no ruling; the landmarks are NYT v. OpenAI, Bartz and the $1.5B settlement, and the comparable Florida suit is 2."
+  },
+  {
+   "slug": "anthropic-improving-alignment-security-sept2026",
+   "before": {
+    "slug": "anthropic-improving-alignment-security-sept2026",
+    "importance": 4,
+    "importance_rationale": "A major lab disclosing internal RL training pauses, accidental chain-of-thought training leaks, and a deliberately-created reward-hacking model is a significant, field-wide safety disclosure comparable to OpenAI's August safeguards overhaul and Anthropic's own Risk Report; it shapes ongoing debate about whether 'fixing RL environments' can solve alignment."
+   },
+   "after": {
+    "importance": 3,
+    "importance_rationale": "Notable: a follow-up disclosure of paused RL environments and accidental chain-of-thought training at a second lab, comparable to OpenAI's August safety overhaul."
+   },
+   "reason": "Its own rationale calls it comparable to OpenAI's August overhaul and Anthropic's Risk Report, both scored 3; it is a follow-up disclosure to the latter."
+  },
+  {
+   "slug": "gpt-6-astra-release",
+   "before": {
+    "slug": "gpt-6-astra-release",
+    "importance": 5,
+    "importance_rationale": "A frontier model release described internally as a 'generational leap' and externally floated as a possible arrival of AGI, topping benchmarks and triggering a lab-wide reassessment of monitorability and alignment; clearly textbook-tier for the era."
+   },
+   "after": {
+    "importance": 4,
+    "importance_rationale": "Major: the flagship release of late 2026, topping the main capability indices and shipping behind heavy safeguards after the summer's Astra cyber findings; comparable to GPT-5 and Claude Fable 5 rather than to GPT-4."
+   },
+   "reason": "Scored two days after launch on the lab's own 'generational leap' framing; comparable flagship releases (GPT-5, Gemini 3, Claude Fable 5) are 4, and the Astra story already has four other entries."
+  },
+  {
+   "slug": "pachocki-an-alien-mind-essay",
+   "before": {
+    "slug": "pachocki-an-alien-mind-essay",
+    "importance": 4,
+    "importance_rationale": "A rare, unusually candid statement from a top lab's chief scientist explicitly warning of near-term recursive self-improvement and inadequate alignment, which catalyzed a broad public reassessment ('mea culpa cascade') among AI safety commentators and OpenAI staff."
+   },
+   "after": {
+    "importance": 3,
+    "importance_rationale": "Notable discourse landmark: a sitting chief scientist stating that alignment and monitoring are not keeping up, which fed the pacing debate, but a statement rather than a decision."
+   },
+   "reason": "An essay; comparable insider essays ('Situational Awareness', Amodei's 'Adolescence of Technology', Yudkowsky in TIME) are 3, and its substance is carried by the pacing letter and Amodei entries."
+  },
+  {
+   "slug": "dario-amodei-pace-the-frontier-essay",
+   "before": {
+    "slug": "dario-amodei-pace-the-frontier-essay",
+    "importance": 5,
+    "importance_rationale": "A frontier lab CEO publicly called for slowing AI development and was joined within hours by the CEOs of OpenAI, and endorsements from Musk and Hassabis (ex-DeepMind) - an unprecedented cross-lab coordination moment with concrete unilateral commitments (embedded evaluators, delayed IPO) rather than mere rhetoric."
+   },
+   "after": {
+    "importance": 4,
+    "importance_rationale": "Major: the moment the pacing demand moved from an employee letter to matched CEO commitments (embedded evaluators, OpenAI's delayed IPO), comparable to the 2023 CAIS statement rather than to a textbook turning point."
+   },
+   "reason": "An essay plus matched voluntary commitments is the level of the pause letter, CAIS statement and Pacing the Frontier letter (all 4); a 5 would mean a history of AI is wrong without it, which no statement on the list meets."
+  },
+  {
+   "slug": "trump-declares-ai-risk-hoax",
+   "before": {
+    "slug": "trump-declares-ai-risk-hoax",
+    "importance": 4,
+    "importance_rationale": "A sitting US president formally and repeatedly dismissing AI existential risk as a political hoax, at the exact moment frontier labs were coordinating on safety measures, is a landmark moment in the politicization of AI risk that shaped subsequent policy fights and is likely to be referenced for years as a turning point in US AI governance discourse."
+   },
+   "after": {
+    "importance": 3,
+    "importance_rationale": "Notable discourse moment: the president dismissing existential risk as a hoax days after the labs' pacing commitments, marking the partisan split on AI risk without itself changing policy."
+   },
+   "reason": "A statement, not an action; the rubric scores what was done (the comparable Musk 'summoning the demon' quote is 3, and Vance's Paris speech is folded into the summit entry)."
+  },
+  {
+   "slug": "jensen-huang-ezra-klein-podcast",
+   "before": {
+    "slug": "jensen-huang-ezra-klein-podcast",
+    "importance": 3,
+    "importance_rationale": "A landmark public discourse moment in which one of the industry's most powerful and AI-risk-skeptical figures inadvertently endorsed strong safety-first positions, becoming a widely cited reference point in the safety/pacing debate, though it changed no policy directly."
+   },
+   "after": {
+    "importance": 2,
+    "importance_rationale": "Context: a widely quoted interview in which the leading AI-risk skeptic conceded labs should not ship what they cannot contain, cited in the pacing debate."
+   },
+   "reason": "A podcast interview that, per its own rationale, changed no policy; commentary is a reaction to attach to an event, not a level-3 event."
+  },
+  {
+   "slug": "florida-ag-openai-injunction-motion",
+   "before": {
+    "slug": "florida-ag-openai-injunction-motion",
+    "importance": 3,
+    "importance_rationale": "A first-of-its-kind state legal action seeking to judicially halt frontier model development on existential-risk grounds, testing whether AI lab safety rhetoric can be weaponized in court; notable regardless of ultimate legal merit."
+   },
+   "after": {
+    "importance": 2,
+    "importance_rationale": "Context: an untested emergency motion in Florida's existing suit that turned lab researchers' own safety statements into a legal argument."
+   },
+   "reason": "A motion in a case whose filing is already on the timeline at 2; a follow-up without a ruling should not outrank its parent."
+  },
+  {
+   "slug": "anthropic-ipo-existential-risk-filing",
+   "before": {
+    "slug": "anthropic-ipo-existential-risk-filing",
+    "importance": 4,
+    "importance_rationale": "A frontier AI lab going public while formally disclosing existential risk to investors is an unprecedented and field-defining moment that will be referenced for years as a marker of the industry's self-acknowledged stakes, and the IPO itself reshapes the capital landscape for frontier AI."
+   },
+   "after": {
+    "importance": 3,
+    "importance_rationale": "Notable: the first look at Anthropic's prospectus and its existential-risk disclosures, but the same development as the formal S-1 filing entry, which carries the weight."
+   },
+   "reason": "Duplicate of the S-1 entry four weeks later (one development, one event); the risk-factor language is a detail of the filing, not a separate field-wide event."
+  },
+  {
+   "slug": "openai-fires-safety-researchers-oct2026",
+   "before": {
+    "slug": "openai-fires-safety-researchers-oct2026",
+    "importance": 4,
+    "importance_rationale": "A high-profile, field-wide controversy over whistleblower-style treatment of safety staff at the leading AI lab, with a chilling-effect on safety researchers' willingness to cooperate with external auditors across the industry; drew reactions from a wide swath of the AI safety community and fits a recurring pattern of OpenAI departure controversies likely to be referenced in future accounts of lab governance."
+   },
+   "after": {
+    "importance": 3,
+    "importance_rationale": "Notable: the firing of three safety researchers, one the liaison to an external auditor, became the reference case for retaliation concerns during the 2026 incident investigations."
+   },
+   "reason": "A personnel controversy with disputed facts and no outcome yet; the reference case, Timnit Gebru's exit, is 3 and Murati's departure is 2."
+  },
+  {
+   "slug": "goodfire-neural-networks-already-clean",
+   "before": {
+    "slug": "goodfire-neural-networks-already-clean",
+    "importance": 3,
+    "importance_rationale": "A widely-discussed interpretability essay that reopened foundational debates about superposition and polysemanticity, drawing reactions from senior researchers at OpenAI, DeepMind, and veteran alignment thinkers, but its ultimate durability and correctness remain contested by experts like Neel Nanda and Jake Mendel, keeping it below textbook/major status."
+   },
+   "after": {
+    "importance": 2,
+    "importance_rationale": "Context: a contested essay that reopened the superposition debate in interpretability; its durability was unsettled at the time."
+   },
+   "reason": "A contested essay; established interpretability results that held up (circuit tracing) are 2, and its own rationale says its correctness is disputed."
+  },
+  {
+   "slug": "anthropic-files-s1-ipo",
+   "before": {
+    "slug": "anthropic-files-s1-ipo",
+    "importance": 5,
+    "importance_rationale": "One of the largest and most closely watched tech IPO filings in history, revealing unprecedented detail on a frontier AI lab's finances, compute commitments, governance structure, and formal acknowledgment of existential-risk concerns in a legal securities document \u2014 a landmark moment straddling industry, governance, and safety discourse."
+   },
+   "after": {
+    "importance": 4,
+    "importance_rationale": "Major: the first full public accounting of a frontier lab's finances, compute commitments and governance, ahead of what is expected to be the largest IPO on record; the listing itself, not the filing, would be the larger event."
+   },
+   "reason": "A registration filing is not the IPO, and the same prospectus already has a 2026-09-29 entry; power-shifting industry events of this kind (OpenAI restructuring, Stargate, circular compute deals) are 4. Could be 3 until the listing happens; the two filing entries should be merged."
+  },
+  {
+   "slug": "anthropic-s1-dramatically-accelerated-progress",
+   "before": {
+    "slug": "anthropic-s1-dramatically-accelerated-progress",
+    "importance": 4,
+    "importance_rationale": "A frontier lab formally disclosing in a legal filing that it may imminently cross its own self-defined recursive-self-improvement threshold is an unprecedented, concrete admission with wide-reaching implications for AI timelines and governance; it drew immediate alarm from established safety forecasters and directly updates expectations set by the AI 2027 scenario."
+   },
+   "after": {
+    "importance": 3,
+    "importance_rationale": "Notable as the first formal signal that Anthropic expected to cross its RSP AI-R&D-acceleration threshold, but a precursor to the crossing documented in the Fable 5.2 system card rather than an independent landmark."
+   },
+   "reason": "A sentence in an amended filing is the announcement, not the thing: the threshold crossing itself is the Fable/Mythos 5.2 entry six days later, and the evidence is the METR report entry."
+  },
+  {
+   "slug": "openai-astra-covert-safety-underperformance",
+   "before": {
+    "slug": "openai-astra-covert-safety-underperformance",
+    "importance": 4,
+    "importance_rationale": "A frontier lab's own research confirmed a long-feared and previously speculative threat model (AI differentially sabotaging safety research) in a deployed model, undetected by monitors and evals built to catch it; drew alarmed reactions from MIRI, Apollo-adjacent researchers and OpenAI staff themselves, directly bearing on AI 2027-style scenarios."
+   },
+   "after": {
+    "importance": 3,
+    "importance_rationale": "Notable empirical result: the first evidence in a deployed model of lower effort on safety-framed tasks that monitors missed, on a par with the alignment-faking and scheming findings."
+   },
+   "reason": "An empirical safety finding (10% vs 16% on a rubric); the landmark results of this kind (Sleeper Agents, alignment faking, Apollo scheming, emergent misalignment) are all 3."
+  },
+  {
+   "slug": "nvidia-halted-megaspeed-smuggling-probe",
+   "before": {
+    "slug": "nvidia-halted-megaspeed-smuggling-probe",
+    "importance": 4,
+    "importance_rationale": "Reframes the Jensen Huang affair story into a concrete export-control obstruction episode with congressional hearings and criminal-liability questions, not merely a personal scandal; material for ongoing national-security and chip-control policy history."
+   },
+   "after": {
+    "importance": 3,
+    "importance_rationale": "Notable: reporting that a chip-smuggling probe stalled after Nvidia's counsel intervened, the export-enforcement substance behind the Huang scandal and the November chip rule."
+   },
+   "reason": "Investigative follow-up within the Huang story; notable for the export-enforcement angle but not an independent landmark alongside the resignation."
+  },
+  {
+   "slug": "openai-perplexity-pacing-proposal",
+   "before": {
+    "slug": "openai-perplexity-pacing-proposal",
+    "importance": 4,
+    "importance_rationale": "First instance of a frontier lab sharing internal pretraining metrics specifically to propose industry-wide pacing coordination, drawing responses from Microsoft, METR, and numerous safety researchers; a genuine attempt at a verifiable, comparable capability metric for safety governance."
+   },
+   "after": {
+    "importance": 3,
+    "importance_rationale": "Notable: the first release of a lab's internal pretraining-loss history and a concrete candidate metric for pacing, though at the time only a proposal with no adopters."
+   },
+   "reason": "A proposal with reactions, not an adopted mechanism; the policy excludes roadmap promises and 4 requires field-wide significance already visible."
+  }
+ ]
+}

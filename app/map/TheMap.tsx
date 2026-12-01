@@ -53,6 +53,8 @@ const ERA_STRIP_H = 26;
 
 /** Seconds for the playhead to cross the whole record. */
 const INTRO_SECS = 5;
+/** Log/linear switch: how long the glide lasts (matches map.css). */
+const MORPH_MS = 800;
 
 /* ------------------------------------------------------- text measurement */
 
@@ -129,6 +131,11 @@ export default function TheMap({
   const animRef = useRef<number | null>(null);
   const sceneRef = useRef<ReturnType<typeof layoutScene> | null>(null);
   const hoverSlugRef = useRef<string | null>(null);
+  const morphTimer = useRef<number | undefined>(undefined);
+  const endMorph = useCallback(() => {
+    window.clearTimeout(morphTimer.current);
+    stageRef.current?.removeAttribute("data-morph");
+  }, []);
   const vineRef = useRef<SVGGElement>(null);
   const vineLblRef = useRef<HTMLDivElement>(null);
 
@@ -238,7 +245,7 @@ export default function TheMap({
     const p = new URLSearchParams(window.location.search);
     if (cats.length < CATEGORIES.length) p.set("cats", cats.join(","));
     else p.delete("cats");
-    if (minImp > 1) p.set("min", String(minImp));
+    if (minImp !== 3) p.set("min", String(minImp));
     else p.delete("min");
     if (mode !== "log") p.set("scale", mode);
     else p.delete("scale");
@@ -336,6 +343,16 @@ export default function TheMap({
         u0 + 1 / 200,
         uR >= 1 - U_PAD ? uR : timeToU(uToTime(uR, prev), next),
       );
+      // Morph: for a moment everything glides to its place on the new scale.
+      const stage = stageRef.current;
+      if (
+        stage &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        stage.dataset.morph = "1";
+        window.clearTimeout(morphTimer.current);
+        morphTimer.current = window.setTimeout(endMorph, MORPH_MS + 80);
+      }
       setMode(next);
       setView(clampView(u0, 1 / (u1 - u0)));
       setInteracted(true);
@@ -349,6 +366,7 @@ export default function TheMap({
     (e: ReactPointerEvent<HTMLDivElement>) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       stopAnim();
+      endMorph();
       setInteracted(true);
       const pts = pointersRef.current;
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -435,6 +453,7 @@ export default function TheMap({
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       stopAnim();
+      endMorph();
       setInteracted(true);
       const rect = el.getBoundingClientRect();
       const px = e.clientX - rect.left;

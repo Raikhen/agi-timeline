@@ -83,7 +83,7 @@ export default async function HomePage({
 
   const rawMin = typeof sp.min === "string" ? parseInt(sp.min, 10) : NaN;
   const initialMin =
-    Number.isFinite(rawMin) && rawMin >= 1 && rawMin <= 5 ? rawMin : 1;
+    Number.isFinite(rawMin) && rawMin >= 1 && rawMin <= 5 ? rawMin : 3;
 
   const initialScale: ScaleMode = sp.scale === "linear" ? "linear" : "log";
 
