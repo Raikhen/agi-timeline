@@ -29,8 +29,9 @@ import {
   dateToU,
   easeOutQuart,
   eraSpans,
-  LAB_LAYERS,
-  type LabLayer,
+  LAB_PRESETS,
+  labQuery,
+  type LabConfig,
   fmtCursorDate,
   fmtEventDate,
   genTicks,
@@ -49,16 +50,9 @@ import DetailPanel from "./DetailPanel";
 const RULER_H = 30;
 const ERA_STRIP_H = 26;
 
-const LAB_LABEL: Record<LabLayer, string> = {
-  plates: "Photos",
-  terrain: "Terrain",
-  eras: "Eras",
-};
-const LAB_TITLE: Record<LabLayer, string> = {
-  plates: "Photo plates for events that have a picture",
-  terrain: "Streamgraph of how thick the record is, by category",
-  eras: "Named eras along the top",
-};
+/** Seconds for the playhead to cross the whole record. */
+const INTRO_SECS = 7;
+const TOUR_SECS = 50;
 
 /* ------------------------------------------------------- text measurement */
 
@@ -75,7 +69,7 @@ interface Props {
   initialCats: Category[];
   initialMin: number;
   initialScale: ScaleMode;
-  initialLab: LabLayer[];
+  initialLab: LabConfig;
 }
 
 export default function TheMap({
@@ -91,9 +85,14 @@ export default function TheMap({
   const [cats, setCats] = useState<Category[]>(initialCats);
   const [minImp, setMinImp] = useState(initialMin);
   const [mode, setMode] = useState<ScaleMode>(initialScale);
-  const [lab, setLab] = useState<LabLayer[]>(initialLab);
-  const labOn = (l: LabLayer) => lab.includes(l);
-  const AXIS_H = RULER_H + (lab.includes("eras") ? ERA_STRIP_H : 0);
+  const [lab, setLab] = useState<LabConfig>(initialLab);
+  const setLabKey = <K extends keyof LabConfig>(k: K, v: LabConfig[K]) =>
+    setLab((prev) => ({ ...prev, [k]: v }));
+  const AXIS_H = RULER_H + (lab.eras !== "off" ? ERA_STRIP_H : 0);
+  // Playback: world-u of the playhead while history is playing in, else null.
+  const [playU, setPlayU] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const playRef = useRef<{ raf: number | null; u: number }>({ raf: null, u: 0 });
   const [selected, setSelected] = useState<string | null>(null);
   const [interacted, setInteracted] = useState(false);
   const [fontTick, setFontTick] = useState(0);
@@ -239,8 +238,9 @@ export default function TheMap({
     else p.delete("min");
     if (mode !== "log") p.set("scale", mode);
     else p.delete("scale");
-    if (lab.length > 0) p.set("lab", lab.join(","));
-    else p.delete("lab");
+    for (const k of ["lab", "photos", "lines", "terrain", "eras", "motion"])
+      p.delete(k);
+    for (const [k, v] of Object.entries(labQuery(lab))) p.set(k, v);
     const qs = p.toString();
     window.history.replaceState(
       null,
@@ -634,7 +634,8 @@ export default function TheMap({
       h: dims.h,
       axisH: AXIS_H,
       tier,
-      plates: lab.includes("plates"),
+      photos: lab.photos,
+      curve: lab.lines === "curve",
       selectedSlug: selected,
       measureUi: measure.ui,
       measureMono: measure.mono,
@@ -643,8 +644,10 @@ export default function TheMap({
   sceneRef.current = scene;
 
   const terrain = useMemo(() => {
-    if (!lab.includes("terrain") || !scene || dims.w <= 0) return null;
-    const room = dims.h - AXIS_H - (scene.plates.length > 0 ? 330 : 60);
+    if (!lab.terrain || !scene || dims.w <= 0) return null;
+    const bands =
+      scene.plates.length === 0 ? 0 : lab.photos === "strip" ? 1 : 2;
+    const room = dims.h - AXIS_H - 60 - bands * 135;
     return terrainLayers(filtered, {
       mode,
       s,
@@ -656,7 +659,7 @@ export default function TheMap({
   }, [lab, scene, filtered, mode, s, view.o, dims, AXIS_H]);
 
   const eras = useMemo(
-    () => (lab.includes("eras") ? eraSpans(mode) : null),
+    () => (lab.eras !== "off" ? eraSpans(mode) : null),
     [lab, mode],
   );
 
@@ -692,6 +695,77 @@ export default function TheMap({
     },
     [hitTestMarker, selectSlug],
   );
+
+  /* ---------------------------------------------------------- playback */
+
+  const stopPlay = useCallback(() => {
+    const pr = playRef.current;
+    if (pr.raf !== null) cancelAnimationFrame(pr.raf);
+    pr.raf = null;
+    setPlaying(false);
+  }, []);
+
+  // Sweep the playhead from `fromU` to the present over `secs` (for the
+  // whole record; a partial sweep takes proportionally less).
+  const startPlay = useCallback(
+    (fromU: number, secs: number, follow = false) => {
+      stopPlay();
+      const pr = playRef.current;
+      pr.u = fromU;
+      setPlayU(fromU);
+      setPlaying(true);
+      let last = performance.now();
+      const step = (now: number) => {
+        pr.u += (now - last) / 1000 / secs;
+        last = now;
+        if (pr.u >= 1) {
+          pr.raf = null;
+          setPlayU(null);
+          setPlaying(false);
+          return;
+        }
+        setPlayU(pr.u);
+        // The tour's camera rides along, holding the playhead at 62% across.
+        if (follow) setView((v) => clampView(pr.u - 0.62 / v.z, v.z));
+        pr.raf = requestAnimationFrame(step);
+      };
+      pr.raf = requestAnimationFrame(step);
+    },
+    [stopPlay],
+  );
+
+  // Motion on: play the record in once on arrival. Motion off: clear.
+  useEffect(() => {
+    if (!lab.motion) {
+      stopPlay();
+      setPlayU(null);
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setTimeout(() => startPlay(0, INTRO_SECS), 350);
+    return () => {
+      window.clearTimeout(id);
+      stopPlay();
+    };
+  }, [lab.motion, startPlay, stopPlay]);
+
+  const onPlayButton = useCallback(() => {
+    if (playing) {
+      stopPlay(); // pause — the playhead stays where it is
+    } else {
+      const v = viewRef.current;
+      // Resume a paused run; otherwise start from the left edge of the view.
+      const from = playU !== null ? playU : v.z > 1.05 ? Math.max(0, v.o) : 0;
+      // The slow tour runs zoomed in, so second-tier events get their turn.
+      stopAnim();
+      const z = Math.max(v.z, 3);
+      setView(clampView(from - 0.62 / z, z));
+      setInteracted(true);
+      startPlay(from, TOUR_SECS, true);
+    }
+  }, [playing, playU, startPlay, stopPlay, stopAnim]);
+
+  const future = (u: number) => (playU !== null && u > playU) || undefined;
 
   const toggleCat = useCallback((c: Category) => {
     setCats((prev) =>
@@ -776,25 +850,6 @@ export default function TheMap({
           </div>
         </div>
 
-        <div className="tm-lab" role="group" aria-label="Experimental visuals">
-          <div className="tm-lab-steps">
-            {LAB_LAYERS.map((l) => (
-              <button
-                key={l}
-                aria-pressed={labOn(l)}
-                title={LAB_TITLE[l]}
-                onClick={() =>
-                  setLab((prev) =>
-                    prev.includes(l) ? prev.filter((x) => x !== l) : [...prev, l],
-                  )
-                }
-              >
-                {LAB_LABEL[l]}
-              </button>
-            ))}
-          </div>
-        </div>
-
         <div
           className="tm-scale"
           role="group"
@@ -834,9 +889,88 @@ export default function TheMap({
         </span>
       </div>
 
+      {/* ---- lab bar: versions + individual switches ---- */}
+      <div className="tm-labbar" role="group" aria-label="Experimental visuals">
+        <a className="tm-labbar-cap" href="/lab" title="All versions">
+          Lab
+        </a>
+        <div className="tm-seg" aria-label="Version">
+          {LAB_PRESETS.map((pr) => {
+            const on = JSON.stringify(pr.cfg) === JSON.stringify(lab);
+            return (
+              <button
+                key={pr.id}
+                aria-pressed={on}
+                title={`${pr.name} — ${pr.blurb}`}
+                onClick={() => setLab(pr.cfg)}
+              >
+                {pr.id} · {pr.name}
+              </button>
+            );
+          })}
+        </div>
+        <div className="tm-bar-spacer" />
+        <label className="tm-pick">
+          Photos
+          <select
+            value={lab.photos}
+            onChange={(e) =>
+              setLabKey("photos", e.target.value as LabConfig["photos"])
+            }
+          >
+            <option value="off">Off</option>
+            <option value="strip">Strip</option>
+            <option value="medals">Portraits</option>
+            <option value="plates">Plates</option>
+          </select>
+        </label>
+        <label className="tm-pick">
+          Eras
+          <select
+            value={lab.eras}
+            onChange={(e) =>
+              setLabKey("eras", e.target.value as LabConfig["eras"])
+            }
+          >
+            <option value="off">Off</option>
+            <option value="strip">Strip</option>
+            <option value="bands">Bands</option>
+          </select>
+        </label>
+        <div className="tm-seg">
+          <button
+            aria-pressed={lab.lines === "curve"}
+            onClick={() =>
+              setLabKey("lines", lab.lines === "curve" ? "straight" : "curve")
+            }
+          >
+            Curves
+          </button>
+          <button
+            aria-pressed={lab.terrain}
+            onClick={() => setLabKey("terrain", !lab.terrain)}
+          >
+            Terrain
+          </button>
+          <button
+            aria-pressed={lab.motion}
+            onClick={() => setLabKey("motion", !lab.motion)}
+          >
+            Motion
+          </button>
+        </div>
+        {lab.motion && (
+          <button className="tm-play" onClick={onPlayButton}>
+            {playing ? "❚❚ Pause" : playU !== null ? "▶ Resume" : "▶ Play"}
+          </button>
+        )}
+      </div>
+
       {/* ---- stage ---- */}
       <div
         className="tm-stage"
+        data-motion={lab.motion || undefined}
+        data-playing={playU !== null || undefined}
         ref={stageRef}
         tabIndex={0}
         role="region"
@@ -857,7 +991,8 @@ export default function TheMap({
 
         {scene && (
           <>
-            {/* lab: era bands + name strip (viewport space) */}
+            {/* lab: eras (viewport space) — a name strip under the ruler;
+                "bands" also tints and divides the stage below it */}
             {eras &&
               eras.map((e, i) => {
                 const x0 = Math.max(0, (e.u0 - view.o) * s);
@@ -868,7 +1003,9 @@ export default function TheMap({
                   <div
                     key={e.from}
                     className="tm-era"
+                    data-mode={lab.eras}
                     data-alt={i % 2 === 1 || undefined}
+                    data-future={future(e.u0)}
                     style={{ left: x0, width: wide, top: RULER_H }}
                     aria-hidden
                   >
@@ -889,6 +1026,13 @@ export default function TheMap({
                 width={dims.w}
                 height={dims.h}
                 aria-hidden
+                style={
+                  playU !== null
+                    ? {
+                        clipPath: `inset(0 ${Math.max(0, dims.w - (playU - view.o) * s)}px 0 0)`,
+                      }
+                    : undefined
+                }
               >
                 {terrain.map((l) => (
                   <path
@@ -902,6 +1046,38 @@ export default function TheMap({
 
             {/* the one axis — fixed, horizontal, full width */}
             <div className="tm-axis" style={{ top: scene.axisY }} aria-hidden />
+
+            {/* leaders: one viewport-sized SVG, paths in world coordinates */}
+            <svg
+              className="tm-leaders"
+              width={dims.w}
+              height={dims.h}
+              aria-hidden
+            >
+              <g transform={`translate(${-view.o * s},0)`}>
+                {scene.leaders.map((l) => (
+                  <path
+                    key={l.key}
+                    d={l.d}
+                    pathLength={1}
+                    data-tint={l.tint || undefined}
+                    data-future={future(l.u)}
+                    style={{ "--c": `var(--tm-cat-${l.cat})` } as CSSProperties}
+                  />
+                ))}
+              </g>
+            </svg>
+
+            {/* playhead */}
+            {playU !== null && (
+              <div
+                className="tm-playhead"
+                style={{ transform: `translateX(${(playU - view.o) * s}px)` }}
+                aria-hidden
+              >
+                <span>{fmtCursorDate(playU, s, mode).replace(/^.* /, "")}</span>
+              </div>
+            )}
 
             {/* panning world layer */}
             <div
@@ -920,40 +1096,15 @@ export default function TheMap({
                 </span>
               ))}
 
-              {/* leader lines */}
-              {scene.labels.map((l) => (
-                <span
-                  key={`ld${l.slug}`}
-                  className="tm-leader"
-                  style={{
-                    left: l.leader.x,
-                    top: Math.min(l.leader.y1, l.leader.y2),
-                    height: Math.max(1, Math.abs(l.leader.y2 - l.leader.y1)),
-                  }}
-                />
-              ))}
-
-              {/* lab: photo plates + their leaders */}
-              {scene.plates.map((p) => (
-                <span
-                  key={`pl${p.slug}`}
-                  className="tm-leader tm-leader-plate"
-                  style={
-                    {
-                      left: p.leader.x,
-                      top: Math.min(p.leader.y1, p.leader.y2),
-                      height: Math.max(1, Math.abs(p.leader.y2 - p.leader.y1)),
-                      "--c": `var(--tm-cat-${p.cat})`,
-                    } as CSSProperties
-                  }
-                />
-              ))}
+              {/* lab: photo plates */}
               {scene.plates.map((p) => (
                 <div
                   key={`p${p.slug}`}
                   className="tm-plate"
                   aria-hidden
                   data-side={p.side}
+                  data-mode={lab.photos}
+                  data-future={future(p.u)}
                   data-imp={p.imp}
                   data-kind={p.image.kind}
                   data-sel={selected === p.slug || undefined}
@@ -991,6 +1142,7 @@ export default function TheMap({
                   className="tm-mark"
                   data-slug={m.ev.slug}
                   data-imp={m.ev.importance}
+                  data-future={future(m.u)}
                   data-sel={selected === m.ev.slug || undefined}
                   style={
                     {
@@ -1019,21 +1171,51 @@ export default function TheMap({
               {scene.labels.map((l) => (
                 <div
                   key={l.slug}
-                  className="tm-lbl"
+                  className={l.medal ? "tm-lbl tm-medal" : "tm-lbl"}
                   aria-hidden
                   data-imp={l.imp}
+                  data-dir={l.dir}
+                  data-future={future(l.u)}
                   data-sel={selected === l.slug || undefined}
                   style={
                     {
-                      left: l.x,
+                      left: l.a + l.w / 2,
                       top: l.y,
+                      width: l.medal ? l.w : undefined,
                       "--c": `var(--tm-cat-${l.cat})`,
                     } as CSSProperties
                   }
                   onClick={() => guardedSelect(l.slug)}
                 >
-                  <b>{l.title}</b>
-                  <i>{l.year}</i>
+                  {l.medal ? (
+                    <>
+                      <span
+                        className="tm-medal-img"
+                        style={{ width: l.medal.d, height: l.medal.d }}
+                      >
+                        <img
+                          src={thumbUrl(l.medal.image.url, 250)}
+                          alt=""
+                          loading="lazy"
+                          draggable={false}
+                          style={{
+                            objectPosition: l.medal.image.focus ?? "50% 25%",
+                          }}
+                        />
+                      </span>
+                      <span className="tm-medal-text">
+                        {l.medal.lines.map((ln, i) => (
+                          <b key={i}>{ln}</b>
+                        ))}
+                        <i>{l.year}</i>
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <b>{l.title}</b>
+                      <i>{l.year}</i>
+                    </>
+                  )}
                 </div>
               ))}
             </div>
@@ -1068,7 +1250,7 @@ export default function TheMap({
         filtered={filtered}
         view={view}
         mode={mode}
-        byCategory={lab.includes("terrain")}
+        byCategory={lab.terrain}
         onNavigate={(o) => {
           stopAnim();
           setInteracted(true);

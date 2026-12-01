@@ -11,7 +11,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { EventImage } from "@/lib/types";
 import TheMap from "./map/TheMap";
-import { LAB_LAYERS, type LabLayer } from "./map/lib";
+import { parseLab } from "./map/lib";
 import type { ScaleMode } from "./map/lib";
 import "./map/map.css";
 
@@ -79,10 +79,7 @@ export default async function HomePage({
 
   const initialScale: ScaleMode = sp.scale === "linear" ? "linear" : "log";
 
-  const initialLab: LabLayer[] =
-    typeof sp.lab === "string"
-      ? LAB_LAYERS.filter((l) => (sp.lab as string).split(",").includes(l))
-      : [];
+  const initialLab = parseLab(sp);
 
   return (
     <div className={`${ui.variable} ${mono.variable}`}>

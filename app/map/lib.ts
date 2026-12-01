@@ -328,19 +328,24 @@ export interface SceneLabel {
   slug: string;
   cat: Category;
   imp: number;
+  u: number;
   title: string;
   year: string;
-  /** Center x / center y of the chip. */
-  x: number;
+  /** Left edge, vertical center, width of the chip. */
+  a: number;
   y: number;
   w: number;
-  leader: { x: number; y1: number; y2: number };
+  /** Which way the chip hangs off its leader: 0 = centered on it. */
+  dir: -1 | 0 | 1;
+  /** Medallion labels: round picture + wrapped title. */
+  medal?: { image: EventImage; d: number; lines: string[] };
 }
 
 export interface ScenePlate {
   slug: string;
   cat: Category;
   imp: number;
+  u: number;
   title: string;
   year: string;
   image: EventImage;
@@ -352,15 +357,27 @@ export interface ScenePlate {
   w: number;
   imgH: number;
   capH: number;
-  leader: { x: number; y1: number; y2: number };
+}
+
+/** A connector from a marker to its label or picture, as an SVG path. */
+export interface SceneLeader {
+  key: string;
+  cat: Category;
+  u: number;
+  d: string;
+  /** Leaders to pictures take the category hue; label leaders stay grey. */
+  tint: boolean;
 }
 
 export interface Scene {
   markers: SceneMarker[];
   labels: SceneLabel[];
   plates: ScenePlate[];
+  leaders: SceneLeader[];
   axisY: number;
 }
+
+export type PhotoMode = "off" | "plates" | "strip" | "medals";
 
 export interface SceneOpts {
   /** Active time-scale mode. */
@@ -374,8 +391,10 @@ export interface SceneOpts {
   axisH: number;
   /** Minimum importance eligible for a static label. */
   tier: number;
-  /** Lab: give events that have a picture a photo plate instead of a label. */
-  plates?: boolean;
+  /** Lab: how events that have a picture show it on the map. */
+  photos?: PhotoMode;
+  /** Lab: curved leaders, with labels hanging off them like flags. */
+  curve?: boolean;
   selectedSlug: string | null;
   measureUi: (text: string, px: number, weight: number) => number;
   measureMono: (text: string, px: number) => number;
@@ -389,6 +408,8 @@ const LABEL_ROW_H = 21; // minimum row pitch; rows spread wider when room allows
 const MAX_LABEL_ROWS = 6;
 const LABEL_GAP = 14; // min horizontal gap between label chips
 const LEADER_HALF = 5; // half-width of the sliver a leader reserves
+const HOOK = 16; // curved leaders: how far sideways the label hangs
+const MEDAL_ROWS = 3; // label rows a medallion spans
 
 interface Interval {
   a: number;
@@ -410,9 +431,97 @@ function fits(
   return true;
 }
 
+const f1 = (n: number) => n.toFixed(1);
+
+/** Straight vertical connector. */
+function lineV(x: number, y1: number, y2: number): string {
+  return `M${f1(x)},${f1(y1)}L${f1(x)},${f1(y2)}`;
+}
+/** Leaves (x1,y1) vertically, arrives at (x2,y2) horizontally. */
+function curveToSide(x1: number, y1: number, x2: number, y2: number): string {
+  return `M${f1(x1)},${f1(y1)}C${f1(x1)},${f1(y1 + (y2 - y1) * 0.7)} ${f1(x1)},${f1(y2)} ${f1(x2)},${f1(y2)}`;
+}
+/** S-curve, vertical at both ends. */
+function curveS(x1: number, y1: number, x2: number, y2: number): string {
+  const ym = (y1 + y2) / 2;
+  return `M${f1(x1)},${f1(y1)}C${f1(x1)},${f1(ym)} ${f1(x2)},${f1(ym)} ${f1(x2)},${f1(y2)}`;
+}
+
+/**
+ * Centers for items that want to sit at `desired` (ascending) but must stay
+ * `step` apart and in order: least-squares displacement by pooling adjacent
+ * violators, then clamped into [lo, hi].
+ */
+function spreadApart(
+  desired: number[],
+  step: number,
+  lo: number,
+  hi: number,
+): number[] {
+  const blocks: Array<{ sum: number; n: number }> = [];
+  desired.forEach((d, i) => {
+    blocks.push({ sum: d - i * step, n: 1 });
+    while (blocks.length > 1) {
+      const b = blocks[blocks.length - 1];
+      const a = blocks[blocks.length - 2];
+      if (a.sum / a.n <= b.sum / b.n) break;
+      a.sum += b.sum;
+      a.n += b.n;
+      blocks.pop();
+    }
+  });
+  const out: number[] = [];
+  for (const b of blocks)
+    for (let k = 0; k < b.n; k++) out.push(b.sum / b.n + out.length * step);
+  const n = out.length;
+  for (let i = 0; i < n; i++) out[i] = Math.max(out[i], lo + i * step);
+  for (let i = n - 1; i >= 0; i--)
+    out[i] = Math.min(out[i], hi - (n - 1 - i) * step);
+  return out;
+}
+
+/** Greedy word wrap into at most `maxLines` lines, ellipsis on overflow. */
+function wrapLines(
+  text: string,
+  maxW: number,
+  maxLines: number,
+  measure: (t: string) => number,
+): string[] {
+  const words = text.split(/\s+/);
+  const lines: string[] = [];
+  let cur = "";
+  for (let i = 0; i < words.length; i++) {
+    const next = cur ? `${cur} ${words[i]}` : words[i];
+    if (cur && measure(next) > maxW) {
+      if (lines.length === maxLines - 1) {
+        let last = `${cur}…`;
+        while (measure(last) > maxW && last.length > 4)
+          last = `${last.slice(0, -2).trimEnd()}…`;
+        lines.push(last);
+        return lines;
+      }
+      lines.push(cur);
+      cur = words[i];
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+const byPriority = (a: SceneMarker, b: SceneMarker) =>
+  b.ev.importance !== a.ev.importance
+    ? b.ev.importance - a.ev.importance
+    : b.ev.date < a.ev.date
+      ? -1
+      : 1;
+
 export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   const axisY = o.axisH + (o.h - o.axisH) * 0.5;
   const half = (o.h - o.axisH) * 0.5;
+  const photos: PhotoMode = o.photos ?? "off";
+  const curve = !!o.curve;
 
   /* ---- markers: beeswarm around the axis ---- */
   const swarmLast: Array<{ x: number; r: number }> = SWARM_OFFSETS.map(() => ({
@@ -452,53 +561,70 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     bySlug.set(ev.slug, m);
   }
 
+  const leaders: SceneLeader[] = [];
+  const eligible = (m: SceneMarker) =>
+    m.ev.importance >= o.tier || m.ev.slug === o.selectedSlug;
+
   /* ---- geometry of the label tracks ---- */
   // First label row center, from axis: clear daylight between the marker
   // swarm and the text band. Shrinks back toward the swarm when the stage is
   // too short to afford it.
-  const labelBase = SWARM_ZONE + clamp(half - SWARM_ZONE - 3 * LABEL_ROW_H, 14, 34);
+  const labelBase =
+    SWARM_ZONE + clamp(half - SWARM_ZONE - 3 * LABEL_ROW_H, 14, 34);
   const EDGE = 12; // keep-out at the stage top/bottom
 
-  /* ---- plates: one band of pictures along the top and bottom edges ---- */
-  // Sized from the room each half has; too short a stage gets no plates.
+  /* ---- pictures in bands along the stage edges (plates / strip) ---- */
+  const banded = photos === "plates" || photos === "strip";
   const plateDims =
-    !o.plates || half < 250
+    !banded || half < 250
       ? null
       : half < 320
-        ? { w: 128, imgH: 80, capH: 50 }
-        : { w: 164, imgH: 102, capH: 52 };
+        ? { w: 124, imgH: 78, capH: 50 }
+        : photos === "strip"
+          ? { w: 140, imgH: 90, capH: 52 }
+          : { w: 164, imgH: 102, capH: 52 };
   const PLATE_GAP = 14;
   const PLATE_EDGE = 8;
   const plateBand = plateDims
     ? PLATE_EDGE + plateDims.capH + plateDims.imgH + 10
     : 0;
   const plates: ScenePlate[] = [];
-  const plateSlugs = new Set<string>();
+  const pictured = new Set<string>();
   // Leader slivers the plates need kept clear in every label row, per side.
   const plateLeaders: number[][] = [[], []];
-  if (plateDims) {
+  const mkPlate = (m: SceneMarker, side: 0 | 1, cx: number): ScenePlate => {
+    const { w, imgH, capH } = plateDims!;
+    return {
+      slug: m.ev.slug,
+      cat: m.ev.category,
+      imp: m.ev.importance,
+      u: m.u,
+      title: m.ev.title,
+      year: eventYear(m.ev),
+      image: m.ev.image!,
+      side,
+      x: cx,
+      imgTop:
+        side === 0
+          ? o.axisH + PLATE_EDGE + capH
+          : o.h - PLATE_EDGE - capH - imgH,
+      w,
+      imgH,
+      capH,
+    };
+  };
+  const withPicture = () =>
+    markers.filter((m) => m.ev.image != null && eligible(m)).sort(byPriority);
+
+  if (plateDims && photos === "plates") {
     const occ: Interval[][] = [[], []];
-    const pc = markers
-      .filter(
-        (m) =>
-          m.ev.image != null &&
-          (m.ev.importance >= o.tier || m.ev.slug === o.selectedSlug),
-      )
-      .sort((a, b) =>
-        b.ev.importance !== a.ev.importance
-          ? b.ev.importance - a.ev.importance
-          : b.ev.date < a.ev.date
-            ? -1
-            : 1,
-      );
-    const { w, imgH, capH } = plateDims;
+    const { w, imgH } = plateDims;
     // The picture may slide sideways under its (vertical) leader, as long as
     // the leader still lands on it.
     const slides = [0, -0.2, 0.2, -0.4, 0.4].map((f) => f * w);
-    for (const m of pc) {
+    for (const m of withPicture()) {
       const lean = m.y > axisY ? 1 : m.y < axisY ? 0 : -1;
-      const first =
-        lean >= 0 ? lean : occ[0].length <= occ[1].length ? 0 : 1;
+      const first = lean >= 0 ? lean : occ[0].length <= occ[1].length ? 0 : 1;
       let done = false;
       for (const side of [first, 1 - first] as Array<0 | 1>) {
         for (const dx of slides) {
@@ -509,29 +635,19 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
           const b = cx + w / 2 + PLATE_GAP / 2;
           if (!fits(occ[side], a, b)) continue;
           occ[side].push({ a, b });
-          const imgTop =
-            side === 0
-              ? o.axisH + PLATE_EDGE + capH
-              : o.h - PLATE_EDGE - capH - imgH;
-          plates.push({
-            slug: m.ev.slug,
+          const p = mkPlate(m, side, cx);
+          plates.push(p);
+          leaders.push({
+            key: m.ev.slug,
             cat: m.ev.category,
-            imp: m.ev.importance,
-            title: m.ev.title,
-            year: eventYear(m.ev),
-            image: m.ev.image!,
-            side,
-            x: cx,
-            imgTop,
-            w,
-            imgH,
-            capH,
-            leader:
+            u: m.u,
+            tint: true,
+            d:
               side === 0
-                ? { x: m.x, y1: imgTop + imgH, y2: m.y - m.r - 3 }
-                : { x: m.x, y1: m.y + m.r + 3, y2: imgTop },
+                ? lineV(m.x, p.imgTop + imgH, m.y - m.r - 3)
+                : lineV(m.x, m.y + m.r + 3, p.imgTop),
           });
-          plateSlugs.add(m.ev.slug);
+          pictured.add(m.ev.slug);
           plateLeaders[side].push(m.x);
           m.labeled = true;
           done = true;
@@ -542,13 +658,59 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     }
   }
 
+  // Strip: one row of pictures along the top, in date order, each as close
+  // to its event as its neighbours allow, tied down by an S-curve. The top
+  // half belongs to the curves; text labels go below the axis.
+  if (plateDims && photos === "strip") {
+    const { w, imgH } = plateDims;
+    const step = w + PLATE_GAP;
+    const lo = w / 2 + 10;
+    const hi = o.s - 10 - w / 2;
+    const maxDrift = step * 1.5;
+    let chosen: SceneMarker[] = [];
+    let centers: number[] = [];
+    for (const m of withPicture()) {
+      if ((chosen.length + 1) * step > hi - lo + step) break;
+      const trial = [...chosen, m].sort((p, q) => p.x - q.x);
+      const cs = spreadApart(
+        trial.map((t) => t.x),
+        step,
+        lo,
+        hi,
+      );
+      if (trial.some((t, i) => Math.abs(cs[i] - t.x) > maxDrift)) continue;
+      chosen = trial;
+      centers = cs;
+    }
+    chosen.forEach((m, i) => {
+      const p = mkPlate(m, 0, centers[i]);
+      plates.push(p);
+      leaders.push({
+        key: m.ev.slug,
+        cat: m.ev.category,
+        u: m.u,
+        tint: true,
+        d: curve
+          ? curveS(p.x, p.imgTop + imgH, m.x, m.y - m.r - 3)
+          : `M${f1(p.x)},${f1(p.imgTop + imgH)}L${f1(m.x)},${f1(m.y - m.r - 3)}`,
+      });
+      pictured.add(m.ev.slug);
+      m.labeled = true;
+    });
+  }
+
+  const stripOn = photos === "strip" && plateDims !== null;
   const rowsFor = (room: number) =>
     Math.max(
       1,
-      Math.min(MAX_LABEL_ROWS, Math.floor((room - labelBase - EDGE) / LABEL_ROW_H) + 1),
+      Math.min(
+        MAX_LABEL_ROWS,
+        Math.floor((room - labelBase - EDGE) / LABEL_ROW_H) + 1,
+      ),
     );
-  const rowsAbove = rowsFor(axisY - o.axisH - plateBand);
-  const rowsBelow = rowsFor(o.h - axisY - plateBand);
+  const band = photos === "plates" ? plateBand : 0;
+  const rowsAbove = stripOn ? 0 : rowsFor(axisY - o.axisH - band);
+  const rowsBelow = rowsFor(o.h - axisY - band);
   // Spread the rows across the room each side actually has, rather than
   // stacking them at minimum pitch against the swarm — on tall stages the
   // label band breathes over the whole half instead of hugging the axis.
@@ -556,8 +718,8 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     rows > 1
       ? Math.max(LABEL_ROW_H, (room - labelBase - EDGE) / (rows - 1))
       : LABEL_ROW_H;
-  const gapAbove = gapFor(axisY - o.axisH - plateBand, rowsAbove);
-  const gapBelow = gapFor(o.h - axisY - plateBand, rowsBelow);
+  const gapAbove = gapFor(axisY - o.axisH - band, rowsAbove);
+  const gapBelow = gapFor(o.h - axisY - band, rowsBelow);
 
   // occupied[side][row] — side 0 = above, 1 = below. Row arrays hold label
   // intervals and reserved leader slivers.
@@ -576,18 +738,12 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
 
   /* ---- labels: importance desc, then recency desc ---- */
   const candidates = markers
-    .filter((m) => m.ev.importance >= o.tier && !plateSlugs.has(m.ev.slug))
-    .sort((a, b) =>
-      b.ev.importance !== a.ev.importance
-        ? b.ev.importance - a.ev.importance
-        : b.ev.date < a.ev.date
-          ? -1
-          : 1,
-    );
+    .filter((m) => m.ev.importance >= o.tier && !pictured.has(m.ev.slug))
+    .sort(byPriority);
   // Selected event's label is always attempted first.
   if (o.selectedSlug) {
     const sel = bySlug.get(o.selectedSlug);
-    if (sel && !plateSlugs.has(sel.ev.slug)) {
+    if (sel && !pictured.has(sel.ev.slug)) {
       const i = candidates.indexOf(sel);
       if (i > 0) {
         candidates.splice(i, 1);
@@ -599,77 +755,269 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   }
 
   const labels: SceneLabel[] = [];
+  const canMedal =
+    photos === "medals" &&
+    Math.max(occupied[0].length, occupied[1].length) >= MEDAL_ROWS;
   for (const m of candidates) {
     const big = m.ev.importance === 5;
     const fontPx = big ? 13 : 12;
     const fontWt = big ? 600 : 500;
     const yearW = o.measureMono(eventYear(m.ev), 9.5);
+
+    // A medallion — round picture with the title wrapped beside it — when
+    // the event has a picture and there's a three-row block to hold it.
+    let medal: SceneLabel["medal"];
     let title = m.ev.title;
-    let titleW = o.measureUi(title, fontPx, fontWt);
-    // Never let a single label exceed the viewport: truncate with ellipsis.
-    const maxTitleW = o.w - 32 - 7 - yearW;
-    while (titleW > maxTitleW && title.length > 12) {
-      const ratio = Math.min(0.94, maxTitleW / titleW);
-      title = `${title.replace(/…$/, "").slice(0, Math.floor(title.length * ratio) - 1).trimEnd()}…`;
-      titleW = o.measureUi(title, fontPx, fontWt);
+    let w: number;
+    let span = 1;
+    if (canMedal && m.ev.image != null) {
+      const d = big ? 58 : 50;
+      const lines = wrapLines(title, 150, 3, (t) => o.measureUi(t, 12, fontWt));
+      const textW = Math.max(
+        ...lines.map((l) => o.measureUi(l, 12, fontWt)),
+        yearW,
+      );
+      medal = { image: m.ev.image, d, lines };
+      w = d + 9 + textW + 4;
+      span = MEDAL_ROWS;
+    } else {
+      let titleW = o.measureUi(title, fontPx, fontWt);
+      // Never let a single label exceed the viewport: truncate with ellipsis.
+      const maxTitleW = o.w - 32 - 7 - yearW;
+      while (titleW > maxTitleW && title.length > 12) {
+        const ratio = Math.min(0.94, maxTitleW / titleW);
+        title = `${title.replace(/…$/, "").slice(0, Math.floor(title.length * ratio) - 1).trimEnd()}…`;
+        titleW = o.measureUi(title, fontPx, fontWt);
+      }
+      w = titleW + 7 + yearW + 12;
     }
-    const w = titleW + 7 + yearW;
-    // Shift labels of events near the world's edges inward (as far as the
-    // leader still lands inside the chip) so they don't clip at fit zoom.
-    const maxShift = Math.max(0, w / 2 - 2);
-    let lx = Math.min(Math.max(m.x, w / 2 + 10), o.s - 10 - w / 2);
-    lx = Math.min(Math.max(lx, m.x - maxShift), m.x + maxShift);
-    const x0 = lx - w / 2;
-    const x1 = lx + w / 2;
+
+    // Horizontal placements to try, in order: [left edge, direction].
+    const options: Array<[number, -1 | 0 | 1]> = [];
+    if (curve) {
+      const right: [number, 1] = [m.x + HOOK, 1];
+      const left: [number, -1] = [m.x - HOOK - w, -1];
+      // Hang toward the middle of the world so edge labels stay on screen.
+      if (m.x > o.s * 0.5) options.push(left, right);
+      else options.push(right, left);
+    } else if (medal) {
+      options.push([m.x - medal.d / 2, 1]);
+      options.push([m.x + medal.d / 2 - w, -1]);
+    } else {
+      // Shift labels of events near the world's edges inward (as far as the
+      // leader still lands inside the chip) so they don't clip at fit zoom.
+      const maxShift = Math.max(0, w / 2 - 8);
+      let lx = Math.min(Math.max(m.x, w / 2 + 4), o.s - 4 - w / 2);
+      lx = Math.min(Math.max(lx, m.x - maxShift), m.x + maxShift);
+      options.push([lx - w / 2, 0]);
+    }
 
     // Prefer the side the marker leans toward; on-axis markers prefer above.
     const prefSide = m.y > axisY ? 1 : 0;
     let placed = false;
-    outer: for (let row = 0; row < MAX_LABEL_ROWS && !placed; row++) {
+    // First pass: the leader must pass cleanly through nearer rows. Flag
+    // labels hang over their neighbours' markers, so with curved leaders a
+    // second pass lets a leader run behind a chip rather than drop the label.
+    outer: for (const strict of curve ? [true, false] : [true])
+    for (let row = 0; row < MAX_LABEL_ROWS && !placed; row++) {
       for (const side of [prefSide, 1 - prefSide]) {
         const rows = occupied[side];
-        if (row >= rows.length) continue;
-        if (!fits(rows[row], x0 - LABEL_GAP, x1 + LABEL_GAP)) continue;
-        // Leader must pass cleanly through nearer rows on this side.
+        if (row + span > rows.length) continue;
         let clear = true;
-        for (let k = 0; k < row; k++) {
+        for (let k = 0; strict && k < row; k++) {
           if (!fits(rows[k], m.x - LEADER_HALF, m.x + LEADER_HALF)) {
             clear = false;
             break;
           }
         }
         if (!clear) continue;
-        rows[row].push({ a: x0 - LABEL_GAP, b: x1 + LABEL_GAP, slug: m.ev.slug });
-        for (let k = 0; k < row; k++)
-          rows[k].push({ a: m.x - LEADER_HALF, b: m.x + LEADER_HALF });
-        const y = labelRowY(side, row);
-        labels.push({
-          slug: m.ev.slug,
-          cat: m.ev.category,
-          imp: m.ev.importance,
-          title,
-          year: eventYear(m.ev),
-          x: lx,
-          y,
-          w,
-          leader:
-            side === 0
-              ? { x: m.x, y1: y + 10, y2: m.y - m.r - 3 }
-              : { x: m.x, y1: m.y + m.r + 3, y2: y - 10 },
-        });
-        m.labeled = true;
-        placed = true;
-        break outer;
+        // A medallion is taller than its rows: keep it inside the stage.
+        if (medal) {
+          const yc = labelRowY(side, row + (span - 1) / 2);
+          if (yc - medal.d / 2 < o.axisH + 6 || yc + medal.d / 2 > o.h - 6)
+            continue;
+        }
+        for (const [a, dir] of options) {
+          const b = a + w;
+          if (a < 4 || b > o.s - 4) continue;
+          // With a curved leader the chip's own rows must also be clear
+          // between the marker and the chip.
+          const ra = curve ? Math.min(a, m.x - LEADER_HALF) : a;
+          const rb = curve ? Math.max(b, m.x + LEADER_HALF) : b;
+          let free = true;
+          for (let k = row; k < row + span; k++) {
+            if (!fits(rows[k], ra - LABEL_GAP / 2, rb + LABEL_GAP / 2)) {
+              free = false;
+              break;
+            }
+          }
+          if (!free) continue;
+          for (let k = row; k < row + span; k++)
+            rows[k].push({
+              a: ra - LABEL_GAP / 2,
+              b: rb + LABEL_GAP / 2,
+              slug: m.ev.slug,
+            });
+          for (let k = 0; k < row; k++)
+            rows[k].push({ a: m.x - LEADER_HALF, b: m.x + LEADER_HALF });
+          const y = labelRowY(side, row + (span - 1) / 2);
+          const blockH = medal ? medal.d : 20;
+          const from = side === 0 ? m.y - m.r - 3 : m.y + m.r + 3;
+          let d: string;
+          if (curve) {
+            d = curveToSide(m.x, from, dir === 1 ? a : b, y);
+          } else if (medal) {
+            const cx = dir === 1 ? a + medal.d / 2 : b - medal.d / 2;
+            d = lineV(cx, from, side === 0 ? y + blockH / 2 : y - blockH / 2);
+          } else {
+            d = lineV(m.x, from, side === 0 ? y + 10 : y - 10);
+          }
+          leaders.push({
+            key: m.ev.slug,
+            cat: m.ev.category,
+            u: m.u,
+            tint: !!medal,
+            d,
+          });
+          labels.push({
+            slug: m.ev.slug,
+            cat: m.ev.category,
+            imp: m.ev.importance,
+            u: m.u,
+            title,
+            year: eventYear(m.ev),
+            a,
+            y,
+            w,
+            dir,
+            medal,
+          });
+          m.labeled = true;
+          placed = true;
+          break outer;
+        }
       }
     }
   }
 
-  return { markers, labels, plates, axisY };
+  return { markers, labels, plates, leaders, axisY };
 }
 
-/** Lab layers — experimental visuals, each independently switchable. */
-export const LAB_LAYERS = ["plates", "terrain", "eras"] as const;
-export type LabLayer = (typeof LAB_LAYERS)[number];
+/* ------------------------------------------------------------ lab config
+ *
+ * Experimental visuals. Every option lives in the URL, so a link is a
+ * version: /?photos=strip&lines=curve&eras=strip
+ */
+
+export interface LabConfig {
+  photos: PhotoMode;
+  lines: "straight" | "curve";
+  terrain: boolean;
+  eras: "off" | "bands" | "strip";
+  motion: boolean;
+}
+
+export const LAB_OFF: LabConfig = {
+  photos: "off",
+  lines: "straight",
+  terrain: false,
+  eras: "off",
+  motion: false,
+};
+
+const pick = <T extends string>(
+  v: unknown,
+  allowed: readonly T[],
+  d: T,
+): T =>
+  typeof v === "string" && (allowed as readonly string[]).includes(v)
+    ? (v as T)
+    : d;
+
+export function parseLab(
+  sp: Record<string, string | string[] | undefined>,
+): LabConfig {
+  return {
+    photos: pick(sp.photos, ["off", "plates", "strip", "medals"] as const, "off"),
+    lines: pick(sp.lines, ["straight", "curve"] as const, "straight"),
+    terrain: sp.terrain === "1",
+    eras: pick(sp.eras, ["off", "bands", "strip"] as const, "off"),
+    motion: sp.motion === "1",
+  };
+}
+
+export function labQuery(c: LabConfig): Record<string, string> {
+  const q: Record<string, string> = {};
+  if (c.photos !== "off") q.photos = c.photos;
+  if (c.lines !== "straight") q.lines = c.lines;
+  if (c.terrain) q.terrain = "1";
+  if (c.eras !== "off") q.eras = c.eras;
+  if (c.motion) q.motion = "1";
+  return q;
+}
+
+export interface LabPreset {
+  id: string;
+  name: string;
+  blurb: string;
+  cfg: LabConfig;
+}
+
+export const LAB_PRESETS: LabPreset[] = [
+  {
+    id: "0",
+    name: "Baseline",
+    blurb: "The map as it is on main.",
+    cfg: LAB_OFF,
+  },
+  {
+    id: "A",
+    name: "Threads",
+    blurb:
+      "A strip of photographs along the top, each tied to its event by a curved thread. Labels hang below the axis like flags.",
+    cfg: { ...LAB_OFF, photos: "strip", lines: "curve", eras: "strip" },
+  },
+  {
+    id: "B",
+    name: "Portraits",
+    blurb:
+      "Round photographs sit in the label rows next to their titles, on curved leaders. Pictures and text share one layer.",
+    cfg: { ...LAB_OFF, photos: "medals", lines: "curve" },
+  },
+  {
+    id: "C",
+    name: "River",
+    blurb:
+      "Portraits over the category streamgraph, with the era strip and no dividers.",
+    cfg: {
+      ...LAB_OFF,
+      photos: "medals",
+      lines: "curve",
+      terrain: true,
+      eras: "strip",
+    },
+  },
+  {
+    id: "D",
+    name: "Playback",
+    blurb:
+      "Animated: history plays in from 1943, dots pop as the playhead passes, threads draw themselves, the river grows. Press Play for the slow tour.",
+    cfg: {
+      photos: "strip",
+      lines: "curve",
+      terrain: true,
+      eras: "strip",
+      motion: true,
+    },
+  },
+  {
+    id: "E",
+    name: "Plates (first try)",
+    blurb:
+      "The earlier attempt: boxed photos in bands at the top and bottom, straight leaders, era bands with dividers.",
+    cfg: { ...LAB_OFF, photos: "plates", eras: "bands" },
+  },
+];
 
 /* -------------------------------------------------------------- terrain
  *
@@ -755,7 +1103,7 @@ export const ERAS: Era[] = [
   { from: "2017-06-01", name: "Transformers & scaling", note: "Attention, GPT-3, scaling laws" },
   { from: "2022-11-30", name: "The ChatGPT era", note: "AI goes public" },
   { from: "2025-01-01", name: "Reasoning & agents", note: "2025" },
-  { from: "2026-01-01", name: "2026", note: "The record so far" },
+  { from: "2026-01-01", name: "Glimmers of RSI", note: "AI starts doing AI research" },
 ];
 
 /** Era spans in world u for the active mode. */
@@ -773,8 +1121,8 @@ export function eraSpans(mode: ScaleMode): Array<Era & { u0: number; u1: number 
  * are returned unchanged.
  */
 export function thumbUrl(url: string, width: 250 | 330 | 500 | 960): string {
-  if (!url.includes("upload.wikimedia.org")) return url;
-  return url.replace(/\/\d+px-([^/]+)$/, `/${width}px-$1`);
+  if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(url)) return url;
+  return url.replace(/\/\d+px-([^/?]+)(\?.*)?$/, `/${width}px-$1`);
 }
 
 /* ----------------------------------------------------------------- misc */
