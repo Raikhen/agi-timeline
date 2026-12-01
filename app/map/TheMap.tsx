@@ -98,6 +98,8 @@ export default function TheMap({
     initialLab.motion ? 0 : null,
   );
   const [playing, setPlaying] = useState(false);
+  const playURef = useRef<number | null>(playU);
+  playURef.current = playU;
   const playRef = useRef<{ raf: number | null; u: number }>({ raf: null, u: 0 });
   const [selected, setSelected] = useState<string | null>(null);
   const [interacted, setInteracted] = useState(false);
@@ -523,7 +525,10 @@ export default function TheMap({
     const y = clientY - rect.top;
     let best: string | null = null;
     let bestD = Infinity;
+    const pu = playURef.current;
     for (const m of sc.markers) {
+      // still offstage during the intro: not there to be hovered or clicked
+      if (pu !== null && m.u > pu) continue;
       const thr = Math.max(22, m.r + 8);
       const dx = m.x - wx;
       const dy = m.y - y;
@@ -883,6 +888,8 @@ export default function TheMap({
           <b>{SITE_NAME}</b>
         </div>
 
+        <div className="tm-bar-spacer" />
+
         <div className="tm-catmenu" ref={catMenuRef}>
           <button
             className="tm-catbtn"
@@ -953,7 +960,6 @@ export default function TheMap({
           )}
         </div>
 
-        <div className="tm-bar-spacer" />
 
         <div className="tm-imp" role="group" aria-label="Minimum importance">
           <span className="tm-imp-cap" id="tm-imp-cap">
