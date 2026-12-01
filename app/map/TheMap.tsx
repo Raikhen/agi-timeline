@@ -1328,8 +1328,7 @@ export default function TheMap({
 
             {!interacted && filtered.length > 0 && (
               <div className="tm-hint" aria-hidden>
-                drag to pan · scroll to zoom · <kbd>+</kbd>/<kbd>−</kbd> ·{" "}
-                <kbd>0</kbd> fits
+                drag to pan · scroll to zoom
               </div>
             )}
           </>
