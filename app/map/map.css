@@ -2397,3 +2397,14 @@ span.tm-fb {
     width: 25px;
   }
 }
+@media (max-width: 720px) {
+  .tm-root .tm-about-btn {
+    display: grid !important;
+  }
+  .tm-wordmark {
+    gap: 6px;
+  }
+  .tm-bar {
+    gap: 6px;
+  }
+}

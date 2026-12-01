@@ -2,9 +2,7 @@
 // marker, the panel's tall-picture window and its wide banner — beside the
 // whole picture, so bad focus points are easy to spot.
 
-import { promises as fs } from "node:fs";
-import path from "node:path";
-import type { EventImage } from "@/lib/types";
+import { LAB_IMAGES } from "@/lib/lab-images";
 import { thumbUrl } from "../../map/lib";
 
 const PER = 18;
@@ -15,12 +13,7 @@ export default async function CropsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
-  const dir = path.join(process.cwd(), "data", "lab");
-  const all: Record<string, EventImage> = {};
-  for (const name of (await fs.readdir(dir))
-    .filter((n) => /^event-images.*\.json$/.test(n))
-    .sort())
-    Object.assign(all, JSON.parse(await fs.readFile(path.join(dir, name), "utf8")));
+  const all = LAB_IMAGES;
   const only = typeof sp.only === "string" ? new Set(sp.only.split(",")) : null;
   const slugs = Object.keys(all)
     .sort()
