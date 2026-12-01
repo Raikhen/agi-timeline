@@ -138,6 +138,24 @@ export default function TheMap({
     window.clearTimeout(morphTimer.current);
     stageRef.current?.removeAttribute("data-morph");
   }, []);
+  // Category filter lives in a small popover off the bar.
+  const [catsOpen, setCatsOpen] = useState(false);
+  const catMenuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!catsOpen) return;
+    const down = (e: PointerEvent) => {
+      if (!catMenuRef.current?.contains(e.target as Node)) setCatsOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCatsOpen(false);
+    };
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("keydown", key);
+    };
+  }, [catsOpen]);
   const vineRef = useRef<SVGGElement>(null);
   const vineLblRef = useRef<HTMLDivElement>(null);
 
@@ -865,11 +883,34 @@ export default function TheMap({
           <b>{SITE_NAME}</b>
         </div>
 
-        <div
-          className="tm-bar-group tm-cats"
-          role="group"
-          aria-label="Filter by category — click a chip to hide or show it"
-        >
+        <div className="tm-catmenu" ref={catMenuRef}>
+          <button
+            className="tm-catbtn"
+            aria-haspopup="true"
+            aria-expanded={catsOpen}
+            title="Filter by category"
+            onClick={() => setCatsOpen((v) => !v)}
+          >
+            <span className="tm-catbtn-dots" aria-hidden>
+              {CATEGORIES.map((c) => (
+                <i
+                  key={c}
+                  data-on={cats.includes(c) || undefined}
+                  style={{ "--c": `var(--tm-cat-${c})` } as CSSProperties}
+                />
+              ))}
+            </span>
+            {allCatsOn ? "Categories" : `${cats.length} of ${CATEGORIES.length}`}
+            <span className="tm-catbtn-caret" aria-hidden>
+              ▾
+            </span>
+          </button>
+          {catsOpen && (
+            <div
+              className="tm-catpop"
+              role="group"
+              aria-label="Filter by category — click a chip to hide or show it"
+            >
           {CATEGORIES.map((c) => {
             const on = cats.includes(c);
             return (
@@ -907,6 +948,8 @@ export default function TheMap({
             >
               Clear
             </button>
+          )}
+            </div>
           )}
         </div>
 

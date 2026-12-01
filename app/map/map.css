@@ -1975,3 +1975,62 @@ span.tm-fb {
 .tm-head-cover[data-fit]::before {
   background: none;
 }
+
+/* ---- category filter: one compact button, chips in a popover ---- */
+.tm-catmenu {
+  position: relative;
+}
+.tm-root .tm-catbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px 5px 8px;
+  border: 1px solid var(--tm-hair-strong);
+  border-radius: 2px;
+  background: transparent;
+  font-size: 12px;
+  color: var(--tm-ink);
+  cursor: pointer;
+}
+.tm-catbtn:hover,
+.tm-catbtn[aria-expanded="true"] {
+  background: var(--tm-hair);
+}
+.tm-catbtn-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.tm-catbtn-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklch, var(--c) 45%, var(--tm-bg));
+}
+.tm-catbtn-dots i[data-on] {
+  background: var(--c);
+  border-color: var(--c);
+}
+.tm-catbtn-caret {
+  font-size: 9px;
+  color: var(--tm-ink-faint);
+}
+.tm-catpop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 170px;
+  padding: 8px;
+  background: var(--tm-bg);
+  border: 1px solid var(--tm-hair-strong);
+  border-radius: 4px;
+  box-shadow: 0 10px 28px -12px color-mix(in oklch, var(--tm-ink) 45%, transparent);
+}
+.tm-catpop .tm-chip-action {
+  align-self: flex-start;
+  margin-top: 2px;
+}
