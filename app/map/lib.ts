@@ -322,6 +322,8 @@ export interface SceneMarker {
   y: number;
   r: number;
   labeled: boolean;
+  /** Lab "dots": the marker itself is drawn as a round photograph. */
+  photo?: boolean;
 }
 
 export interface SceneLabel {
@@ -377,7 +379,8 @@ export interface Scene {
   axisY: number;
 }
 
-export type PhotoMode = "off" | "plates" | "strip" | "medals";
+export type PhotoMode = "off" | "plates" | "strip" | "medals" | "dots";
+export type LineStyle = "straight" | "curve" | "elbow" | "arc" | "vine";
 
 export interface SceneOpts {
   /** Active time-scale mode. */
@@ -393,8 +396,9 @@ export interface SceneOpts {
   tier: number;
   /** Lab: how events that have a picture show it on the map. */
   photos?: PhotoMode;
-  /** Lab: curved leaders, with labels hanging off them like flags. */
-  curve?: boolean;
+  /** Lab: leader shape. Anything but "straight" hangs labels off their
+   *  leaders like flags. */
+  lines?: LineStyle;
   selectedSlug: string | null;
   measureUi: (text: string, px: number, weight: number) => number;
   measureMono: (text: string, px: number) => number;
@@ -408,7 +412,16 @@ const LABEL_ROW_H = 21; // minimum row pitch; rows spread wider when room allows
 const MAX_LABEL_ROWS = 6;
 const LABEL_GAP = 14; // min horizontal gap between label chips
 const LEADER_HALF = 5; // half-width of the sliver a leader reserves
-const HOOK = 16; // curved leaders: how far sideways the label hangs
+/** Curved leaders: how far sideways the label hangs, per style. */
+const HOOK: Record<LineStyle, number> = {
+  straight: 0,
+  curve: 16,
+  elbow: 14,
+  arc: 30,
+  vine: 26,
+};
+/** Lab "dots": radius of a marker drawn as a photograph. */
+const PHOTO_R: Record<number, number> = { 1: 8, 2: 9, 3: 12, 4: 16, 5: 22 };
 const MEDAL_ROWS = 3; // label rows a medallion spans
 
 interface Interval {
@@ -440,6 +453,17 @@ function lineV(x: number, y1: number, y2: number): string {
 /** Leaves (x1,y1) vertically, arrives at (x2,y2) horizontally. */
 function curveToSide(x1: number, y1: number, x2: number, y2: number): string {
   return `M${f1(x1)},${f1(y1)}C${f1(x1)},${f1(y1 + (y2 - y1) * 0.7)} ${f1(x1)},${f1(y2)} ${f1(x2)},${f1(y2)}`;
+}
+/** Vertical run, a tight rounded corner, then a short horizontal. */
+function elbow(x1: number, y1: number, x2: number, y2: number): string {
+  const r = Math.min(9, Math.abs(x2 - x1), Math.abs(y2 - y1));
+  const sy = Math.sign(y2 - y1);
+  const sx = Math.sign(x2 - x1);
+  return `M${f1(x1)},${f1(y1)}L${f1(x1)},${f1(y2 - sy * r)}Q${f1(x1)},${f1(y2)} ${f1(x1 + sx * r)},${f1(y2)}L${f1(x2)},${f1(y2)}`;
+}
+/** One even bend across the whole run. */
+function arc(x1: number, y1: number, x2: number, y2: number): string {
+  return `M${f1(x1)},${f1(y1)}Q${f1(x1)},${f1(y2)} ${f1(x2)},${f1(y2)}`;
 }
 /** S-curve, vertical at both ends. */
 function curveS(x1: number, y1: number, x2: number, y2: number): string {
@@ -521,7 +545,12 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   const axisY = o.axisH + (o.h - o.axisH) * 0.5;
   const half = (o.h - o.axisH) * 0.5;
   const photos: PhotoMode = o.photos ?? "off";
-  const curve = !!o.curve;
+  const lines: LineStyle = o.lines ?? "straight";
+  const curve = lines !== "straight";
+  const hook = HOOK[lines];
+  const dots = photos === "dots";
+  // Photograph markers are far bigger than dots, so the swarm gets more room.
+  const zone = dots ? Math.max(SWARM_ZONE, Math.min(108, half * 0.36)) : SWARM_ZONE;
 
   /* ---- markers: beeswarm around the axis ---- */
   const swarmLast: Array<{ x: number; r: number }> = SWARM_OFFSETS.map(() => ({
@@ -565,12 +594,51 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   const eligible = (m: SceneMarker) =>
     m.ev.importance >= o.tier || m.ev.slug === o.selectedSlug;
 
+  // Dots: every event that would get a label and has a picture becomes a
+  // photograph on the line itself. Sizes now differ too much for fixed swarm
+  // rows, so pack circles instead — biggest first, each as close to the axis
+  // as the ones already placed allow.
+  if (dots) {
+    for (const m of markers) {
+      if (m.ev.image != null && eligible(m)) {
+        m.r = PHOTO_R[m.ev.importance] ?? 12;
+        m.photo = true;
+      }
+    }
+    const placed: SceneMarker[] = [];
+    const STEP = 5;
+    for (const m of [...markers].sort((a, b) => b.r - a.r || a.x - b.x)) {
+      let y = axisY;
+      search: for (let k = 0; k * STEP + m.r <= zone + 6 || k === 0; k++) {
+        for (const sgn of k === 0 ? [1] : [-1, 1]) {
+          const ty = axisY + sgn * k * STEP;
+          let ok = true;
+          for (const p of placed) {
+            const lim = p.r + m.r + 2.5;
+            const dx = p.x - m.x;
+            if (dx >= lim || dx <= -lim) continue;
+            const dy = p.y - ty;
+            if (dx * dx + dy * dy < lim * lim) {
+              ok = false;
+              break;
+            }
+          }
+          if (ok) {
+            y = ty;
+            break search;
+          }
+        }
+      }
+      m.y = y;
+      placed.push(m);
+    }
+  }
+
   /* ---- geometry of the label tracks ---- */
   // First label row center, from axis: clear daylight between the marker
   // swarm and the text band. Shrinks back toward the swarm when the stage is
   // too short to afford it.
-  const labelBase =
-    SWARM_ZONE + clamp(half - SWARM_ZONE - 3 * LABEL_ROW_H, 14, 34);
+  const labelBase = zone + clamp(half - zone - 3 * LABEL_ROW_H, 14, 34);
   const EDGE = 12; // keep-out at the stage top/bottom
 
   /* ---- pictures in bands along the stage edges (plates / strip) ---- */
@@ -795,8 +863,8 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     // Horizontal placements to try, in order: [left edge, direction].
     const options: Array<[number, -1 | 0 | 1]> = [];
     if (curve) {
-      const right: [number, 1] = [m.x + HOOK, 1];
-      const left: [number, -1] = [m.x - HOOK - w, -1];
+      const right: [number, 1] = [m.x + hook, 1];
+      const left: [number, -1] = [m.x - hook - w, -1];
       // Hang toward the middle of the world so edge labels stay on screen.
       if (m.x > o.s * 0.5) options.push(left, right);
       else options.push(right, left);
@@ -864,8 +932,25 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
           const blockH = medal ? medal.d : 20;
           const from = side === 0 ? m.y - m.r - 3 : m.y + m.r + 3;
           let d: string;
-          if (curve) {
-            d = curveToSide(m.x, from, dir === 1 ? a : b, y);
+          if (lines === "vine") {
+            // Lands on the underside of the chip (or the medallion's base),
+            // on the side facing the axis.
+            const ex = medal
+              ? dir === 1
+                ? a + medal.d / 2
+                : b - medal.d / 2
+              : dir === 1
+                ? a + 12
+                : b - 12;
+            d = curveS(m.x, from, ex, side === 0 ? y + blockH / 2 : y - blockH / 2);
+          } else if (curve) {
+            const end = dir === 1 ? a : b;
+            d =
+              lines === "elbow"
+                ? elbow(m.x, from, end, y)
+                : lines === "arc"
+                  ? arc(m.x, from, end, y)
+                  : curveToSide(m.x, from, end, y);
           } else if (medal) {
             const cx = dir === 1 ? a + medal.d / 2 : b - medal.d / 2;
             d = lineV(cx, from, side === 0 ? y + blockH / 2 : y - blockH / 2);
@@ -911,19 +996,25 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
 
 export interface LabConfig {
   photos: PhotoMode;
-  lines: "straight" | "curve";
+  lines: LineStyle;
   terrain: boolean;
   eras: "off" | "bands" | "strip";
+  /** Play the record in once on arrival. */
   motion: boolean;
 }
 
-export const LAB_OFF: LabConfig = {
-  photos: "off",
-  lines: "straight",
-  terrain: false,
-  eras: "off",
-  motion: false,
+/** What a bare URL shows: the "River" look. */
+export const LAB_DEFAULT: LabConfig = {
+  photos: "medals",
+  lines: "curve",
+  terrain: true,
+  eras: "strip",
+  motion: true,
 };
+
+const PHOTO_MODES = ["off", "plates", "strip", "medals", "dots"] as const;
+const LINE_STYLES = ["straight", "curve", "elbow", "arc", "vine"] as const;
+const ERA_MODES = ["off", "bands", "strip"] as const;
 
 const pick = <T extends string>(
   v: unknown,
@@ -933,26 +1024,30 @@ const pick = <T extends string>(
   typeof v === "string" && (allowed as readonly string[]).includes(v)
     ? (v as T)
     : d;
+const flag = (v: unknown, d: boolean) => (v === "1" ? true : v === "0" ? false : d);
 
 export function parseLab(
   sp: Record<string, string | string[] | undefined>,
 ): LabConfig {
+  const D = LAB_DEFAULT;
   return {
-    photos: pick(sp.photos, ["off", "plates", "strip", "medals"] as const, "off"),
-    lines: pick(sp.lines, ["straight", "curve"] as const, "straight"),
-    terrain: sp.terrain === "1",
-    eras: pick(sp.eras, ["off", "bands", "strip"] as const, "off"),
-    motion: sp.motion === "1",
+    photos: pick(sp.photos, PHOTO_MODES, D.photos),
+    lines: pick(sp.lines, LINE_STYLES, D.lines),
+    terrain: flag(sp.terrain, D.terrain),
+    eras: pick(sp.eras, ERA_MODES, D.eras),
+    motion: flag(sp.motion, D.motion),
   };
 }
 
+/** URL parameters for a config: only what differs from the default. */
 export function labQuery(c: LabConfig): Record<string, string> {
+  const D = LAB_DEFAULT;
   const q: Record<string, string> = {};
-  if (c.photos !== "off") q.photos = c.photos;
-  if (c.lines !== "straight") q.lines = c.lines;
-  if (c.terrain) q.terrain = "1";
-  if (c.eras !== "off") q.eras = c.eras;
-  if (c.motion) q.motion = "1";
+  if (c.photos !== D.photos) q.photos = c.photos;
+  if (c.lines !== D.lines) q.lines = c.lines;
+  if (c.terrain !== D.terrain) q.terrain = c.terrain ? "1" : "0";
+  if (c.eras !== D.eras) q.eras = c.eras;
+  if (c.motion !== D.motion) q.motion = c.motion ? "1" : "0";
   return q;
 }
 
@@ -965,57 +1060,54 @@ export interface LabPreset {
 
 export const LAB_PRESETS: LabPreset[] = [
   {
-    id: "0",
-    name: "Baseline",
-    blurb: "The map as it is on main.",
-    cfg: LAB_OFF,
-  },
-  {
-    id: "A",
-    name: "Threads",
-    blurb:
-      "A strip of photographs along the top, each tied to its event by a curved thread. Labels hang below the axis like flags.",
-    cfg: { ...LAB_OFF, photos: "strip", lines: "curve", eras: "strip" },
-  },
-  {
-    id: "B",
-    name: "Portraits",
-    blurb:
-      "Round photographs sit in the label rows next to their titles, on curved leaders. Pictures and text share one layer.",
-    cfg: { ...LAB_OFF, photos: "medals", lines: "curve" },
-  },
-  {
-    id: "C",
+    id: "R",
     name: "River",
     blurb:
-      "Portraits over the category streamgraph, with the era strip and no dividers.",
-    cfg: {
-      ...LAB_OFF,
-      photos: "medals",
-      lines: "curve",
-      terrain: true,
-      eras: "strip",
-    },
+      "The default: portraits beside their titles on curved leaders, over the category streamgraph, with the era strip. History plays in once on arrival.",
+    cfg: LAB_DEFAULT,
   },
   {
     id: "D",
-    name: "Playback",
+    name: "Dots",
     blurb:
-      "Animated: history plays in from 1943, dots pop as the playhead passes, threads draw themselves, the river grows. Press Play for the slow tour.",
-    cfg: {
-      photos: "strip",
-      lines: "curve",
-      terrain: true,
-      eras: "strip",
-      motion: true,
-    },
+      "Experiment: the photographs sit in the timeline circles themselves. Landmark events become large photo dots on the line; more appear as you zoom.",
+    cfg: { ...LAB_DEFAULT, photos: "dots" },
   },
   {
-    id: "E",
-    name: "Plates (first try)",
-    blurb:
-      "The earlier attempt: boxed photos in bands at the top and bottom, straight leaders, era bands with dividers.",
-    cfg: { ...LAB_OFF, photos: "plates", eras: "bands" },
+    id: "1",
+    name: "Elbow",
+    blurb: "Curve experiment: straight leaders that turn a tight rounded corner into the label.",
+    cfg: { ...LAB_DEFAULT, lines: "elbow" },
+  },
+  {
+    id: "2",
+    name: "Arc",
+    blurb: "Curve experiment: one even bend over the whole run, labels hung further out.",
+    cfg: { ...LAB_DEFAULT, lines: "arc" },
+  },
+  {
+    id: "3",
+    name: "Vine",
+    blurb: "Curve experiment: S-curves that land on the base of each portrait, like stems.",
+    cfg: { ...LAB_DEFAULT, lines: "vine" },
+  },
+  {
+    id: "4",
+    name: "Dots + vine",
+    blurb: "Photo dots with S-curve leaders to the text labels.",
+    cfg: { ...LAB_DEFAULT, photos: "dots", lines: "vine" },
+  },
+  {
+    id: "T",
+    name: "Threads",
+    blurb: "Earlier idea: a strip of photographs along the top tied down by threads.",
+    cfg: { ...LAB_DEFAULT, photos: "strip" },
+  },
+  {
+    id: "0",
+    name: "Plain",
+    blurb: "The map as it is on main: no pictures, straight leaders, no terrain.",
+    cfg: { photos: "off", lines: "straight", terrain: false, eras: "off", motion: false },
   },
 ];
 

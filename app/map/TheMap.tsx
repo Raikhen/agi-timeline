@@ -52,7 +52,6 @@ const ERA_STRIP_H = 26;
 
 /** Seconds for the playhead to cross the whole record. */
 const INTRO_SECS = 7;
-const TOUR_SECS = 50;
 
 /* ------------------------------------------------------- text measurement */
 
@@ -635,7 +634,7 @@ export default function TheMap({
       axisH: AXIS_H,
       tier,
       photos: lab.photos,
-      curve: lab.lines === "curve",
+      lines: lab.lines,
       selectedSlug: selected,
       measureUi: measure.ui,
       measureMono: measure.mono,
@@ -734,36 +733,17 @@ export default function TheMap({
     [stopPlay],
   );
 
-  // Motion on: play the record in once on arrival. Motion off: clear.
+  // Play the record in once on arrival; it is not replayable.
   useEffect(() => {
-    if (!lab.motion) {
-      stopPlay();
-      setPlayU(null);
-      return;
-    }
+    if (!initialLab.motion) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setTimeout(() => startPlay(0, INTRO_SECS), 350);
     return () => {
       window.clearTimeout(id);
       stopPlay();
     };
-  }, [lab.motion, startPlay, stopPlay]);
-
-  const onPlayButton = useCallback(() => {
-    if (playing) {
-      stopPlay(); // pause — the playhead stays where it is
-    } else {
-      const v = viewRef.current;
-      // Resume a paused run; otherwise start from the left edge of the view.
-      const from = playU !== null ? playU : v.z > 1.05 ? Math.max(0, v.o) : 0;
-      // The slow tour runs zoomed in, so second-tier events get their turn.
-      stopAnim();
-      const z = Math.max(v.z, 3);
-      setView(clampView(from - 0.62 / z, z));
-      setInteracted(true);
-      startPlay(from, TOUR_SECS, true);
-    }
-  }, [playing, playU, startPlay, stopPlay, stopAnim]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const future = (u: number) => (playU !== null && u > playU) || undefined;
 
@@ -904,7 +884,7 @@ export default function TheMap({
                 title={`${pr.name} — ${pr.blurb}`}
                 onClick={() => setLab(pr.cfg)}
               >
-                {pr.id} · {pr.name}
+                {pr.name}
               </button>
             );
           })}
@@ -918,10 +898,11 @@ export default function TheMap({
               setLabKey("photos", e.target.value as LabConfig["photos"])
             }
           >
-            <option value="off">Off</option>
-            <option value="strip">Strip</option>
             <option value="medals">Portraits</option>
+            <option value="dots">In the dots</option>
+            <option value="strip">Strip</option>
             <option value="plates">Plates</option>
+            <option value="off">Off</option>
           </select>
         </label>
         <label className="tm-pick">
@@ -937,33 +918,29 @@ export default function TheMap({
             <option value="bands">Bands</option>
           </select>
         </label>
-        <div className="tm-seg">
-          <button
-            aria-pressed={lab.lines === "curve"}
-            onClick={() =>
-              setLabKey("lines", lab.lines === "curve" ? "straight" : "curve")
+        <label className="tm-pick">
+          Lines
+          <select
+            value={lab.lines}
+            onChange={(e) =>
+              setLabKey("lines", e.target.value as LabConfig["lines"])
             }
           >
-            Curves
-          </button>
+            <option value="curve">Sweep</option>
+            <option value="elbow">Elbow</option>
+            <option value="arc">Arc</option>
+            <option value="vine">Vine</option>
+            <option value="straight">Straight</option>
+          </select>
+        </label>
+        <div className="tm-seg">
           <button
             aria-pressed={lab.terrain}
             onClick={() => setLabKey("terrain", !lab.terrain)}
           >
             Terrain
           </button>
-          <button
-            aria-pressed={lab.motion}
-            onClick={() => setLabKey("motion", !lab.motion)}
-          >
-            Motion
-          </button>
         </div>
-        {lab.motion && (
-          <button className="tm-play" onClick={onPlayButton}>
-            {playing ? "❚❚ Pause" : playU !== null ? "▶ Resume" : "▶ Play"}
-          </button>
-        )}
       </div>
 
       {/* ---- stage ---- */}
@@ -1143,6 +1120,7 @@ export default function TheMap({
                   data-slug={m.ev.slug}
                   data-imp={m.ev.importance}
                   data-future={future(m.u)}
+                  data-photo={m.photo || undefined}
                   data-sel={selected === m.ev.slug || undefined}
                   style={
                     {
@@ -1156,7 +1134,19 @@ export default function TheMap({
                   onFocus={() => ensureVisible(m.u)}
                   aria-label={`${m.ev.title} — ${fmtEventDate(m.ev)} — ${CAT_LABEL[m.ev.category]}, importance ${m.ev.importance} of 5`}
                 >
-                  <span className="tm-dot" aria-hidden />
+                  <span className="tm-dot" aria-hidden>
+                    {m.photo && m.ev.image && (
+                      <img
+                        src={thumbUrl(m.ev.image.url, 250)}
+                        alt=""
+                        loading="lazy"
+                        draggable={false}
+                        style={{
+                          objectPosition: m.ev.image.focus ?? "50% 25%",
+                        }}
+                      />
+                    )}
+                  </span>
                   <span
                     className={`tm-hover${m.y <= scene.axisY ? " below" : ""}`}
                     aria-hidden

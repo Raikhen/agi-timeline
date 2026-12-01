@@ -36,15 +36,23 @@ export const metadata: Metadata = {
  * review. An event's own image always wins.
  */
 async function readLabImages(): Promise<Record<string, EventImage>> {
+  const dir = path.join(process.cwd(), "data", "lab");
+  const out: Record<string, EventImage> = {};
   try {
-    const raw = await fs.readFile(
-      path.join(process.cwd(), "data", "lab", "event-images.json"),
-      "utf8",
-    );
-    return JSON.parse(raw) as Record<string, EventImage>;
+    const names = (await fs.readdir(dir))
+      .filter((n) => /^event-images.*\.json$/.test(n))
+      .sort();
+    for (const name of names) {
+      try {
+        Object.assign(out, JSON.parse(await fs.readFile(path.join(dir, name), "utf8")));
+      } catch {
+        // mid-write or malformed — skip this file
+      }
+    }
   } catch {
-    return {};
+    // no lab directory
   }
+  return out;
 }
 
 export default async function HomePage({

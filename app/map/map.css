@@ -1662,6 +1662,39 @@
   margin-top: 1px;
 }
 
+/* ---- dots: the marker itself is a photograph ---- */
+.tm-mark[data-photo="true"] {
+  width: var(--r);
+  height: var(--r);
+  z-index: 11;
+}
+.tm-mark[data-photo="true"] .tm-dot {
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in oklch, var(--tm-ink) 7%, var(--tm-bg));
+  box-shadow: 0 0 0 2px var(--c), 0 0 0 3.5px var(--tm-bg);
+}
+.tm-mark[data-photo="true"] .tm-dot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+  mix-blend-mode: multiply;
+  transition: filter 0.2s;
+}
+.tm-mark[data-photo="true"][data-hover="true"] .tm-dot img,
+.tm-mark[data-photo="true"][data-sel="true"] .tm-dot img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+.tm-mark[data-photo="true"][data-hover="true"] .tm-dot {
+  transform: scale(1.12);
+}
+.tm-mark[data-photo="true"][data-sel="true"]::after {
+  inset: -5px;
+}
+
 /* ---- motion: playback ---- */
 .tm-playhead {
   position: absolute;
