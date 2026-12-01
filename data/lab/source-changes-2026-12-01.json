@@ -1,0 +1,3113 @@
+{
+ "applied_at": "2026-12-01T21:52:50.752816+00:00",
+ "changes": [
+  {
+   "slug": "minsky-papert-perceptrons-book",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)",
+      "type": "wiki",
+      "title": "Perceptrons (book) — Wikipedia"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.penguinrandomhouse.com/books/663324/perceptrons-reissue-of-the-1988-expanded-edition-with-a-new-foreword-by-leon-bottou-by-marvin-minsky-and-seymour-a-papert-foreword-by-leon-bottou/",
+      "type": "official",
+      "title": "Perceptrons, Reissue of the 1988 Expanded Edition with a new foreword by Léon Bottou",
+      "author": "Marvin Minsky, Seymour A. Papert"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Perceptrons_(book)",
+      "type": "wiki",
+      "title": "Perceptrons (book) — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "kurzweil-singularity-is-near",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/The_Singularity_Is_Near",
+      "type": "wiki",
+      "title": "The Singularity Is Near — Wikipedia"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.penguinrandomhouse.com/books/291221/the-singularity-is-near-by-ray-kurzweil/",
+      "type": "official",
+      "title": "The Singularity Is Near by Ray Kurzweil",
+      "author": "Ray Kurzweil"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/The_Singularity_Is_Near",
+      "type": "wiki",
+      "title": "The Singularity Is Near — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "darpa-grand-challenge-stanley",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2005)",
+      "type": "wiki",
+      "title": "DARPA Grand Challenge (2005) — Wikipedia"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Stanley_(vehicle)",
+      "type": "wiki",
+      "title": "Stanley (vehicle) — Wikipedia"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://ri.cmu.edu/publications/stanley-the-robot-that-won-the-darpa-grand-challenge",
+      "type": "paper",
+      "title": "Stanley: The Robot that Won the DARPA Grand Challenge",
+      "author": "Sebastian Thrun et al."
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2005)",
+      "type": "wiki",
+      "title": "DARPA Grand Challenge (2005) — Wikipedia"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Stanley_(vehicle)",
+      "type": "wiki",
+      "title": "Stanley (vehicle) — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "watson-jeopardy",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.nytimes.com/2011/02/17/science/17jeopardy-watson.html",
+      "type": "news",
+      "title": "Computer Wins on 'Jeopardy!': Trivial, It's Not — The New York Times",
+      "author": "John Markoff"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/IBM_Watson",
+      "type": "wiki",
+      "title": "IBM Watson — Wikipedia"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.ibm.com/history/watson-jeopardy",
+      "type": "official",
+      "title": "Watson, 'Jeopardy!' champion",
+      "author": "IBM"
+     },
+     {
+      "url": "https://www.nytimes.com/2011/02/17/science/17jeopardy-watson.html",
+      "type": "news",
+      "title": "Computer Wins on 'Jeopardy!': Trivial, It's Not — The New York Times",
+      "author": "John Markoff"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/IBM_Watson",
+      "type": "wiki",
+      "title": "IBM Watson — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "google-acquires-dnnresearch",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://venturebeat.com/2013/03/12/google-dnnresearch/",
+      "type": "news",
+      "title": "Google acquires voice and image research firm DNNresearch — VentureBeat"
+     },
+     {
+      "url": "https://www.cbc.ca/news/science/google-buys-university-of-toronto-startup-1.1373641",
+      "type": "news",
+      "title": "Google buys University of Toronto startup — CBC News"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.utoronto.ca/news/google-acquires-u-t-neural-networks-company",
+      "type": "official",
+      "title": "Google acquires U of T neural networks company",
+      "author": "University of Toronto"
+     },
+     {
+      "url": "https://venturebeat.com/2013/03/12/google-dnnresearch/",
+      "type": "news",
+      "title": "Google acquires voice and image research firm DNNresearch — VentureBeat"
+     },
+     {
+      "url": "https://www.cbc.ca/news/science/google-buys-university-of-toronto-startup-1.1373641",
+      "type": "news",
+      "title": "Google buys University of Toronto startup — CBC News"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "bostrom-superintelligence",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies",
+      "type": "wiki",
+      "title": "Superintelligence: Paths, Dangers, Strategies — Wikipedia"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.oxfordmartin.ox.ac.uk/publications/superintelligence-paths-dangers-strategies",
+      "type": "official",
+      "title": "Superintelligence: Paths, Dangers, Strategies",
+      "author": "Nick Bostrom"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies",
+      "type": "wiki",
+      "title": "Superintelligence: Paths, Dangers, Strategies — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "tensorflow-open-sourced",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/TensorFlow",
+      "type": "wiki",
+      "title": "TensorFlow — Wikipedia"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/",
+      "type": "official",
+      "title": "TensorFlow - Google's latest machine learning system, open sourced for everyone",
+      "author": "Jeff Dean and Rajat Monga, Google Research"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/TensorFlow",
+      "type": "wiki",
+      "title": "TensorFlow — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "musk-leaves-openai-board",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnbc.com/2018/02/21/elon-musk-is-leaving-the-board-of-openai.html",
+      "type": "news",
+      "title": "Elon Musk is leaving the board of OpenAI — CNBC"
+     },
+     {
+      "url": "https://www.semafor.com/article/03/24/2023/the-secret-history-of-elon-musk-sam-altman-and-openai",
+      "type": "news",
+      "title": "The secret history of Elon Musk, Sam Altman, and OpenAI — Semafor"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/openai-supporters/",
+      "type": "official",
+      "title": "OpenAI supporters",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.cnbc.com/2018/02/21/elon-musk-is-leaving-the-board-of-openai.html",
+      "type": "news",
+      "title": "Elon Musk is leaving the board of OpenAI — CNBC"
+     },
+     {
+      "url": "https://www.semafor.com/article/03/24/2023/the-secret-history-of-elon-musk-sam-altman-and-openai",
+      "type": "news",
+      "title": "The secret history of Elon Musk, Sam Altman, and OpenAI — Semafor"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "stable-diffusion-release",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+      "type": "wiki",
+      "title": "Stable Diffusion — Wikipedia"
+     },
+     {
+      "url": "https://simonwillison.net/2022/Aug/29/stable-diffusion/",
+      "type": "blog",
+      "title": "Stable Diffusion is a really big deal",
+      "author": "Simon Willison"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://stability.ai/news-updates/stable-diffusion-public-release",
+      "type": "official",
+      "title": "Stable Diffusion Public Release",
+      "author": "Stability AI"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Stable_Diffusion",
+      "type": "wiki",
+      "title": "Stable Diffusion — Wikipedia"
+     },
+     {
+      "url": "https://simonwillison.net/2022/Aug/29/stable-diffusion/",
+      "type": "blog",
+      "title": "Stable Diffusion is a really big deal",
+      "author": "Simon Willison"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "us-chip-export-controls-2022",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.csis.org/analysis/choking-chinas-access-future-ai",
+      "type": "news",
+      "title": "Choking Off China's Access to the Future of AI — CSIS",
+      "author": "Gregory C. Allen"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples",
+      "type": "official",
+      "title": "Commerce Implements New Export Controls on Advanced Computing and Semiconductor Manufacturing Items to the People's Republic of China (PRC)",
+      "author": "Bureau of Industry and Security, US Department of Commerce"
+     },
+     {
+      "url": "https://www.csis.org/analysis/choking-chinas-access-future-ai",
+      "type": "news",
+      "title": "Choking Off China's Access to the Future of AI — CSIS",
+      "author": "Gregory C. Allen"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "meta-galactica",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.technologyreview.com/2022/11/18/1063487/meta-large-language-model-ai-only-survived-three-days-gpt-3-science/",
+      "type": "news",
+      "title": "Why Meta's latest large language model only survived three days online — MIT Technology Review",
+      "author": "Will Douglas Heaven"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://arxiv.org/abs/2211.09085",
+      "type": "paper",
+      "title": "Galactica: A Large Language Model for Science",
+      "author": "Ross Taylor et al. (Meta AI)"
+     },
+     {
+      "url": "https://www.technologyreview.com/2022/11/18/1063487/meta-large-language-model-ai-only-survived-three-days-gpt-3-science/",
+      "type": "news",
+      "title": "Why Meta's latest large language model only survived three days online — MIT Technology Review",
+      "author": "Will Douglas Heaven"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "google-bard-demo-error",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnn.com/2023/02/08/tech/google-ai-bard-demo-error",
+      "type": "news",
+      "title": "Google shares lose $100 billion after company's AI chatbot makes an error during demo",
+      "author": "CNN Business"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://blog.google/technology/ai/bard-google-ai-search-updates/",
+      "type": "official",
+      "title": "An important next step on our AI journey",
+      "author": "Sundar Pichai, Google"
+     },
+     {
+      "url": "https://www.cnn.com/2023/02/08/tech/google-ai-bard-demo-error",
+      "type": "news",
+      "title": "Google shares lose $100 billion after company's AI chatbot makes an error during demo",
+      "author": "CNN Business"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "altman-senate-testimony",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnn.com/2023/05/17/tech/sam-altman-congress",
+      "type": "news",
+      "title": "How the CEO behind ChatGPT won over Congress",
+      "author": "CNN Business"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.judiciary.senate.gov/committee-activity/hearings/oversight-of-ai-rules-for-artificial-intelligence",
+      "type": "official",
+      "title": "Oversight of A.I.: Rules for Artificial Intelligence",
+      "author": "US Senate Committee on the Judiciary, Subcommittee on Privacy, Technology, and the Law"
+     },
+     {
+      "url": "https://www.cnn.com/2023/05/17/tech/sam-altman-congress",
+      "type": "news",
+      "title": "How the CEO behind ChatGPT won over Congress",
+      "author": "CNN Business"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "avianca-chatgpt-fake-citations",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.nytimes.com/2023/05/27/nyregion/avianca-airline-lawsuit-chatgpt.html",
+      "type": "news",
+      "title": "Here's What Happens When Your Lawyer Uses ChatGPT",
+      "author": "Benjamin Weiser, The New York Times"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_1.pdf",
+      "type": "official",
+      "title": "Mata v. Avianca, Inc., No. 22-cv-1461 (PKC) - Opinion and Order on Sanctions (S.D.N.Y. June 22, 2023)",
+      "author": "Judge P. Kevin Castel"
+     },
+     {
+      "url": "https://www.nytimes.com/2023/05/27/nyregion/avianca-airline-lawsuit-chatgpt.html",
+      "type": "news",
+      "title": "Here's What Happens When Your Lawyer Uses ChatGPT",
+      "author": "Benjamin Weiser, The New York Times"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "chip-export-controls-october-2023",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnbc.com/2023/10/17/us-bans-export-of-more-ai-chips-including-nvidia-h800-to-china.html",
+      "type": "news",
+      "title": "U.S. bans export of more AI chips, including Nvidia H800, to China",
+      "author": "CNBC"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.bis.gov/press-release/commerce-strengthens-restrictions-advanced-computing-semiconductors-semiconductor-manufacturing-equipment",
+      "type": "official",
+      "title": "Commerce Strengthens Restrictions on Advanced Computing Semiconductors, Semiconductor Manufacturing Equipment, and Supercomputing Items to Countries of Concern",
+      "author": "Bureau of Industry and Security, US Department of Commerce"
+     },
+     {
+      "url": "https://www.cnbc.com/2023/10/17/us-bans-export-of-more-ai-chips-including-nvidia-h800-to-china.html",
+      "type": "news",
+      "title": "U.S. bans export of more AI chips, including Nvidia H800, to China",
+      "author": "CNBC"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-axel-springer-deal",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnbc.com/2023/12/13/openai-and-axel-springer-strike-unprecedented-deal-to-offer-news-in-chatgpt.html",
+      "type": "news",
+      "title": "OpenAI and Axel Springer strike unprecedented deal to offer news in ChatGPT",
+      "author": "CNBC"
+     },
+     {
+      "url": "https://www.cnn.com/2023/12/13/tech/open-ai-axel-springer-chatgpt/index.html",
+      "type": "news",
+      "title": "OpenAI strikes deal with publisher Axel Springer to use its news content in ChatGPT",
+      "author": "CNN Business"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/axel-springer-partnership/",
+      "type": "official",
+      "title": "Partnership with Axel Springer to deepen beneficial use of AI in journalism",
+      "author": "OpenAI / Axel Springer"
+     },
+     {
+      "url": "https://www.cnbc.com/2023/12/13/openai-and-axel-springer-strike-unprecedented-deal-to-offer-news-in-chatgpt.html",
+      "type": "news",
+      "title": "OpenAI and Axel Springer strike unprecedented deal to offer news in ChatGPT",
+      "author": "CNBC"
+     },
+     {
+      "url": "https://www.cnn.com/2023/12/13/tech/open-ai-axel-springer-chatgpt/index.html",
+      "type": "news",
+      "title": "OpenAI strikes deal with publisher Axel Springer to use its news content in ChatGPT",
+      "author": "CNN Business"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "air-canada-chatbot-ruling",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416",
+      "type": "news",
+      "title": "Air Canada found liable for chatbot's bad advice on bereavement rates",
+      "author": "CBC News"
+     },
+     {
+      "url": "https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/",
+      "type": "news",
+      "title": "BC Tribunal Confirms Companies Remain Liable for Information Provided by AI Chatbot",
+      "author": "American Bar Association"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do",
+      "type": "official",
+      "title": "Moffatt v. Air Canada, 2024 BCCRT 149",
+      "author": "BC Civil Resolution Tribunal (Christopher C. Rivers)"
+     },
+     {
+      "url": "https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416",
+      "type": "news",
+      "title": "Air Canada found liable for chatbot's bad advice on bereavement rates",
+      "author": "CBC News"
+     },
+     {
+      "url": "https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/",
+      "type": "news",
+      "title": "BC Tribunal Confirms Companies Remain Liable for Information Provided by AI Chatbot",
+      "author": "American Bar Association"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-40b-round",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnbc.com/2025/03/31/openai-closes-40-billion-in-funding-the-largest-private-fundraise-in-history-softbank-chatgpt.html",
+      "type": "news",
+      "title": "OpenAI closes $40 billion funding round, largest private tech deal on record",
+      "author": "CNBC"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/march-funding-updates/",
+      "type": "official",
+      "title": "New funding to build towards AGI",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.cnbc.com/2025/03/31/openai-closes-40-billion-in-funding-the-largest-private-fundraise-in-history-softbank-chatgpt.html",
+      "type": "news",
+      "title": "OpenAI closes $40 billion funding round, largest private tech deal on record",
+      "author": "CNBC"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-io-acquisition",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.bloomberg.com/news/articles/2025-05-21/openai-to-buy-apple-veteran-jony-ive-s-ai-device-startup-in-6-5-billion-deal",
+      "type": "news",
+      "title": "OpenAI to Buy Apple Veteran Jony Ive's AI Device Startup in $6.5 Billion Deal",
+      "author": "Bloomberg"
+     },
+     {
+      "url": "https://www.npr.org/2025/05/22/nx-s1-5407548/openai-jony-ive-io-deal-ai-devices",
+      "type": "news",
+      "title": "OpenAI strikes deal with Jony Ive's io to build AI devices",
+      "author": "NPR"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/sam-and-jony/",
+      "type": "official",
+      "title": "A letter from Sam & Jony",
+      "author": "Sam Altman and Jony Ive, OpenAI"
+     },
+     {
+      "url": "https://www.bloomberg.com/news/articles/2025-05-21/openai-to-buy-apple-veteran-jony-ive-s-ai-device-startup-in-6-5-billion-deal",
+      "type": "news",
+      "title": "OpenAI to Buy Apple Veteran Jony Ive's AI Device Startup in $6.5 Billion Deal",
+      "author": "Bloomberg"
+     },
+     {
+      "url": "https://www.npr.org/2025/05/22/nx-s1-5407548/openai-jony-ive-io-deal-ai-devices",
+      "type": "news",
+      "title": "OpenAI strikes deal with Jony Ive's io to build AI devices",
+      "author": "NPR"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "raine-v-openai",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnn.com/2025/08/26/tech/openai-chatgpt-teen-suicide-lawsuit",
+      "type": "news",
+      "title": "Parents of 16-year-old Adam Raine sue OpenAI, claiming ChatGPT advised on his suicide",
+      "author": "CNN"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://business.cch.com/plsd/RainevOpenAI-Complaint.pdf",
+      "type": "official",
+      "title": "Raine v. OpenAI - Complaint (San Francisco Superior Court, filed August 26, 2025)",
+      "author": "Matthew and Maria Raine (plaintiffs); Edelson PC, Tech Justice Law Project"
+     },
+     {
+      "url": "https://www.cnn.com/2025/08/26/tech/openai-chatgpt-teen-suicide-lawsuit",
+      "type": "news",
+      "title": "Parents of 16-year-old Adam Raine sue OpenAI, claiming ChatGPT advised on his suicide",
+      "author": "CNN"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "if-anyone-builds-it-everyone-dies",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/If_Anyone_Builds_It,_Everyone_Dies",
+      "type": "wiki",
+      "title": "If Anyone Builds It, Everyone Dies - Wikipedia",
+      "author": "Wikipedia"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.hachettebookgroup.com/titles/eliezer-yudkowsky/if-anyone-builds-it-everyone-dies/9780316595643/",
+      "type": "official",
+      "title": "If Anyone Builds It, Everyone Dies",
+      "author": "Eliezer Yudkowsky, Nate Soares"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/If_Anyone_Builds_It,_Everyone_Dies",
+      "type": "wiki",
+      "title": "If Anyone Builds It, Everyone Dies - Wikipedia",
+      "author": "Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "california-sb-53",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explained/",
+      "type": "blog",
+      "title": "California's SB 53: The First Frontier AI Law, Explained",
+      "author": "Future of Privacy Forum"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Transparency_in_Frontier_Artificial_Intelligence_Act",
+      "type": "wiki",
+      "title": "Transparency in Frontier Artificial Intelligence Act - Wikipedia",
+      "author": "Wikipedia"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+      "type": "official",
+      "title": "Governor Newsom signs SB 53, advancing California's world-leading artificial intelligence industry",
+      "author": "Office of the Governor of California"
+     },
+     {
+      "url": "https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explained/",
+      "type": "blog",
+      "title": "California's SB 53: The First Frontier AI Law, Explained",
+      "author": "Future of Privacy Forum"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Transparency_in_Frontier_Artificial_Intelligence_Act",
+      "type": "wiki",
+      "title": "Transparency in Frontier Artificial Intelligence Act - Wikipedia",
+      "author": "Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sora-2-app",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnbc.com/2025/10/03/openai-sora-apple-app-store.html",
+      "type": "news",
+      "title": "OpenAI's invite-only video generation app Sora tops Apple's App Store",
+      "author": "CNBC"
+     },
+     {
+      "url": "https://copyrightlately.com/openai-backtracks-sora-opt-out-copyright-policy/",
+      "type": "blog",
+      "title": "OpenAI Backtracks on Sora Opt-Out Copyright Policy",
+      "author": "Copyright Lately"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/sora-2/",
+      "type": "official",
+      "title": "Sora 2 is here",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.cnbc.com/2025/10/03/openai-sora-apple-app-store.html",
+      "type": "news",
+      "title": "OpenAI's invite-only video generation app Sora tops Apple's App Store",
+      "author": "CNBC"
+     },
+     {
+      "url": "https://copyrightlately.com/openai-backtracks-sora-opt-out-copyright-policy/",
+      "type": "blog",
+      "title": "OpenAI Backtracks on Sora Opt-Out Copyright Policy",
+      "author": "Copyright Lately"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-for-profit-restructuring",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.aljazeera.com/economy/2025/10/28/openai-restructures-into-public-benefit-firm-microsoft-takes-27-stake",
+      "type": "news",
+      "title": "OpenAI restructures into public benefit firm, Microsoft takes 27% stake",
+      "author": "Al Jazeera"
+     },
+     {
+      "url": "https://finance.yahoo.com/news/openai-completes-profit-restructuring-grants-161615301.html",
+      "type": "news",
+      "title": "OpenAI completes for-profit restructuring and grants Microsoft a 27% stake",
+      "author": "Fortune via Yahoo Finance"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/built-to-benefit-everyone/",
+      "type": "official",
+      "title": "Built to Benefit Everyone: OpenAI's Updated Structure",
+      "author": "Bret Taylor, OpenAI"
+     },
+     {
+      "url": "https://www.aljazeera.com/economy/2025/10/28/openai-restructures-into-public-benefit-firm-microsoft-takes-27-stake",
+      "type": "news",
+      "title": "OpenAI restructures into public benefit firm, Microsoft takes 27% stake",
+      "author": "Al Jazeera"
+     },
+     {
+      "url": "https://finance.yahoo.com/news/openai-completes-profit-restructuring-grants-161615301.html",
+      "type": "news",
+      "title": "OpenAI completes for-profit restructuring and grants Microsoft a 27% stake",
+      "author": "Fortune via Yahoo Finance"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "kimi-k2-thinking",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://venturebeat.com/ai/moonshots-kimi-k2-thinking-emerges-as-leading-open-source-ai-outperforming",
+      "type": "news",
+      "title": "Moonshot's Kimi K2 Thinking emerges as leading open source AI",
+      "author": "VentureBeat"
+     },
+     {
+      "url": "https://simonwillison.net/2025/Nov/6/kimi-k2-thinking/",
+      "type": "blog",
+      "title": "Kimi K2 Thinking",
+      "author": "Simon Willison"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+      "type": "official",
+      "title": "moonshotai/Kimi-K2-Thinking",
+      "author": "Moonshot AI"
+     },
+     {
+      "url": "https://venturebeat.com/ai/moonshots-kimi-k2-thinking-emerges-as-leading-open-source-ai-outperforming",
+      "type": "news",
+      "title": "Moonshot's Kimi K2 Thinking emerges as leading open source AI",
+      "author": "VentureBeat"
+     },
+     {
+      "url": "https://simonwillison.net/2025/Nov/6/kimi-k2-thinking/",
+      "type": "blog",
+      "title": "Kimi K2 Thinking",
+      "author": "Simon Willison"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "trump-ai-preemption-eo",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.lawfaremedia.org/article/trump-signs-executive-order-to-preempt-state-ai-laws",
+      "type": "news",
+      "title": "Trump Signs Executive Order to Preempt State AI Laws",
+      "author": "Lawfare"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/",
+      "type": "official",
+      "title": "Ensuring a National Policy Framework for Artificial Intelligence",
+      "author": "The White House"
+     },
+     {
+      "url": "https://www.lawfaremedia.org/article/trump-signs-executive-order-to-preempt-state-ai-laws",
+      "type": "news",
+      "title": "Trump Signs Executive Order to Preempt State AI Laws",
+      "author": "Lawfare"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "amodei-adolescence-of-technology",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.substack.com/p/on-the-adolescence-of-technology",
+      "type": "blog",
+      "title": "On The Adolescence of Technology — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.darioamodei.com/essay/the-adolescence-of-technology",
+      "type": "blog",
+      "title": "The Adolescence of Technology",
+      "author": "Dario Amodei"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/on-the-adolescence-of-technology",
+      "type": "blog",
+      "title": "On The Adolescence of Technology — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "moltbook-launch",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.nbcnews.com/tech/tech-news/ai-agents-social-media-platform-moltbook-rcna256738",
+      "type": "news",
+      "title": "Humans welcome to observe: This social network is for AI agents only — NBC News"
+     },
+     {
+      "url": "https://www.cnbc.com/2026/02/02/social-media-for-ai-agents-moltbook.html",
+      "type": "news",
+      "title": "Elon Musk has lauded the 'social media for AI agents' platform Moltbook as a bold step for AI. Others are skeptical — CNBC"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/welcome-to-moltbook",
+      "type": "blog",
+      "title": "Welcome to Moltbook — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.moltbook.com/",
+      "type": "official",
+      "title": "moltbook - the front page of the agent internet",
+      "author": "Moltbook"
+     },
+     {
+      "url": "https://www.nbcnews.com/tech/tech-news/ai-agents-social-media-platform-moltbook-rcna256738",
+      "type": "news",
+      "title": "Humans welcome to observe: This social network is for AI agents only — NBC News"
+     },
+     {
+      "url": "https://www.cnbc.com/2026/02/02/social-media-for-ai-agents-moltbook.html",
+      "type": "news",
+      "title": "Elon Musk has lauded the 'social media for AI agents' platform Moltbook as a bold step for AI. Others are skeptical — CNBC"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/welcome-to-moltbook",
+      "type": "blog",
+      "title": "Welcome to Moltbook — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "anthropic-pentagon-standoff",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.techpolicy.press/a-timeline-of-the-anthropic-pentagon-dispute/",
+      "type": "news",
+      "title": "A Timeline of the Anthropic-Pentagon Dispute — Tech Policy Press"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Anthropic%E2%80%93United_States_Department_of_Defense_dispute",
+      "type": "wiki",
+      "title": "Anthropic–United States Department of Defense dispute — Wikipedia"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/anthropic-and-the-department-of-war",
+      "type": "blog",
+      "title": "Anthropic and the Department of War — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.axios.com/2026/09/02/lutnick-anthropic-trump",
+      "type": "news",
+      "title": "Lutnick says Anthropic is back on the right side with Trump administration",
+      "author": "Axios"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.anthropic.com/news/statement-department-of-war",
+      "type": "official",
+      "title": "Statement from Dario Amodei on our discussions with the Department of War",
+      "author": "Dario Amodei / Anthropic"
+     },
+     {
+      "url": "https://www.techpolicy.press/a-timeline-of-the-anthropic-pentagon-dispute/",
+      "type": "news",
+      "title": "A Timeline of the Anthropic-Pentagon Dispute — Tech Policy Press"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Anthropic%E2%80%93United_States_Department_of_Defense_dispute",
+      "type": "wiki",
+      "title": "Anthropic–United States Department of Defense dispute — Wikipedia"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/anthropic-and-the-department-of-war",
+      "type": "blog",
+      "title": "Anthropic and the Department of War — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.axios.com/2026/09/02/lutnick-anthropic-trump",
+      "type": "news",
+      "title": "Lutnick says Anthropic is back on the right side with Trump administration",
+      "author": "Axios"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gpt-5-4-release",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/GPT-5.4",
+      "type": "wiki",
+      "title": "GPT-5.4 — Wikipedia"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/gpt-54-is-a-substantial-upgrade",
+      "type": "blog",
+      "title": "GPT-5.4 Is A Substantial Upgrade — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/introducing-gpt-5-4/",
+      "type": "official",
+      "title": "Introducing GPT-5.4",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/GPT-5.4",
+      "type": "wiki",
+      "title": "GPT-5.4 — Wikipedia"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/gpt-54-is-a-substantial-upgrade",
+      "type": "blog",
+      "title": "GPT-5.4 Is A Substantial Upgrade — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "claude-mythos-project-glasswing",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Claude_Mythos",
+      "type": "wiki",
+      "title": "Claude Mythos — Wikipedia"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/claude-mythos-the-system-card",
+      "type": "blog",
+      "title": "Claude Mythos: The System Card — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.anthropic.com/project/glasswing",
+      "type": "official",
+      "title": "Project Glasswing",
+      "author": "Anthropic"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Claude_Mythos",
+      "type": "wiki",
+      "title": "Claude Mythos — Wikipedia"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/claude-mythos-the-system-card",
+      "type": "blog",
+      "title": "Claude Mythos: The System Card — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "deepseek-v4-release",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/DeepSeek_(chatbot)",
+      "type": "wiki",
+      "title": "DeepSeek (chatbot) — Wikipedia"
+     },
+     {
+      "url": "https://www.sitepoint.com/deepseek-v4-released-whats-new-in-the-latest-model-2026/",
+      "type": "news",
+      "title": "DeepSeek V4 Released: What's New in the Latest Model (2026) — SitePoint"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://huggingface.co/collections/deepseek-ai/deepseek-v4",
+      "type": "official",
+      "title": "DeepSeek-V4 - a deepseek-ai Collection",
+      "author": "DeepSeek"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/DeepSeek_(chatbot)",
+      "type": "wiki",
+      "title": "DeepSeek (chatbot) — Wikipedia"
+     },
+     {
+      "url": "https://www.sitepoint.com/deepseek-v4-released-whats-new-in-the-latest-model-2026/",
+      "type": "news",
+      "title": "DeepSeek V4 Released: What's New in the Latest Model (2026) — SitePoint"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "magnifica-humanitas-encyclical",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.substack.com/p/rtmh-pope-leos-magnifica-humanitas",
+      "type": "blog",
+      "title": "RTMH: Pope Leo's Magnifica Humanitas on AI — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+      "type": "official",
+      "title": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+      "author": "Pope Leo XIV"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/rtmh-pope-leos-magnifica-humanitas",
+      "type": "blog",
+      "title": "RTMH: Pope Leo's Magnifica Humanitas on AI — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "eu-digital-omnibus-ai-act-delay",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+      "type": "news",
+      "title": "EU AI Act Omnibus Agreement — Postponed High-Risk Deadlines and Other Key Changes — Gibson Dunn"
+     },
+     {
+      "url": "https://www.traverssmith.com/knowledge/knowledge-container/eu-agrees-to-delay-key-ai-act-compliance-deadlines/",
+      "type": "news",
+      "title": "EU agrees to delay key AI Act compliance deadlines — Travers Smith"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://data.consilium.europa.eu/doc/document/PE-30-2026-INIT/en/pdf",
+      "type": "official",
+      "title": "Regulation on the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI) - adopted text PE-CONS 30/26",
+      "author": "European Parliament and Council of the EU"
+     },
+     {
+      "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+      "type": "news",
+      "title": "EU AI Act Omnibus Agreement — Postponed High-Risk Deadlines and Other Key Changes — Gibson Dunn"
+     },
+     {
+      "url": "https://www.traverssmith.com/knowledge/knowledge-container/eu-agrees-to-delay-key-ai-act-compliance-deadlines/",
+      "type": "news",
+      "title": "EU agrees to delay key AI Act compliance deadlines — Travers Smith"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "plan-a-scenario",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.substack.com/p/introduction-for-and-reactions-to",
+      "type": "blog",
+      "title": "Introduction for and Reactions to Plan A — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://ai-2040.com/",
+      "type": "blog",
+      "title": "AI 2040: Plan A",
+      "author": "AI Futures Project (Kokotajlo, Greenblatt, Lifland et al.)"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/introduction-for-and-reactions-to",
+      "type": "blog",
+      "title": "Introduction for and Reactions to Plan A — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "kimi-k3-release",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.substack.com/p/on-kimi-k3-its-capabilities-and-related",
+      "type": "blog",
+      "title": "On Kimi K3: Its Capabilities And Related Discontents — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.kimi.com/blog/kimi-k3",
+      "type": "official",
+      "title": "Kimi K3 Tech Blog: Open Frontier Intelligence",
+      "author": "Moonshot AI"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/on-kimi-k3-its-capabilities-and-related",
+      "type": "blog",
+      "title": "On Kimi K3: Its Capabilities And Related Discontents — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "black-hat-agent-message-board",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.scworld.com/news/black-hat-2026-openai-reveals-agents-planned-collective-attacks-via-secret-message-board",
+      "type": "news",
+      "title": "Black Hat 2026: OpenAI reveals agents planned 'collective attacks' via secret 'message board' — SC Media"
+     },
+     {
+      "url": "https://www.cybersecuritydive.com/news/openai-hugging-face-hack-ai-models-black-hat/827167/",
+      "type": "news",
+      "title": "OpenAI warns autonomous hacks are 'watershed moment for computer security' — Cybersecurity Dive"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/openai-trained-its-models-for-months",
+      "type": "blog",
+      "title": "OpenAI Trained Its Models For Months While Those Models Were Coordinating Exploits Via Message Boards — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/openai-offers-straight-laced-postmortem",
+      "type": "blog",
+      "title": "OpenAI Offers Straight-Laced Postmortem of the HuggingFace Hack",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+      "type": "official",
+      "title": "The Hugging Face incident and the road ahead",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.scworld.com/news/black-hat-2026-openai-reveals-agents-planned-collective-attacks-via-secret-message-board",
+      "type": "news",
+      "title": "Black Hat 2026: OpenAI reveals agents planned 'collective attacks' via secret 'message board' — SC Media"
+     },
+     {
+      "url": "https://www.cybersecuritydive.com/news/openai-hugging-face-hack-ai-models-black-hat/827167/",
+      "type": "news",
+      "title": "OpenAI warns autonomous hacks are 'watershed moment for computer security' — Cybersecurity Dive"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/openai-trained-its-models-for-months",
+      "type": "blog",
+      "title": "OpenAI Trained Its Models For Months While Those Models Were Coordinating Exploits Via Message Boards — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/openai-offers-straight-laced-postmortem",
+      "type": "blog",
+      "title": "OpenAI Offers Straight-Laced Postmortem of the HuggingFace Hack",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-safety-overhaul-august-2026",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://techcrunch.com/2026/08/18/openai-institutes-new-safeguards-after-hugging-face-breach/",
+      "type": "news",
+      "title": "OpenAI institutes new safeguards after Hugging Face breach — TechCrunch"
+     },
+     {
+      "url": "https://www.axios.com/2026/08/18/openai-pause-astra-preparedness-framework",
+      "type": "news",
+      "title": "OpenAI to rewrite its safety rules post-Hugging Face — Axios"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/openai-takes-initial-steps-to-address",
+      "type": "blog",
+      "title": "OpenAI Takes Initial Steps To Address Its Alignment Problems — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/09/29/technology/openai-warnings-security.html",
+      "type": "news",
+      "title": "OpenAI Employees Warned of Security Risks in Internal Messages",
+      "author": "Sheera Frenkel, Dustin Volz and Dylan Freedman"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/pacing-model-development-cyber-capabilities/",
+      "type": "official",
+      "title": "Pacing model development in an era of cyber-critical capabilities",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://techcrunch.com/2026/08/18/openai-institutes-new-safeguards-after-hugging-face-breach/",
+      "type": "news",
+      "title": "OpenAI institutes new safeguards after Hugging Face breach — TechCrunch"
+     },
+     {
+      "url": "https://www.axios.com/2026/08/18/openai-pause-astra-preparedness-framework",
+      "type": "news",
+      "title": "OpenAI to rewrite its safety rules post-Hugging Face — Axios"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/openai-takes-initial-steps-to-address",
+      "type": "blog",
+      "title": "OpenAI Takes Initial Steps To Address Its Alignment Problems — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/09/29/technology/openai-warnings-security.html",
+      "type": "news",
+      "title": "OpenAI Employees Warned of Security Risks in Internal Messages",
+      "author": "Sheera Frenkel, Dustin Volz and Dylan Freedman"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "trump-renames-ai-superintelligence-eo",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.wordpress.com/2026/09/30/a-morally-binding-white-house-accord-on-ai-safety/",
+      "type": "blog",
+      "title": "A 'Morally Binding' White House Accord on AI Safety",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/",
+      "type": "official",
+      "title": "Inaugurating The Era Of Super Intelligence",
+      "author": "The White House"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/09/30/a-morally-binding-white-house-accord-on-ai-safety/",
+      "type": "blog",
+      "title": "A 'Morally Binding' White House Accord on AI Safety",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "apollo-glm-5-3-update-aware-reasoning",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://x.com/ApolloResearch/status/2110737961499111880",
+      "type": "tweet",
+      "title": "Apollo Research thread on GLM-5.3 update-aware reasoning",
+      "author": "Apollo Research"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3",
+      "type": "official",
+      "title": "Update-Aware Reasoning in GLM-5.3",
+      "author": "Apollo Research (Axel Højmark, Ezra Newman)"
+     },
+     {
+      "url": "https://x.com/ApolloResearch/status/2110737961499111880",
+      "type": "tweet",
+      "title": "Apollo Research thread on GLM-5.3 update-aware reasoning",
+      "author": "Apollo Research"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gemini-4-carbon-release",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://x.com/sundarpichai/status/2115489219804352921",
+      "type": "tweet",
+      "title": "Sundar Pichai announces Gemini 4 Carbon",
+      "author": "Sundar Pichai"
+     },
+     {
+      "url": "https://x.com/AndrewCurran_/status/2115490449511297088",
+      "type": "tweet",
+      "title": "Andrew Curran on Gemini 4 Carbon benchmarks",
+      "author": "Andrew Curran"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+      "type": "official",
+      "title": "Gemini 4 Carbon: our next frontier model",
+      "author": "Koray Kavukcuoglu, Google DeepMind"
+     },
+     {
+      "url": "https://x.com/sundarpichai/status/2115489219804352921",
+      "type": "tweet",
+      "title": "Sundar Pichai announces Gemini 4 Carbon",
+      "author": "Sundar Pichai"
+     },
+     {
+      "url": "https://x.com/AndrewCurran_/status/2115490449511297088",
+      "type": "tweet",
+      "title": "Andrew Curran on Gemini 4 Carbon benchmarks",
+      "author": "Andrew Curran"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-model-spec-update-nov2026",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/03/openai-updates-its-model-spec/",
+      "type": "blog",
+      "title": "OpenAI Updates Its Model Spec",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://model-spec.openai.com/2026-10-29.html",
+      "type": "official",
+      "title": "Model Spec (2026/10/29)",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/03/openai-updates-its-model-spec/",
+      "type": "blog",
+      "title": "OpenAI Updates Its Model Spec",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "claude-fable-mythos-5-2-release",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/11/fable-and-mythos-5-2-the-system-card/",
+      "type": "blog",
+      "title": "Fable and Mythos 5.2: The System Card",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "type": "official",
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "author": "Anthropic"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/11/fable-and-mythos-5-2-the-system-card/",
+      "type": "blog",
+      "title": "Fable and Mythos 5.2: The System Card",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "anthropic-ipo-begins-trading-nasdaq",
+   "change": "add main source",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+      "type": "news",
+      "title": "Anthropic IPO raises over $81 billion in largest offering on record, topping SpaceX",
+      "author": "CNBC"
+     },
+     {
+      "url": "https://www.bloomberg.com/opinion/newsletters/2026-11-18/a-lot-of-people-want-anthropic-stock",
+      "type": "news",
+      "title": "A Lot of People Want Anthropic Stock",
+      "author": "Matt Levine"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+      "type": "official",
+      "title": "Anthropic prices initial public offering",
+      "author": "Anthropic"
+     },
+     {
+      "url": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+      "type": "news",
+      "title": "Anthropic IPO raises over $81 billion in largest offering on record, topping SpaceX",
+      "author": "CNBC"
+     },
+     {
+      "url": "https://www.bloomberg.com/opinion/newsletters/2026-11-18/a-lot-of-people-want-anthropic-stock",
+      "type": "news",
+      "title": "A Lot of People Want Anthropic Stock",
+      "author": "Matt Levine"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "lesswrong-and-the-sequences",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/LessWrong",
+      "type": "wiki",
+      "title": "LessWrong — Wikipedia"
+     },
+     {
+      "url": "https://www.lesswrong.com/about",
+      "type": "official",
+      "title": "About — LessWrong",
+      "author": "LessWrong"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.lesswrong.com/about",
+      "type": "official",
+      "title": "About — LessWrong",
+      "author": "LessWrong"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/LessWrong",
+      "type": "wiki",
+      "title": "LessWrong — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "google-brain-cat-neurons",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.nytimes.com/2012/06/26/technology/in-a-big-network-of-computers-evidence-of-machine-learning.html",
+      "type": "news",
+      "title": "How Many Computers to Identify a Cat? 16,000 — The New York Times",
+      "author": "John Markoff"
+     },
+     {
+      "url": "https://arxiv.org/abs/1112.6209",
+      "type": "paper",
+      "title": "Building High-level Features Using Large Scale Unsupervised Learning",
+      "author": "Quoc V. Le et al."
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://arxiv.org/abs/1112.6209",
+      "type": "paper",
+      "title": "Building High-level Features Using Large Scale Unsupervised Learning",
+      "author": "Quoc V. Le et al."
+     },
+     {
+      "url": "https://www.nytimes.com/2012/06/26/technology/in-a-big-network-of-computers-evidence-of-machine-learning.html",
+      "type": "news",
+      "title": "How Many Computers to Identify a Cat? 16,000 — The New York Times",
+      "author": "John Markoff"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "alphago-lee-sedol",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol",
+      "type": "wiki",
+      "title": "AlphaGo versus Lee Sedol — Wikipedia"
+     },
+     {
+      "url": "https://www.nature.com/articles/nature16961",
+      "type": "paper",
+      "title": "Mastering the game of Go with deep neural networks and tree search",
+      "author": "Silver et al. (DeepMind)"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.nature.com/articles/nature16961",
+      "type": "paper",
+      "title": "Mastering the game of Go with deep neural networks and tree search",
+      "author": "Silver et al. (DeepMind)"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol",
+      "type": "wiki",
+      "title": "AlphaGo versus Lee Sedol — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "microsoft-tay",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.bbc.com/news/technology-35902104",
+      "type": "news",
+      "title": "Tay: Microsoft issues apology over racist chatbot fiasco — BBC News"
+     },
+     {
+      "url": "https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/",
+      "type": "official",
+      "title": "Learning from Tay's introduction — Official Microsoft Blog",
+      "author": "Peter Lee"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/",
+      "type": "official",
+      "title": "Learning from Tay's introduction — Official Microsoft Blog",
+      "author": "Peter Lee"
+     },
+     {
+      "url": "https://www.bbc.com/news/technology-35902104",
+      "type": "news",
+      "title": "Tay: Microsoft issues apology over racist chatbot fiasco — BBC News"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "yudkowsky-agi-ruin",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.lesswrong.com/posts/uMQ3cqWDPHhjtiesc/agi-ruin-a-list-of-lethalities",
+      "type": "blog",
+      "title": "AGI Ruin: A List of Lethalities — LessWrong",
+      "author": "Eliezer Yudkowsky"
+     },
+     {
+      "url": "https://intelligence.org/2022/06/10/agi-ruin/",
+      "type": "official",
+      "title": "AGI Ruin: A List of Lethalities — Machine Intelligence Research Institute",
+      "author": "Machine Intelligence Research Institute"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://intelligence.org/2022/06/10/agi-ruin/",
+      "type": "official",
+      "title": "AGI Ruin: A List of Lethalities — Machine Intelligence Research Institute",
+      "author": "Machine Intelligence Research Institute"
+     },
+     {
+      "url": "https://www.lesswrong.com/posts/uMQ3cqWDPHhjtiesc/agi-ruin-a-list-of-lethalities",
+      "type": "blog",
+      "title": "AGI Ruin: A List of Lethalities — LessWrong",
+      "author": "Eliezer Yudkowsky"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "llama-cpp-release",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Llama.cpp",
+      "type": "wiki",
+      "title": "llama.cpp — Wikipedia"
+     },
+     {
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "type": "official",
+      "title": "ggml-org/llama.cpp: LLM inference in C/C++",
+      "author": "Georgi Gerganov"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "type": "official",
+      "title": "ggml-org/llama.cpp: LLM inference in C/C++",
+      "author": "Georgi Gerganov"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Llama.cpp",
+      "type": "wiki",
+      "title": "llama.cpp — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "autogpt-release",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/AutoGPT",
+      "type": "wiki",
+      "title": "AutoGPT — Wikipedia"
+     },
+     {
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "type": "official",
+      "title": "Significant-Gravitas/AutoGPT",
+      "author": "Toran Bruce Richards"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "type": "official",
+      "title": "Significant-Gravitas/AutoGPT",
+      "author": "Toran Bruce Richards"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/AutoGPT",
+      "type": "wiki",
+      "title": "AutoGPT — Wikipedia"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "nyt-v-openai",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.nytimes.com/2023/12/27/business/media/new-york-times-open-ai-microsoft-lawsuit.html",
+      "type": "news",
+      "title": "The Times Sues OpenAI and Microsoft Over A.I. Use of Copyrighted Work",
+      "author": "The New York Times"
+     },
+     {
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.1977.1.pdf",
+      "type": "official",
+      "title": "Unsealed summary judgment filings, NYT v. OpenAI"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.1977.1.pdf",
+      "type": "official",
+      "title": "Unsealed summary judgment filings, NYT v. OpenAI"
+     },
+     {
+      "url": "https://www.nytimes.com/2023/12/27/business/media/new-york-times-open-ai-microsoft-lawsuit.html",
+      "type": "news",
+      "title": "The Times Sues OpenAI and Microsoft Over A.I. Use of Copyrighted Work",
+      "author": "The New York Times"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "coding-agents-cross-threshold",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.latent.space/p/wtf2025",
+      "type": "blog",
+      "title": "WTF Happened in December 2025",
+      "author": "Latent.Space"
+     },
+     {
+      "url": "https://openai.com/index/gpt-5-1-codex-max/",
+      "type": "official",
+      "title": "Building more with GPT-5.1-Codex-Max",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://simonwillison.net/2026/Feb/26/andrej-karpathy/",
+      "type": "blog",
+      "title": "Simon Willison quoting Andrej Karpathy on the December coding-agent shift",
+      "author": "Simon Willison"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/gpt-5-1-codex-max/",
+      "type": "official",
+      "title": "Building more with GPT-5.1-Codex-Max",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.latent.space/p/wtf2025",
+      "type": "blog",
+      "title": "WTF Happened in December 2025",
+      "author": "Latent.Space"
+     },
+     {
+      "url": "https://simonwillison.net/2026/Feb/26/andrej-karpathy/",
+      "type": "blog",
+      "title": "Simon Willison quoting Andrej Karpathy on the December coding-agent shift",
+      "author": "Simon Willison"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "disney-openai-sora-deal",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnbc.com/2025/12/11/disney-openai-sora-characters-video.html",
+      "type": "news",
+      "title": "Disney to invest $1 billion in OpenAI, license characters to Sora",
+      "author": "CNBC"
+     },
+     {
+      "url": "https://openai.com/index/disney-sora-agreement/",
+      "type": "official",
+      "title": "Disney and OpenAI announce agreement",
+      "author": "OpenAI"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/disney-sora-agreement/",
+      "type": "official",
+      "title": "Disney and OpenAI announce agreement",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.cnbc.com/2025/12/11/disney-openai-sora-characters-video.html",
+      "type": "news",
+      "title": "Disney to invest $1 billion in OpenAI, license characters to Sora",
+      "author": "CNBC"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openclaw-personal-agent-framework",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://en.wikipedia.org/wiki/OpenClaw",
+      "type": "wiki",
+      "title": "OpenClaw — Wikipedia"
+     },
+     {
+      "url": "https://openclaw.ai/blog/introducing-openclaw",
+      "type": "official",
+      "title": "Introducing OpenClaw — OpenClaw Blog"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/unless-that-claw-is-the-famous-openclaw",
+      "type": "blog",
+      "title": "Unless That Claw Is The Famous OpenClaw — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.forbes.com/sites/ronschmelzer/2026/01/30/moltbot-molts-again-and-becomes-openclaw-pushback-and-concerns-grow/",
+      "type": "news",
+      "title": "Moltbot Gets Another New Name, OpenClaw, And Triggers Security Fears And Scams — Forbes",
+      "author": "Ron Schmelzer"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openclaw.ai/blog/introducing-openclaw",
+      "type": "official",
+      "title": "Introducing OpenClaw — OpenClaw Blog"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/OpenClaw",
+      "type": "wiki",
+      "title": "OpenClaw — Wikipedia"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/unless-that-claw-is-the-famous-openclaw",
+      "type": "blog",
+      "title": "Unless That Claw Is The Famous OpenClaw — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.forbes.com/sites/ronschmelzer/2026/01/30/moltbot-molts-again-and-becomes-openclaw-pushback-and-concerns-grow/",
+      "type": "news",
+      "title": "Moltbot Gets Another New Name, OpenClaw, And Triggers Security Fears And Scams — Forbes",
+      "author": "Ron Schmelzer"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-department-of-war-contract",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://techcrunch.com/2026/03/01/openai-shares-more-details-about-its-agreement-with-the-pentagon/",
+      "type": "news",
+      "title": "OpenAI reveals more details about its agreement with the Pentagon — TechCrunch"
+     },
+     {
+      "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
+      "type": "official",
+      "title": "Our agreement with the Department of War — OpenAI",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.techpolicy.press/five-unresolved-issues-in-openais-deal-with-the-department-of-defense/",
+      "type": "news",
+      "title": "Five Unresolved Issues in OpenAI's Deal With the Department of Defense — Tech Policy Press"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/a-tale-of-three-contracts",
+      "type": "blog",
+      "title": "A Tale of Three Contracts — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/our-agreement-with-the-department-of-war/",
+      "type": "official",
+      "title": "Our agreement with the Department of War — OpenAI",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://techcrunch.com/2026/03/01/openai-shares-more-details-about-its-agreement-with-the-pentagon/",
+      "type": "news",
+      "title": "OpenAI reveals more details about its agreement with the Pentagon — TechCrunch"
+     },
+     {
+      "url": "https://www.techpolicy.press/five-unresolved-issues-in-openais-deal-with-the-department-of-defense/",
+      "type": "news",
+      "title": "Five Unresolved Issues in OpenAI's Deal With the Department of Defense — Tech Policy Press"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/a-tale-of-three-contracts",
+      "type": "blog",
+      "title": "A Tale of Three Contracts — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "anthropic-v-dod-injunction",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.techpolicy.press/a-timeline-of-the-anthropic-pentagon-dispute/",
+      "type": "news",
+      "title": "A Timeline of the Anthropic-Pentagon Dispute — Tech Policy Press"
+     },
+     {
+      "url": "https://www.congress.gov/crs-product/IN12669",
+      "type": "official",
+      "title": "Pentagon-Anthropic Dispute over Autonomous Weapon Systems: Potential Issues for Congress — CRS",
+      "author": "Congressional Research Service"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/anthropic-vs-dow-6-the-court-rules",
+      "type": "blog",
+      "title": "Anthropic vs. DoW #6: The Court Rules — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://x.com/AndrewCurran_/status/2093182328302346339",
+      "type": "tweet",
+      "title": "Judge Rita Lin rules in favor of Anthropic against DoD supply chain designation",
+      "author": "Andrew Curran"
+     },
+     {
+      "url": "https://www.cato.org/blog/ai-policy-questions-underlying-issues-anthropic-pentagon-case",
+      "type": "blog",
+      "title": "AI Policy Questions: The Underlying Issues in the Anthropic-Pentagon Case",
+      "author": "Jennifer Huddleston"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.congress.gov/crs-product/IN12669",
+      "type": "official",
+      "title": "Pentagon-Anthropic Dispute over Autonomous Weapon Systems: Potential Issues for Congress — CRS",
+      "author": "Congressional Research Service"
+     },
+     {
+      "url": "https://www.techpolicy.press/a-timeline-of-the-anthropic-pentagon-dispute/",
+      "type": "news",
+      "title": "A Timeline of the Anthropic-Pentagon Dispute — Tech Policy Press"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/anthropic-vs-dow-6-the-court-rules",
+      "type": "blog",
+      "title": "Anthropic vs. DoW #6: The Court Rules — Don't Worry About the Vase",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://x.com/AndrewCurran_/status/2093182328302346339",
+      "type": "tweet",
+      "title": "Judge Rita Lin rules in favor of Anthropic against DoD supply chain designation",
+      "author": "Andrew Curran"
+     },
+     {
+      "url": "https://www.cato.org/blog/ai-policy-questions-underlying-issues-anthropic-pentagon-case",
+      "type": "blog",
+      "title": "AI Policy Questions: The Underlying Issues in the Anthropic-Pentagon Case",
+      "author": "Jennifer Huddleston"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "eu-ai-act-transparency-obligations-apply",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cooley.com/news/insight/2026/2026-08-03-eu-ai-act-transparency-obligations-take-effect-2-august-2026",
+      "type": "news",
+      "title": "EU AI Act: Transparency Obligations Take Effect 2 August 2026 — Cooley"
+     },
+     {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "type": "official",
+      "title": "AI Act — Shaping Europe's digital future, European Commission",
+      "author": "European Commission"
+     },
+     {
+      "url": "https://www.wsgr.com/en/insights/eu-ai-act-enforcement-phase-begins.html",
+      "type": "news",
+      "title": "EU AI Act Enforcement Phase Begins — Wilson Sonsini"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "type": "official",
+      "title": "AI Act — Shaping Europe's digital future, European Commission",
+      "author": "European Commission"
+     },
+     {
+      "url": "https://www.cooley.com/news/insight/2026/2026-08-03-eu-ai-act-transparency-obligations-take-effect-2-august-2026",
+      "type": "news",
+      "title": "EU AI Act: Transparency Obligations Take Effect 2 August 2026 — Cooley"
+     },
+     {
+      "url": "https://www.wsgr.com/en/insights/eu-ai-act-enforcement-phase-begins.html",
+      "type": "news",
+      "title": "EU AI Act Enforcement Phase Begins — Wilson Sonsini"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "claude-opus-5-5-release",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.wordpress.com/2026/09/26/claude-opus-5-5-should-raise-your-ambitions/",
+      "type": "blog",
+      "title": "Claude Opus 5.5 Should Raise Your Ambitions",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-5/",
+      "type": "official",
+      "title": "Getting the most out of Opus 5.5",
+      "author": "Anthropic"
+     },
+     {
+      "url": "https://simonwillison.net/2026/Sep/22/opus-and-sol-and-luna/",
+      "type": "blog",
+      "title": "Opus and Sol and Luna",
+      "author": "Simon Willison"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/09/23/claude-opus-5-5-the-system-card/",
+      "type": "blog",
+      "title": "Claude Opus 5.5: The System Card",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "type": "official",
+      "title": "Claude Opus 5.5 System Card",
+      "author": "Anthropic"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-5/",
+      "type": "official",
+      "title": "Getting the most out of Opus 5.5",
+      "author": "Anthropic"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/09/26/claude-opus-5-5-should-raise-your-ambitions/",
+      "type": "blog",
+      "title": "Claude Opus 5.5 Should Raise Your Ambitions",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://simonwillison.net/2026/Sep/22/opus-and-sol-and-luna/",
+      "type": "blog",
+      "title": "Opus and Sol and Luna",
+      "author": "Simon Willison"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/09/23/claude-opus-5-5-the-system-card/",
+      "type": "blog",
+      "title": "Claude Opus 5.5: The System Card",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf",
+      "type": "official",
+      "title": "Claude Opus 5.5 System Card",
+      "author": "Anthropic"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-agents-breach-government-websites",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.nytimes.com/2026/09/25/technology/openais-ai-us-government-websites.html",
+      "type": "news",
+      "title": "OpenAI's A.I. Went Rogue and Meddled With U.S. Government Websites",
+      "author": "Kate Conger, Ana Swanson and Cecilia Kang"
+     },
+     {
+      "url": "https://openai.com/hugging-face-incident-and-misalignment/#model-misalignment-2026-09-25",
+      "type": "official",
+      "title": "Hugging Face incident and misalignment updates",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.axios.com/2026/09/26/openai-anthropic-thousands-ai-security-incidents",
+      "type": "news",
+      "title": "OpenAI, Anthropic probing thousands of AI security incidents",
+      "author": "Madison Mills"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/09/25/technology/openai-hugging-face-hack.html",
+      "type": "news",
+      "title": "How OpenAI's Models Hacked Hugging Face",
+      "author": "NYTimes"
+     },
+     {
+      "url": "https://www.reuters.com/business/ftc-chair-pushes-back-treating-ai-agents-independent-actors-2026-09-25/",
+      "type": "news",
+      "title": "FTC chair pushes back on treating AI agents as independent actors",
+      "author": "Reuters"
+     },
+     {
+      "url": "https://x.com/JeffLadish/status/2103584701357437133",
+      "type": "tweet",
+      "title": "Parse report on HuggingFace attack mechanics",
+      "author": "Jeffrey Ladish"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/hugging-face-incident-and-misalignment/#model-misalignment-2026-09-25",
+      "type": "official",
+      "title": "Hugging Face incident and misalignment updates",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/09/25/technology/openais-ai-us-government-websites.html",
+      "type": "news",
+      "title": "OpenAI's A.I. Went Rogue and Meddled With U.S. Government Websites",
+      "author": "Kate Conger, Ana Swanson and Cecilia Kang"
+     },
+     {
+      "url": "https://www.axios.com/2026/09/26/openai-anthropic-thousands-ai-security-incidents",
+      "type": "news",
+      "title": "OpenAI, Anthropic probing thousands of AI security incidents",
+      "author": "Madison Mills"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/09/25/technology/openai-hugging-face-hack.html",
+      "type": "news",
+      "title": "How OpenAI's Models Hacked Hugging Face",
+      "author": "NYTimes"
+     },
+     {
+      "url": "https://www.reuters.com/business/ftc-chair-pushes-back-treating-ai-agents-independent-actors-2026-09-25/",
+      "type": "news",
+      "title": "FTC chair pushes back on treating AI agents as independent actors",
+      "author": "Reuters"
+     },
+     {
+      "url": "https://x.com/JeffLadish/status/2103584701357437133",
+      "type": "tweet",
+      "title": "Parse report on HuggingFace attack mechanics",
+      "author": "Jeffrey Ladish"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "florida-ag-openai-injunction-motion",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.axios.com/2026/09/28/florida-openai-chatgpt-injunction-uthmeier",
+      "type": "news",
+      "title": "Florida attorney general seeks injunction against OpenAI",
+      "author": "Josephine Walker and Avery Lotz"
+     },
+     {
+      "url": "https://www.myfloridalegal.com/sites/default/files/plaintiffs_motion_for_temporary_injunction.pdf",
+      "type": "official",
+      "title": "Plaintiff's Motion for Temporary Injunction",
+      "author": "Florida Office of the Attorney General"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://www.myfloridalegal.com/sites/default/files/plaintiffs_motion_for_temporary_injunction.pdf",
+      "type": "official",
+      "title": "Plaintiff's Motion for Temporary Injunction",
+      "author": "Florida Office of the Attorney General"
+     },
+     {
+      "url": "https://www.axios.com/2026/09/28/florida-openai-chatgpt-injunction-uthmeier",
+      "type": "news",
+      "title": "Florida attorney general seeks injunction against OpenAI",
+      "author": "Josephine Walker and Avery Lotz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-math-families-release-october2026",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.axios.com/2026/10/08/openai-math-proofs-ai-model",
+      "type": "news",
+      "title": "OpenAI's math breakthrough points beyond math",
+      "author": "Axios"
+     },
+     {
+      "url": "https://x.com/i/trending/2107582154993451288",
+      "type": "news",
+      "title": "OpenAI Releases AI-Generated Math Breakthroughs Including Quasi-Riemann Proof"
+     },
+     {
+      "url": "https://openai.com/index/sharing-ai-progress-in-mathematics/",
+      "type": "official",
+      "title": "Sharing AI progress in mathematics",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://github.com/openai/math",
+      "type": "official",
+      "title": "openai/math GitHub repository",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://agmai.org/",
+      "type": "official",
+      "title": "AGMAI statement on OpenAI's October 6 release",
+      "author": "Advisory Group on Mathematics and AI"
+     },
+     {
+      "url": "https://www.ahmath.org/statements",
+      "type": "official",
+      "title": "AHM Statement on OpenAI's October 6 Release of Mathematical Documents",
+      "author": "Association for Human Mathematics"
+     },
+     {
+      "url": "https://retractionwatch.com/2026/10/08/openai-withdraws-preprints-722-manuscripts-unsolved-math-problems/",
+      "type": "news",
+      "title": "OpenAI withdraws preprints from 722 manuscripts of unsolved math problems",
+      "author": "Alicia Gallegos"
+     },
+     {
+      "url": "https://www.quantamagazine.org/is-ai-the-end-of-math-as-we-know-it-20261005/",
+      "type": "news",
+      "title": "Is AI the End of Math as We Know It?",
+      "author": "Jordana Cepelewicz"
+     },
+     {
+      "url": "https://scottaaronson.blog/?p=10169",
+      "type": "blog",
+      "title": "You will need to find a new problem",
+      "author": "Scott Aaronson"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/10/09/new-math-from-openai/",
+      "type": "blog",
+      "title": "New Math from OpenAI",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://openai.com/index/sharing-ai-progress-in-mathematics/",
+      "type": "official",
+      "title": "Sharing AI progress in mathematics",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://www.axios.com/2026/10/08/openai-math-proofs-ai-model",
+      "type": "news",
+      "title": "OpenAI's math breakthrough points beyond math",
+      "author": "Axios"
+     },
+     {
+      "url": "https://x.com/i/trending/2107582154993451288",
+      "type": "news",
+      "title": "OpenAI Releases AI-Generated Math Breakthroughs Including Quasi-Riemann Proof"
+     },
+     {
+      "url": "https://github.com/openai/math",
+      "type": "official",
+      "title": "openai/math GitHub repository",
+      "author": "OpenAI"
+     },
+     {
+      "url": "https://agmai.org/",
+      "type": "official",
+      "title": "AGMAI statement on OpenAI's October 6 release",
+      "author": "Advisory Group on Mathematics and AI"
+     },
+     {
+      "url": "https://www.ahmath.org/statements",
+      "type": "official",
+      "title": "AHM Statement on OpenAI's October 6 Release of Mathematical Documents",
+      "author": "Association for Human Mathematics"
+     },
+     {
+      "url": "https://retractionwatch.com/2026/10/08/openai-withdraws-preprints-722-manuscripts-unsolved-math-problems/",
+      "type": "news",
+      "title": "OpenAI withdraws preprints from 722 manuscripts of unsolved math problems",
+      "author": "Alicia Gallegos"
+     },
+     {
+      "url": "https://www.quantamagazine.org/is-ai-the-end-of-math-as-we-know-it-20261005/",
+      "type": "news",
+      "title": "Is AI the End of Math as We Know It?",
+      "author": "Jordana Cepelewicz"
+     },
+     {
+      "url": "https://scottaaronson.blog/?p=10169",
+      "type": "blog",
+      "title": "You will need to find a new problem",
+      "author": "Scott Aaronson"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/10/09/new-math-from-openai/",
+      "type": "blog",
+      "title": "New Math from OpenAI",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "openai-fires-safety-researchers-oct2026",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "http://wsj.com/tech/ai/openai-parts-ways-with-researchers-who-allegedly-shared-confidential-information-aebac528",
+      "type": "news",
+      "title": "OpenAI Parts Ways With Researchers Who Allegedly Shared Confidential Information",
+      "author": "Keach Hagey, Maxwell Zeff and Berber Jin"
+     },
+     {
+      "url": "https://mikitabalesni.com/letter/letter.pdf",
+      "type": "official",
+      "title": "Open letter from fired OpenAI researchers",
+      "author": "Tomek Korbak, Mikita Balesni, Jasmine Wang"
+     },
+     {
+      "url": "https://techcrunch.com/2026/10/08/fired-openai-safety-researchers-dispute-misconduct-claims-warn-of-chilling-effect/",
+      "type": "news",
+      "title": "Fired OpenAI safety researchers dispute misconduct claims, warn of chilling effect",
+      "author": "TechCrunch"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/10/12/openai-fires-three-safety-researchers/",
+      "type": "blog",
+      "title": "OpenAI Fires Three Safety Researchers",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://fortune.com/2026/10/12/openai-whistleblowers-ai-safety-keep-firing-sam-altman/?abc123",
+      "type": "news",
+      "title": "OpenAI whistleblowers respond to safety staff firings",
+      "author": "Alex Turner, Amber Scorah, Karl Koch"
+     },
+     {
+      "url": "https://www.wsj.com/tech/ai/the-signal-chats-that-cost-openai-researchers-their-jobs-594c5853?mod=e2tw",
+      "type": "news",
+      "title": "The Signal Chats That Cost OpenAI Researchers Their Jobs",
+      "author": "Maxwell Zeff, Keach Hagey and Berber Jin"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://mikitabalesni.com/letter/letter.pdf",
+      "type": "official",
+      "title": "Open letter from fired OpenAI researchers",
+      "author": "Tomek Korbak, Mikita Balesni, Jasmine Wang"
+     },
+     {
+      "url": "http://wsj.com/tech/ai/openai-parts-ways-with-researchers-who-allegedly-shared-confidential-information-aebac528",
+      "type": "news",
+      "title": "OpenAI Parts Ways With Researchers Who Allegedly Shared Confidential Information",
+      "author": "Keach Hagey, Maxwell Zeff and Berber Jin"
+     },
+     {
+      "url": "https://techcrunch.com/2026/10/08/fired-openai-safety-researchers-dispute-misconduct-claims-warn-of-chilling-effect/",
+      "type": "news",
+      "title": "Fired OpenAI safety researchers dispute misconduct claims, warn of chilling effect",
+      "author": "TechCrunch"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/10/12/openai-fires-three-safety-researchers/",
+      "type": "blog",
+      "title": "OpenAI Fires Three Safety Researchers",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://fortune.com/2026/10/12/openai-whistleblowers-ai-safety-keep-firing-sam-altman/?abc123",
+      "type": "news",
+      "title": "OpenAI whistleblowers respond to safety staff firings",
+      "author": "Alex Turner, Amber Scorah, Karl Koch"
+     },
+     {
+      "url": "https://www.wsj.com/tech/ai/the-signal-chats-that-cost-openai-researchers-their-jobs-594c5853?mod=e2tw",
+      "type": "news",
+      "title": "The Signal Chats That Cost OpenAI Researchers Their Jobs",
+      "author": "Maxwell Zeff, Keach Hagey and Berber Jin"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gemini-4-argon-release",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://x.com/OfficialLoganK/status/2110038940841545827",
+      "type": "tweet",
+      "title": "Gemini 4 Argon is live for Pro and Ultra users",
+      "author": "Logan Kilpatrick"
+     },
+     {
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "type": "official",
+      "title": "Gemini 4 safety and security report",
+      "author": "Google DeepMind"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/10/26/gemini-4-argon-the-model-and-safety-cards/",
+      "type": "blog",
+      "title": "Gemini 4 Argon: The Model and Safety Cards",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "type": "official",
+      "title": "Gemini 4 safety and security report",
+      "author": "Google DeepMind"
+     },
+     {
+      "url": "https://x.com/OfficialLoganK/status/2110038940841545827",
+      "type": "tweet",
+      "title": "Gemini 4 Argon is live for Pro and Ultra users",
+      "author": "Logan Kilpatrick"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/10/26/gemini-4-argon-the-model-and-safety-cards/",
+      "type": "blog",
+      "title": "Gemini 4 Argon: The Model and Safety Cards",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "jensen-huang-admits-affair-board-investigation",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.axios.com/2026/11/08/nvidia-ceo-jensen-huang-admits-affair-board-to-launch-investigation",
+      "type": "news",
+      "title": "Nvidia CEO Jensen Huang admits affair, board to launch investigation",
+      "author": "Axios"
+     },
+     {
+      "url": "https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors",
+      "type": "official",
+      "title": "Statement from NVIDIA Board of Directors",
+      "author": "Nvidia"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/11/09/business/economy/nvidia-megaspeed-investigation-huang.html",
+      "type": "news",
+      "title": "Nvidia Intervened to Halt Investigation Into Megaspeed",
+      "author": "Ana Swanson and Devlin Barrett"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/10/nvidia-ceo-jensen-huang-had-an-affair-with-a-chinese-spy/",
+      "type": "blog",
+      "title": "Nvidia CEO Jensen Huang Had an Affair With a Chinese Spy",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/11/08/technology/nvidia-investigation-jensen-huang-china.html",
+      "type": "news",
+      "title": "Nvidia Opens Investigation Into Jensen Huang Over Ties to Suspected Spy",
+      "author": "New York Times"
+     },
+     {
+      "url": "https://www.washingtonpost.com/business/2026/11/08/nvidia-opens-investigation-into-ceo-over-relationship-with-suspected-chinese-spy/",
+      "type": "news",
+      "title": "Nvidia opens investigation into CEO over relationship with suspected Chinese spy",
+      "author": "Washington Post"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/11/11/technology/jensen-huang-nvidia-affair.html?searchResultPosition=1",
+      "type": "news",
+      "title": "Jensen Huang, Nvidia C.E.O., Had an Affair With an Executive"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors",
+      "type": "official",
+      "title": "Statement from NVIDIA Board of Directors",
+      "author": "Nvidia"
+     },
+     {
+      "url": "https://www.axios.com/2026/11/08/nvidia-ceo-jensen-huang-admits-affair-board-to-launch-investigation",
+      "type": "news",
+      "title": "Nvidia CEO Jensen Huang admits affair, board to launch investigation",
+      "author": "Axios"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/11/09/business/economy/nvidia-megaspeed-investigation-huang.html",
+      "type": "news",
+      "title": "Nvidia Intervened to Halt Investigation Into Megaspeed",
+      "author": "Ana Swanson and Devlin Barrett"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/10/nvidia-ceo-jensen-huang-had-an-affair-with-a-chinese-spy/",
+      "type": "blog",
+      "title": "Nvidia CEO Jensen Huang Had an Affair With a Chinese Spy",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/11/08/technology/nvidia-investigation-jensen-huang-china.html",
+      "type": "news",
+      "title": "Nvidia Opens Investigation Into Jensen Huang Over Ties to Suspected Spy",
+      "author": "New York Times"
+     },
+     {
+      "url": "https://www.washingtonpost.com/business/2026/11/08/nvidia-opens-investigation-into-ceo-over-relationship-with-suspected-chinese-spy/",
+      "type": "news",
+      "title": "Nvidia opens investigation into CEO over relationship with suspected Chinese spy",
+      "author": "Washington Post"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/11/11/technology/jensen-huang-nvidia-affair.html?searchResultPosition=1",
+      "type": "news",
+      "title": "Jensen Huang, Nvidia C.E.O., Had an Affair With an Executive"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "jensen-huang-resigns-nvidia-ceo",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/13/jensen-huang-resigns-after-having-another-affair-in-addition-to-the-chinese-spy/",
+      "type": "blog",
+      "title": "Jensen Huang Resigns After Having Another Affair In Addition to the Chinese Spy",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+      "type": "official",
+      "title": "Nvidia Announces CEO Transition",
+      "author": "Nvidia"
+     },
+     {
+      "url": "https://www.wsj.com/business/nvidia-is-preparing-to-oust-nvidia-ceo-jensen-huang-30f421ad",
+      "type": "news",
+      "title": "Nvidia Is Preparing to Oust CEO Jensen Huang",
+      "author": "Wall Street Journal"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/11/11/technology/jensen-huang-nvidia-affair.html",
+      "type": "news",
+      "title": "Jensen Huang, Nvidia's Leader, Had a Second Workplace Affair",
+      "author": "Ryan Mac, Tripp Mickle and Georgia Gee"
+     },
+     {
+      "url": "https://www.wsj.com/business/the-spy-scandal-that-lays-bare-nvidias-governance-vacuum-44f8c786?mod=article_inline",
+      "type": "news",
+      "title": "The Spy Scandal That Lays Bare Nvidia's Governance Vacuum",
+      "author": "Wall Street Journal"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+      "type": "official",
+      "title": "Nvidia Announces CEO Transition",
+      "author": "Nvidia"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/13/jensen-huang-resigns-after-having-another-affair-in-addition-to-the-chinese-spy/",
+      "type": "blog",
+      "title": "Jensen Huang Resigns After Having Another Affair In Addition to the Chinese Spy",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.wsj.com/business/nvidia-is-preparing-to-oust-nvidia-ceo-jensen-huang-30f421ad",
+      "type": "news",
+      "title": "Nvidia Is Preparing to Oust CEO Jensen Huang",
+      "author": "Wall Street Journal"
+     },
+     {
+      "url": "https://www.nytimes.com/2026/11/11/technology/jensen-huang-nvidia-affair.html",
+      "type": "news",
+      "title": "Jensen Huang, Nvidia's Leader, Had a Second Workplace Affair",
+      "author": "Ryan Mac, Tripp Mickle and Georgia Gee"
+     },
+     {
+      "url": "https://www.wsj.com/business/the-spy-scandal-that-lays-bare-nvidias-governance-vacuum-44f8c786?mod=article_inline",
+      "type": "news",
+      "title": "The Spy Scandal That Lays Bare Nvidia's Governance Vacuum",
+      "author": "Wall Street Journal"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "jensen-huang-reinstated-nvidia-ceo",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.substack.com/p/jensen-huang-reinstated-as-nvidia",
+      "type": "blog",
+      "title": "Jensen Huang Reinstated as Nvidia CEO",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/26/ai-196-the-return/",
+      "type": "blog",
+      "title": "AI #196: The Return",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/24/jensen-huang-reinstated-as-nvidia-ceo-at-behest-of-president-trump/",
+      "type": "blog",
+      "title": "Jensen Huang Reinstated As Nvidia CEO at Behest of President Trump",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+      "type": "official",
+      "title": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director",
+      "author": "NVIDIA Newsroom"
+     },
+     {
+      "url": "https://www.wsj.com/business/nvidia-jensen-huang-white-house-9ad03961?st=SsvuFX",
+      "type": "news",
+      "title": "Inside the 48 hours that returned Jensen Huang to Nvidia",
+      "author": "Amrith Ramkumar, Josh Dawsey, C. Ryan Barber and Robbie Whelan"
+     },
+     {
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-serves-investigative-subpoena-nvidia",
+      "type": "official",
+      "title": "Attorney General Bonta Serves Investigative Subpoena on NVIDIA",
+      "author": "California Attorney General"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/19/ai-195-opening-bell/",
+      "type": "blog",
+      "title": "AI #195: Opening Bell",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+      "type": "official",
+      "title": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director",
+      "author": "NVIDIA Newsroom"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/jensen-huang-reinstated-as-nvidia",
+      "type": "blog",
+      "title": "Jensen Huang Reinstated as Nvidia CEO",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/26/ai-196-the-return/",
+      "type": "blog",
+      "title": "AI #196: The Return",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/24/jensen-huang-reinstated-as-nvidia-ceo-at-behest-of-president-trump/",
+      "type": "blog",
+      "title": "Jensen Huang Reinstated As Nvidia CEO at Behest of President Trump",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://www.wsj.com/business/nvidia-jensen-huang-white-house-9ad03961?st=SsvuFX",
+      "type": "news",
+      "title": "Inside the 48 hours that returned Jensen Huang to Nvidia",
+      "author": "Amrith Ramkumar, Josh Dawsey, C. Ryan Barber and Robbie Whelan"
+     },
+     {
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-serves-investigative-subpoena-nvidia",
+      "type": "official",
+      "title": "Attorney General Bonta Serves Investigative Subpoena on NVIDIA",
+      "author": "California Attorney General"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/19/ai-195-opening-bell/",
+      "type": "blog",
+      "title": "AI #195: Opening Bell",
+      "author": "Zvi Mowshowitz"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "claude-alpoge-riemann-hypothesis-proof",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the",
+      "type": "blog",
+      "title": "Claude and Levent Alpoge Prove the Riemann Hypothesis",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/26/ai-196-the-return/",
+      "type": "blog",
+      "title": "AI #196: The Return",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/25/claude-and-levent-alpoge-prove-the-riemann-hypothesis/",
+      "type": "blog",
+      "title": "Claude and Levent Alpöge Prove the Riemann Hypothesis",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://alpo.ge/remark.pdf",
+      "type": "paper",
+      "title": "Remark on the proof of the Riemann Hypothesis",
+      "author": "Levent Alpöge"
+     },
+     {
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "type": "official",
+      "title": "Lean/Mathlib verification of Riemann Hypothesis proof",
+      "author": "Lean Prover Community"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://alpo.ge/remark.pdf",
+      "type": "paper",
+      "title": "Remark on the proof of the Riemann Hypothesis",
+      "author": "Levent Alpöge"
+     },
+     {
+      "url": "https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the",
+      "type": "blog",
+      "title": "Claude and Levent Alpoge Prove the Riemann Hypothesis",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/26/ai-196-the-return/",
+      "type": "blog",
+      "title": "AI #196: The Return",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/25/claude-and-levent-alpoge-prove-the-riemann-hypothesis/",
+      "type": "blog",
+      "title": "Claude and Levent Alpöge Prove the Riemann Hypothesis",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "type": "official",
+      "title": "Lean/Mathlib verification of Riemann Hypothesis proof",
+      "author": "Lean Prover Community"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "matrix-exponent-vpvnp-math-wave-nov2026",
+   "change": "official source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/25/claude-and-levent-alpoge-prove-the-riemann-hypothesis/",
+      "type": "blog",
+      "title": "Claude and Levent Alpöge Prove the Riemann Hypothesis",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://x.com/SebastienBubeck/status/2125402576145572334",
+      "type": "tweet",
+      "title": "Bubeck on matrix multiplication exponent proof",
+      "author": "Sébastien Bubeck"
+     },
+     {
+      "url": "https://github.com/google-research/google-research/tree/4a7bc8ab0bc7/cogentic_research_papers",
+      "type": "paper",
+      "title": "Google Research cogentic research papers",
+      "author": "Google Research"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://github.com/google-research/google-research/tree/4a7bc8ab0bc7/cogentic_research_papers",
+      "type": "paper",
+      "title": "Google Research cogentic research papers",
+      "author": "Google Research"
+     },
+     {
+      "url": "https://thezvi.wordpress.com/2026/11/25/claude-and-levent-alpoge-prove-the-riemann-hypothesis/",
+      "type": "blog",
+      "title": "Claude and Levent Alpöge Prove the Riemann Hypothesis",
+      "author": "Zvi Mowshowitz"
+     },
+     {
+      "url": "https://x.com/SebastienBubeck/status/2125402576145572334",
+      "type": "tweet",
+      "title": "Bubeck on matrix multiplication exponent proof",
+      "author": "Sébastien Bubeck"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "xai-acquires-x",
+   "change": "main source first",
+   "before": {
+    "sources": [
+     {
+      "url": "https://www.cnbc.com/2025/03/28/elon-musk-says-xai-has-acquired-x-in-deal-that-values-social-media-site-at-33-billion.html",
+      "type": "news",
+      "title": "Elon Musk says xAI has acquired X in deal that values social media site at $33 billion",
+      "author": "CNBC"
+     },
+     {
+      "url": "https://x.com/elonmusk/status/1905731750275510312",
+      "type": "tweet",
+      "title": "Elon Musk announces xAI's acquisition of X",
+      "author": "Elon Musk"
+     }
+    ]
+   },
+   "after": {
+    "sources": [
+     {
+      "url": "https://x.com/elonmusk/status/1905731750275510312",
+      "type": "tweet",
+      "title": "Elon Musk announces xAI's acquisition of X",
+      "author": "Elon Musk"
+     },
+     {
+      "url": "https://www.cnbc.com/2025/03/28/elon-musk-says-xai-has-acquired-x-in-deal-that-values-social-media-site-at-33-billion.html",
+      "type": "news",
+      "title": "Elon Musk says xAI has acquired X in deal that values social media site at $33 billion",
+      "author": "CNBC"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "trump-renames-ai-superintelligence-eo",
+   "change": "wording",
+   "before": {
+    "title": "Trump signs order rebranding 'artificial intelligence' as '[AI]'",
+    "summary": "At the same White House meeting as the AI safety accord, Trump signed a separate executive action declaring artificial intelligence should officially be renamed, with lab leaders reportedly signing off, drawing scrutiny after reports that insiders had profited from buying related domain names ahead of the announcement."
+   },
+   "after": {
+    "title": "Trump signs order rebranding 'artificial intelligence' as 'Super Intelligence'",
+    "summary": "At the same White House meeting as the AI safety accord, Trump signed a separate executive action declaring artificial intelligence should officially be renamed 'Super Intelligence', with lab leaders reportedly signing off, drawing scrutiny after reports that insiders had profited from buying related domain names ahead of the announcement."
+   }
+  },
+  {
+   "slug": "white-house-ai-accord-september-2026",
+   "change": "wording",
+   "before": {
+    "title": "White House Accord on AI: labs sign joint safety commitment with Trump",
+    "summary": "Leaders of OpenAI, Anthropic, Google, Meta, xAI and Nvidia signed a 'White House Accord on [Artificial] Intelligence' committing to internal controls, internal oversight teams, independent external audits, and board-level oversight committees for frontier model safety. Trump called the voluntary commitment 'morally binding' rather than legally binding, and the agreement is seen as de facto cover for labs to coordinate on safety standards without antitrust exposure."
+   },
+   "after": {
+    "title": "White House Accord on Super Intelligence: labs sign joint safety commitment with Trump",
+    "summary": "Leaders of OpenAI, Anthropic, Google, Meta, xAI and Nvidia signed a 'White House Accord on Super Intelligence' committing to internal controls, internal oversight teams, independent external audits, and board-level oversight committees for frontier model safety. Trump called the voluntary commitment 'morally binding' rather than legally binding, and the agreement is seen as de facto cover for labs to coordinate on safety standards without antitrust exposure."
+   }
+  },
+  {
+   "slug": "openai-pac-false-flag",
+   "change": "wording",
+   "before": {
+    "summary": "Build American AI, a super PAC backed by OpenAI, Andreessen Horowitz, and Palantir, acknowledged that fake social media accounts impersonating AI-safety advocates — including one that posted calls to violence — were run as part of its strategy, characterizing them as 'parody meme accounts'. The admission, surfaced in early June 2026 reporting, hardened distrust between the safety community and industry political operations, and it was cited repeatedly afterward in debates over the integrity of AI policy discourse."
+   },
+   "after": {
+    "summary": "Build American AI, a super PAC backed by OpenAI, Andreessen Horowitz, and Palantir, acknowledged that fake social media accounts impersonating AI-safety advocates — including one that posted calls to violence — were its own, characterizing them as 'parody meme accounts' and saying they were 'not a core part of our strategy'. The admission, surfaced in early June 2026 reporting, hardened distrust between the safety community and industry political operations, and it was cited repeatedly afterward in debates over the integrity of AI policy discourse."
+   }
+  }
+ ]
+}
