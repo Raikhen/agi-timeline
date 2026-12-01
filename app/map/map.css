@@ -471,7 +471,7 @@
   gap: 7px;
   padding: 3px 7px;
   border-radius: 4px;
-  background: color-mix(in oklch, var(--tm-bg) 92%, transparent);
+  background: var(--tm-bg);
   white-space: nowrap;
   cursor: pointer;
   z-index: 12;
@@ -1633,7 +1633,7 @@
   min-width: 0;
   line-height: 1.22;
   padding: 4px 8px 5px;
-  background: color-mix(in oklch, var(--tm-bg) 90%, transparent);
+  background: var(--tm-bg);
   border-radius: 5px;
 }
 .tm-lbl.tm-medal .tm-medal-text b {
