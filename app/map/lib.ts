@@ -630,6 +630,11 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     const pad = textless ? 4.5 : 2.5;
     for (let attempt = 0, k = 1; attempt < 8; attempt++, k *= 0.9) {
       if (attempt > 0) markers.forEach((m, i) => (m.r = base[i] * k));
+      // Cloud: a big portrait at either end of the record is nudged inward
+      // so it never runs off the edge of the world.
+      if (textless)
+        for (const m of markers)
+          m.x = clamp(m.u * o.s, m.r + 6, Math.max(m.r + 6, o.s - m.r - 6));
       // Placed circles, bucketed by x so each test only sees its neighbours.
       const grid = new Map<number, SceneMarker[]>();
       let misses = 0;
