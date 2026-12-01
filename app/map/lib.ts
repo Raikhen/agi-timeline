@@ -1046,15 +1046,18 @@ export interface LabConfig {
   labels: "auto" | "hover";
 }
 
-/** What a bare URL shows: the "River" look. */
+/** What a bare URL shows: the portrait cloud. */
 export const LAB_DEFAULT: LabConfig = {
-  photos: "medals",
+  photos: "dots",
   lines: "vine",
   terrain: true,
   eras: "strip",
   motion: true,
-  labels: "auto",
+  labels: "hover",
 };
+
+/** The retired "River" look, which the other archived versions vary. */
+const RIVER: LabConfig = { ...LAB_DEFAULT, photos: "medals", labels: "auto" };
 
 const PHOTO_MODES = ["off", "plates", "strip", "medals", "dots"] as const;
 const LINE_STYLES = ["straight", "curve", "elbow", "arc", "vine"] as const;
@@ -1106,71 +1109,71 @@ export interface LabPreset {
 
 export const LAB_PRESETS: LabPreset[] = [
   {
-    id: "R",
-    name: "River",
-    blurb:
-      "The default: portraits beside their titles on vine leaders, over the category streamgraph, with the era strip. History plays in once on arrival.",
-    cfg: LAB_DEFAULT,
-  },
-  {
     id: "C",
     name: "Cloud",
     blurb:
-      "Every dot is a portrait sized by importance, packed into a cloud around the axis. No text until you hover, when a vine grows out to the title.",
-    cfg: { ...LAB_DEFAULT, photos: "dots", labels: "hover" },
+      "The default: every dot is a portrait sized by importance, packed into a cloud around the axis. No text until you hover, when a vine grows out to the title. History plays in once on arrival.",
+    cfg: LAB_DEFAULT,
   },
 ];
 
-/** Retired experiments: off the map's bar, still reachable by URL. */
+/** Retired experiments: still reachable by URL. */
 export const LAB_ARCHIVE: LabPreset[] = [
+  {
+    id: "R",
+    name: "River",
+    blurb:
+      "Portraits beside their titles on vine leaders, over the category streamgraph.",
+    cfg: RIVER,
+  },
   {
     id: "c",
     name: "Cloud, no terrain",
     blurb: "The portrait cloud on plain paper.",
-    cfg: { ...LAB_DEFAULT, photos: "dots", labels: "hover", terrain: false },
+    cfg: { ...LAB_DEFAULT, terrain: false },
   },
   {
     id: "D",
     name: "Dots",
     blurb:
       "Landmark events become photo dots on the line, with text labels; more appear as you zoom.",
-    cfg: { ...LAB_DEFAULT, photos: "dots" },
+    cfg: { ...RIVER, photos: "dots" },
   },
   {
     id: "S",
     name: "Strip",
     blurb: "A row of photographs along the top, tied to their events by S-curves.",
-    cfg: { ...LAB_DEFAULT, photos: "strip", lines: "curve" },
+    cfg: { ...RIVER, photos: "strip", lines: "curve" },
   },
   {
     id: "P",
     name: "Plates",
     blurb: "Framed photographs along both edges on straight leaders.",
-    cfg: { ...LAB_DEFAULT, photos: "plates", lines: "straight" },
+    cfg: { ...RIVER, photos: "plates", lines: "straight" },
   },
   {
     id: "1",
     name: "Sweep",
     blurb: "Earlier curve: leaves the dot vertically and sweeps sideways into the label.",
-    cfg: { ...LAB_DEFAULT, lines: "curve" },
+    cfg: { ...RIVER, lines: "curve" },
   },
   {
     id: "2",
     name: "Elbow",
     blurb: "Straight leaders that turn a tight rounded corner into the label.",
-    cfg: { ...LAB_DEFAULT, lines: "elbow" },
+    cfg: { ...RIVER, lines: "elbow" },
   },
   {
     id: "3",
     name: "Arc",
     blurb: "One even bend over the whole run, labels hung further out.",
-    cfg: { ...LAB_DEFAULT, lines: "arc" },
+    cfg: { ...RIVER, lines: "arc" },
   },
   {
     id: "B",
     name: "Era bands",
     blurb: "Eras tint and divide the whole stage instead of sitting in a strip.",
-    cfg: { ...LAB_DEFAULT, eras: "bands" },
+    cfg: { ...RIVER, eras: "bands" },
   },
   {
     id: "0",

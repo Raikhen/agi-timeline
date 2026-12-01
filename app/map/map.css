@@ -1733,17 +1733,30 @@
 .tm-era[data-future="true"] {
   opacity: 0;
 }
-/* … and landmarks ring out as they arrive */
+/* … and landmarks ring out as they arrive: a ripple on the marker itself,
+   so the dot's own ring (and a photo's category rim) is left alone */
 @keyframes tm-ring {
   from {
-    box-shadow: 0 0 0 1.5px var(--tm-bg), 0 0 0 2px color-mix(in oklch, var(--c) 70%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in oklch, var(--c) 70%, transparent);
+    opacity: 1;
   }
   to {
-    box-shadow: 0 0 0 1.5px var(--tm-bg), 0 0 0 26px color-mix(in oklch, var(--c) 0%, transparent);
+    box-shadow: 0 0 0 26px color-mix(in oklch, var(--c) 0%, transparent);
+    opacity: 0;
   }
 }
-.tm-stage[data-playing] .tm-mark[data-imp="5"]:not([data-future]) .tm-dot,
-.tm-stage[data-playing] .tm-mark[data-imp="4"]:not([data-future]) .tm-dot {
+.tm-stage[data-playing] .tm-mark[data-imp="5"]:not([data-future])::before,
+.tm-stage[data-playing] .tm-mark[data-imp="4"]:not([data-future])::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--r);
+  height: var(--r);
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
   animation: tm-ring 1.1s ease-out 0.1s 1 backwards;
 }
 /* ambient motion while idle: pictures lift toward the cursor */

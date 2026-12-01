@@ -29,7 +29,6 @@ import {
   dateToU,
   easeOutQuart,
   eraSpans,
-  LAB_PRESETS,
   hoverVine,
   labQuery,
   type LabConfig,
@@ -86,9 +85,7 @@ export default function TheMap({
   const [cats, setCats] = useState<Category[]>(initialCats);
   const [minImp, setMinImp] = useState(initialMin);
   const [mode, setMode] = useState<ScaleMode>(initialScale);
-  const [lab, setLab] = useState<LabConfig>(initialLab);
-  const setLabKey = <K extends keyof LabConfig>(k: K, v: LabConfig[K]) =>
-    setLab((prev) => ({ ...prev, [k]: v }));
+  const lab = initialLab;
   const AXIS_H = RULER_H + (lab.eras !== "off" ? ERA_STRIP_H : 0);
   // Playback: world-u of the playhead while history is playing in, else null.
   const [playU, setPlayU] = useState<number | null>(null);
@@ -794,7 +791,8 @@ export default function TheMap({
         if (pr.u >= 1) {
           pr.raf = null;
           setPlayU(null);
-          setPlaying(false);
+          // Let the last arrivals finish ringing before the stage settles.
+          window.setTimeout(() => setPlaying(false), 1600);
           return;
         }
         setPlayU(pr.u);
@@ -943,38 +941,12 @@ export default function TheMap({
         </span>
       </div>
 
-      {/* ---- lab bar: versions + individual switches ---- */}
-      <div className="tm-labbar" role="group" aria-label="Experimental visuals">
-        <a className="tm-labbar-cap" href="/lab" title="All versions">
-          Lab
-        </a>
-        <div className="tm-seg" aria-label="Version">
-          {LAB_PRESETS.map((pr) => {
-            const on = JSON.stringify(pr.cfg) === JSON.stringify(lab);
-            return (
-              <button
-                key={pr.id}
-                aria-pressed={on}
-                title={`${pr.name} — ${pr.blurb}`}
-                onClick={() => setLab(pr.cfg)}
-              >
-                {pr.name}
-              </button>
-            );
-          })}
-        </div>
-        <div className="tm-bar-spacer" />
-        <a className="tm-labbar-cap" href="/lab">
-          Archive
-        </a>
-      </div>
-
       {/* ---- stage ---- */}
       <div
         className="tm-stage"
         data-motion={lab.motion || undefined}
         data-textless={lab.labels === "hover" || undefined}
-        data-playing={playU !== null || undefined}
+        data-playing={playing || undefined}
         ref={stageRef}
         tabIndex={0}
         role="region"
