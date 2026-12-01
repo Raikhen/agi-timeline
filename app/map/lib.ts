@@ -14,7 +14,12 @@
  * calendar years in both.
  */
 
-import { CATEGORIES, type Category, type TimelineEvent } from "@/lib/types";
+import {
+  CATEGORIES,
+  type Category,
+  type EventImage,
+  type TimelineEvent,
+} from "@/lib/types";
 
 /* ----------------------------------------------------------- time warp */
 
@@ -332,9 +337,28 @@ export interface SceneLabel {
   leader: { x: number; y1: number; y2: number };
 }
 
+export interface ScenePlate {
+  slug: string;
+  cat: Category;
+  imp: number;
+  title: string;
+  year: string;
+  image: EventImage;
+  /** 0 = band above the axis, 1 = band below. */
+  side: 0 | 1;
+  /** Center x; top of the picture; picture size. */
+  x: number;
+  imgTop: number;
+  w: number;
+  imgH: number;
+  capH: number;
+  leader: { x: number; y1: number; y2: number };
+}
+
 export interface Scene {
   markers: SceneMarker[];
   labels: SceneLabel[];
+  plates: ScenePlate[];
   axisY: number;
 }
 
@@ -350,6 +374,8 @@ export interface SceneOpts {
   axisH: number;
   /** Minimum importance eligible for a static label. */
   tier: number;
+  /** Lab: give events that have a picture a photo plate instead of a label. */
+  plates?: boolean;
   selectedSlug: string | null;
   measureUi: (text: string, px: number, weight: number) => number;
   measureMono: (text: string, px: number) => number;
@@ -432,13 +458,97 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   // too short to afford it.
   const labelBase = SWARM_ZONE + clamp(half - SWARM_ZONE - 3 * LABEL_ROW_H, 14, 34);
   const EDGE = 12; // keep-out at the stage top/bottom
+
+  /* ---- plates: one band of pictures along the top and bottom edges ---- */
+  // Sized from the room each half has; too short a stage gets no plates.
+  const plateDims =
+    !o.plates || half < 250
+      ? null
+      : half < 320
+        ? { w: 128, imgH: 80, capH: 50 }
+        : { w: 164, imgH: 102, capH: 52 };
+  const PLATE_GAP = 14;
+  const PLATE_EDGE = 8;
+  const plateBand = plateDims
+    ? PLATE_EDGE + plateDims.capH + plateDims.imgH + 10
+    : 0;
+  const plates: ScenePlate[] = [];
+  const plateSlugs = new Set<string>();
+  // Leader slivers the plates need kept clear in every label row, per side.
+  const plateLeaders: number[][] = [[], []];
+  if (plateDims) {
+    const occ: Interval[][] = [[], []];
+    const pc = markers
+      .filter(
+        (m) =>
+          m.ev.image != null &&
+          (m.ev.importance >= o.tier || m.ev.slug === o.selectedSlug),
+      )
+      .sort((a, b) =>
+        b.ev.importance !== a.ev.importance
+          ? b.ev.importance - a.ev.importance
+          : b.ev.date < a.ev.date
+            ? -1
+            : 1,
+      );
+    const { w, imgH, capH } = plateDims;
+    // The picture may slide sideways under its (vertical) leader, as long as
+    // the leader still lands on it.
+    const slides = [0, -0.2, 0.2, -0.4, 0.4].map((f) => f * w);
+    for (const m of pc) {
+      const lean = m.y > axisY ? 1 : m.y < axisY ? 0 : -1;
+      const first =
+        lean >= 0 ? lean : occ[0].length <= occ[1].length ? 0 : 1;
+      let done = false;
+      for (const side of [first, 1 - first] as Array<0 | 1>) {
+        for (const dx of slides) {
+          let cx = m.x + dx;
+          cx = Math.min(Math.max(cx, w / 2 + 10), o.s - 10 - w / 2);
+          if (Math.abs(cx - m.x) > w / 2 - 8) continue;
+          const a = cx - w / 2 - PLATE_GAP / 2;
+          const b = cx + w / 2 + PLATE_GAP / 2;
+          if (!fits(occ[side], a, b)) continue;
+          occ[side].push({ a, b });
+          const imgTop =
+            side === 0
+              ? o.axisH + PLATE_EDGE + capH
+              : o.h - PLATE_EDGE - capH - imgH;
+          plates.push({
+            slug: m.ev.slug,
+            cat: m.ev.category,
+            imp: m.ev.importance,
+            title: m.ev.title,
+            year: eventYear(m.ev),
+            image: m.ev.image!,
+            side,
+            x: cx,
+            imgTop,
+            w,
+            imgH,
+            capH,
+            leader:
+              side === 0
+                ? { x: m.x, y1: imgTop + imgH, y2: m.y - m.r - 3 }
+                : { x: m.x, y1: m.y + m.r + 3, y2: imgTop },
+          });
+          plateSlugs.add(m.ev.slug);
+          plateLeaders[side].push(m.x);
+          m.labeled = true;
+          done = true;
+          break;
+        }
+        if (done) break;
+      }
+    }
+  }
+
   const rowsFor = (room: number) =>
     Math.max(
       1,
       Math.min(MAX_LABEL_ROWS, Math.floor((room - labelBase - EDGE) / LABEL_ROW_H) + 1),
     );
-  const rowsAbove = rowsFor(axisY - o.axisH);
-  const rowsBelow = rowsFor(o.h - axisY);
+  const rowsAbove = rowsFor(axisY - o.axisH - plateBand);
+  const rowsBelow = rowsFor(o.h - axisY - plateBand);
   // Spread the rows across the room each side actually has, rather than
   // stacking them at minimum pitch against the swarm — on tall stages the
   // label band breathes over the whole half instead of hugging the axis.
@@ -446,8 +556,8 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     rows > 1
       ? Math.max(LABEL_ROW_H, (room - labelBase - EDGE) / (rows - 1))
       : LABEL_ROW_H;
-  const gapAbove = gapFor(axisY - o.axisH, rowsAbove);
-  const gapBelow = gapFor(o.h - axisY, rowsBelow);
+  const gapAbove = gapFor(axisY - o.axisH - plateBand, rowsAbove);
+  const gapBelow = gapFor(o.h - axisY - plateBand, rowsBelow);
 
   // occupied[side][row] — side 0 = above, 1 = below. Row arrays hold label
   // intervals and reserved leader slivers.
@@ -455,6 +565,10 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     Array.from({ length: rowsAbove }, () => []),
     Array.from({ length: rowsBelow }, () => []),
   ];
+  for (const side of [0, 1])
+    for (const x of plateLeaders[side])
+      for (const row of occupied[side])
+        row.push({ a: x - LEADER_HALF, b: x + LEADER_HALF });
   const labelRowY = (side: number, row: number) =>
     side === 0
       ? axisY - labelBase - row * gapAbove
@@ -462,7 +576,7 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
 
   /* ---- labels: importance desc, then recency desc ---- */
   const candidates = markers
-    .filter((m) => m.ev.importance >= o.tier)
+    .filter((m) => m.ev.importance >= o.tier && !plateSlugs.has(m.ev.slug))
     .sort((a, b) =>
       b.ev.importance !== a.ev.importance
         ? b.ev.importance - a.ev.importance
@@ -473,7 +587,7 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
   // Selected event's label is always attempted first.
   if (o.selectedSlug) {
     const sel = bySlug.get(o.selectedSlug);
-    if (sel) {
+    if (sel && !plateSlugs.has(sel.ev.slug)) {
       const i = candidates.indexOf(sel);
       if (i > 0) {
         candidates.splice(i, 1);
@@ -550,7 +664,117 @@ export function layoutScene(events: TimelineEvent[], o: SceneOpts): Scene {
     }
   }
 
-  return { markers, labels, axisY };
+  return { markers, labels, plates, axisY };
+}
+
+/** Lab layers — experimental visuals, each independently switchable. */
+export const LAB_LAYERS = ["plates", "terrain", "eras"] as const;
+export type LabLayer = (typeof LAB_LAYERS)[number];
+
+/* -------------------------------------------------------------- terrain
+ *
+ * Lab backdrop: a streamgraph of where the record is thick. Each event adds
+ * a gaussian bump (wider than a marker, weighted by importance) to its
+ * category's layer; layers stack symmetrically around the axis. Computed in
+ * screen space at the current scale, so zooming in resolves one broad swell
+ * into the separate episodes inside it.
+ */
+
+const TERRAIN_W: Record<number, number> = { 1: 0.3, 2: 0.55, 3: 1, 4: 1.8, 5: 3 };
+
+export interface TerrainLayer {
+  cat: Category;
+  d: string;
+}
+
+export function terrainLayers(
+  events: TimelineEvent[],
+  o: { mode: ScaleMode; s: number; viewO: number; w: number; axisY: number; maxH: number },
+): TerrainLayer[] {
+  const STEP = 6;
+  const SIGMA = 30;
+  const n = Math.ceil(o.w / STEP) + 1;
+  const dens = CATEGORIES.map(() => new Float32Array(n));
+  const catIdx = new Map(CATEGORIES.map((c, i) => [c, i] as const));
+  const x0 = o.viewO * o.s;
+  for (const ev of events) {
+    const ex = dateToU(ev.date, o.mode) * o.s - x0;
+    if (ex < -3 * SIGMA || ex > o.w + 3 * SIGMA) continue;
+    const wt = TERRAIN_W[ev.importance] ?? 1;
+    const row = dens[catIdx.get(ev.category) ?? 0];
+    const i0 = Math.max(0, Math.floor((ex - 3 * SIGMA) / STEP));
+    const i1 = Math.min(n - 1, Math.ceil((ex + 3 * SIGMA) / STEP));
+    for (let i = i0; i <= i1; i++) {
+      const z = (i * STEP - ex) / SIGMA;
+      row[i] += wt * Math.exp(-0.5 * z * z);
+    }
+  }
+  // Saturating height: one landmark is a visible bump, a dense stretch
+  // approaches maxH without ever exceeding it.
+  const K = 26;
+  const tops = new Float32Array(n);
+  const scale = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let tot = 0;
+    for (const row of dens) tot += row[i];
+    const H = tot > 0 ? o.maxH * (1 - Math.exp(-tot / K)) : 0;
+    tops[i] = o.axisY - H / 2;
+    scale[i] = tot > 0 ? H / tot : 0;
+  }
+  const upper = Float32Array.from(tops);
+  return CATEGORIES.map((cat, c) => {
+    let fwd = "";
+    let back = "";
+    for (let i = 0; i < n; i++) {
+      const x = i * STEP;
+      const yT = upper[i];
+      const yB = yT + dens[c][i] * scale[i];
+      fwd += `${i === 0 ? "M" : "L"}${x},${yT.toFixed(1)}`;
+      back = `L${x},${yB.toFixed(1)}${back}`;
+      upper[i] = yB;
+    }
+    return { cat, d: `${fwd}${back}Z` };
+  });
+}
+
+/* ------------------------------------------------------------------ eras */
+
+export interface Era {
+  from: string;
+  name: string;
+  note: string;
+}
+
+/** Lab: named stretches of the record. Each runs until the next one starts. */
+export const ERAS: Era[] = [
+  { from: "1943-01-01", name: "First ideas", note: "Neurons, Turing, Dartmouth" },
+  { from: "1957-01-01", name: "Symbolic AI", note: "Perceptrons, logic, the first winter" },
+  { from: "1980-01-01", name: "Expert systems & backprop", note: "A boom, a second winter" },
+  { from: "1994-01-01", name: "Statistical learning", note: "Data and compute start to win" },
+  { from: "2012-01-01", name: "Deep learning", note: "AlexNet to AlphaGo" },
+  { from: "2017-06-01", name: "Transformers & scaling", note: "Attention, GPT-3, scaling laws" },
+  { from: "2022-11-30", name: "The ChatGPT era", note: "AI goes public" },
+  { from: "2025-01-01", name: "Reasoning & agents", note: "2025" },
+  { from: "2026-01-01", name: "2026", note: "The record so far" },
+];
+
+/** Era spans in world u for the active mode. */
+export function eraSpans(mode: ScaleMode): Array<Era & { u0: number; u1: number }> {
+  return ERAS.map((e, i) => ({
+    ...e,
+    u0: i === 0 ? 0 : dateToU(e.from, mode),
+    u1: i === ERAS.length - 1 ? 1 : dateToU(ERAS[i + 1].from, mode),
+  }));
+}
+
+/**
+ * Smaller rendition of an event picture. Wikimedia thumbnails carry their
+ * width in the file name and only serve a fixed set of sizes; other hosts
+ * are returned unchanged.
+ */
+export function thumbUrl(url: string, width: 250 | 330 | 500 | 960): string {
+  if (!url.includes("upload.wikimedia.org")) return url;
+  return url.replace(/\/\d+px-([^/]+)$/, `/${width}px-$1`);
 }
 
 /* ----------------------------------------------------------------- misc */

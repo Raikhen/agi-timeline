@@ -28,11 +28,16 @@ import {
   clampView,
   dateToU,
   easeOutQuart,
+  eraSpans,
+  LAB_LAYERS,
+  type LabLayer,
   fmtCursorDate,
   fmtEventDate,
   genTicks,
   labelTier,
   layoutScene,
+  terrainLayers,
+  thumbUrl,
   timeToU,
   uToTime,
   type ScaleMode,
@@ -41,7 +46,19 @@ import {
 import Minimap from "./Minimap";
 import DetailPanel from "./DetailPanel";
 
-const AXIS_H = 30;
+const RULER_H = 30;
+const ERA_STRIP_H = 26;
+
+const LAB_LABEL: Record<LabLayer, string> = {
+  plates: "Photos",
+  terrain: "Terrain",
+  eras: "Eras",
+};
+const LAB_TITLE: Record<LabLayer, string> = {
+  plates: "Photo plates for events that have a picture",
+  terrain: "Streamgraph of how thick the record is, by category",
+  eras: "Named eras along the top",
+};
 
 /* ------------------------------------------------------- text measurement */
 
@@ -58,6 +75,7 @@ interface Props {
   initialCats: Category[];
   initialMin: number;
   initialScale: ScaleMode;
+  initialLab: LabLayer[];
 }
 
 export default function TheMap({
@@ -65,6 +83,7 @@ export default function TheMap({
   initialCats,
   initialMin,
   initialScale,
+  initialLab,
 }: Props) {
   /* ------------------------------------------------------------ state */
   const [dims, setDims] = useState({ w: 0, h: 0 });
@@ -72,6 +91,9 @@ export default function TheMap({
   const [cats, setCats] = useState<Category[]>(initialCats);
   const [minImp, setMinImp] = useState(initialMin);
   const [mode, setMode] = useState<ScaleMode>(initialScale);
+  const [lab, setLab] = useState<LabLayer[]>(initialLab);
+  const labOn = (l: LabLayer) => lab.includes(l);
+  const AXIS_H = RULER_H + (lab.includes("eras") ? ERA_STRIP_H : 0);
   const [selected, setSelected] = useState<string | null>(null);
   const [interacted, setInteracted] = useState(false);
   const [fontTick, setFontTick] = useState(0);
@@ -217,13 +239,15 @@ export default function TheMap({
     else p.delete("min");
     if (mode !== "log") p.set("scale", mode);
     else p.delete("scale");
+    if (lab.length > 0) p.set("lab", lab.join(","));
+    else p.delete("lab");
     const qs = p.toString();
     window.history.replaceState(
       null,
       "",
       qs ? `?${qs}` : window.location.pathname,
     );
-  }, [cats, minImp, mode]);
+  }, [cats, minImp, mode, lab]);
 
   /* ------------------------------------------------------ view helpers */
 
@@ -610,12 +634,31 @@ export default function TheMap({
       h: dims.h,
       axisH: AXIS_H,
       tier,
+      plates: lab.includes("plates"),
       selectedSlug: selected,
       measureUi: measure.ui,
       measureMono: measure.mono,
     });
-  }, [filtered, mode, s, dims, tier, selected, measure]);
+  }, [filtered, mode, s, dims, tier, selected, measure, lab, AXIS_H]);
   sceneRef.current = scene;
+
+  const terrain = useMemo(() => {
+    if (!lab.includes("terrain") || !scene || dims.w <= 0) return null;
+    const room = dims.h - AXIS_H - (scene.plates.length > 0 ? 330 : 60);
+    return terrainLayers(filtered, {
+      mode,
+      s,
+      viewO: view.o,
+      w: dims.w,
+      axisY: scene.axisY,
+      maxH: Math.max(90, Math.min(360, room)),
+    });
+  }, [lab, scene, filtered, mode, s, view.o, dims, AXIS_H]);
+
+  const eras = useMemo(
+    () => (lab.includes("eras") ? eraSpans(mode) : null),
+    [lab, mode],
+  );
 
   const selectSlug = useCallback(
     (slug: string | null) => {
@@ -642,7 +685,8 @@ export default function TheMap({
     (e: ReactMouseEvent<HTMLDivElement>) => {
       if (suppressClickRef.current) return;
       const t = e.target as Element;
-      if (t.closest(".tm-lbl") || t.closest("button")) return;
+      if (t.closest(".tm-lbl") || t.closest(".tm-plate") || t.closest("button"))
+        return;
       const slug = hitTestMarker(e.clientX, e.clientY);
       if (slug) selectSlug(slug);
     },
@@ -732,6 +776,25 @@ export default function TheMap({
           </div>
         </div>
 
+        <div className="tm-lab" role="group" aria-label="Experimental visuals">
+          <div className="tm-lab-steps">
+            {LAB_LAYERS.map((l) => (
+              <button
+                key={l}
+                aria-pressed={labOn(l)}
+                title={LAB_TITLE[l]}
+                onClick={() =>
+                  setLab((prev) =>
+                    prev.includes(l) ? prev.filter((x) => x !== l) : [...prev, l],
+                  )
+                }
+              >
+                {LAB_LABEL[l]}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div
           className="tm-scale"
           role="group"
@@ -794,6 +857,49 @@ export default function TheMap({
 
         {scene && (
           <>
+            {/* lab: era bands + name strip (viewport space) */}
+            {eras &&
+              eras.map((e, i) => {
+                const x0 = Math.max(0, (e.u0 - view.o) * s);
+                const x1 = Math.min(dims.w, (e.u1 - view.o) * s);
+                if (x1 <= 0 || x0 >= dims.w || x1 - x0 < 1) return null;
+                const wide = x1 - x0;
+                return (
+                  <div
+                    key={e.from}
+                    className="tm-era"
+                    data-alt={i % 2 === 1 || undefined}
+                    style={{ left: x0, width: wide, top: RULER_H }}
+                    aria-hidden
+                  >
+                    {wide > 54 && (
+                      <span className="tm-era-name">
+                        <b>{e.name}</b>
+                        {wide > 300 && <i>{e.note}</i>}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+
+            {/* lab: category streamgraph behind everything (viewport space) */}
+            {terrain && (
+              <svg
+                className="tm-terrain"
+                width={dims.w}
+                height={dims.h}
+                aria-hidden
+              >
+                {terrain.map((l) => (
+                  <path
+                    key={l.cat}
+                    d={l.d}
+                    style={{ "--c": `var(--tm-cat-${l.cat})` } as CSSProperties}
+                  />
+                ))}
+              </svg>
+            )}
+
             {/* the one axis — fixed, horizontal, full width */}
             <div className="tm-axis" style={{ top: scene.axisY }} aria-hidden />
 
@@ -825,6 +931,57 @@ export default function TheMap({
                     height: Math.max(1, Math.abs(l.leader.y2 - l.leader.y1)),
                   }}
                 />
+              ))}
+
+              {/* lab: photo plates + their leaders */}
+              {scene.plates.map((p) => (
+                <span
+                  key={`pl${p.slug}`}
+                  className="tm-leader tm-leader-plate"
+                  style={
+                    {
+                      left: p.leader.x,
+                      top: Math.min(p.leader.y1, p.leader.y2),
+                      height: Math.max(1, Math.abs(p.leader.y2 - p.leader.y1)),
+                      "--c": `var(--tm-cat-${p.cat})`,
+                    } as CSSProperties
+                  }
+                />
+              ))}
+              {scene.plates.map((p) => (
+                <div
+                  key={`p${p.slug}`}
+                  className="tm-plate"
+                  aria-hidden
+                  data-side={p.side}
+                  data-imp={p.imp}
+                  data-kind={p.image.kind}
+                  data-sel={selected === p.slug || undefined}
+                  style={
+                    {
+                      left: p.x,
+                      top: p.side === 0 ? p.imgTop - p.capH : p.imgTop,
+                      width: p.w,
+                      "--c": `var(--tm-cat-${p.cat})`,
+                      "--img-h": `${p.imgH}px`,
+                      "--cap-h": `${p.capH}px`,
+                    } as CSSProperties
+                  }
+                  onClick={() => guardedSelect(p.slug)}
+                >
+                  <span className="tm-plate-frame">
+                    <img
+                      src={thumbUrl(p.image.url, 330)}
+                      alt=""
+                      loading="lazy"
+                      draggable={false}
+                      style={{ objectPosition: p.image.focus ?? "50% 25%" }}
+                    />
+                  </span>
+                  <span className="tm-plate-cap">
+                    <b>{p.title}</b> <i>{p.year}</i>
+                  </span>
+                </div>
               ))}
 
               {/* markers */}
@@ -911,6 +1068,7 @@ export default function TheMap({
         filtered={filtered}
         view={view}
         mode={mode}
+        byCategory={lab.includes("terrain")}
         onNavigate={(o) => {
           stopAnim();
           setInteracted(true);

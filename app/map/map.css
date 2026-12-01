@@ -1340,3 +1340,210 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================ lab layers
+   Experimental visuals, switched from the Lab group in the bar. */
+
+.tm-lab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tm-lab-steps {
+  display: flex;
+  border: 1px solid var(--tm-hair-strong);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tm-lab-steps button {
+  height: 24px;
+  padding: 0 9px;
+  font-family: var(--tm-font-m);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tm-ink-dim);
+  transition: color 0.12s, background-color 0.12s;
+}
+.tm-lab-steps button + button {
+  border-left: 1px solid var(--tm-hair);
+}
+.tm-lab-steps button[aria-pressed="true"] {
+  color: var(--tm-bg);
+  background: var(--tm-ink);
+}
+.tm-lab-steps button:not([aria-pressed="true"]):hover {
+  color: var(--tm-ink);
+  background: var(--tm-hair);
+}
+.tm-lab-steps button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---- terrain: category streamgraph behind the swarm ---- */
+.tm-terrain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.tm-terrain path {
+  fill: color-mix(in oklch, var(--c) 24%, var(--tm-bg));
+  stroke: var(--tm-bg);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* ---- eras: alternating bands with a name strip under the ruler ---- */
+.tm-era {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-left: 1px solid var(--tm-hair-strong);
+}
+.tm-era[data-alt="true"] {
+  background: color-mix(in oklch, var(--tm-ink) 3.5%, transparent);
+}
+.tm-era-name {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--tm-hair);
+  background: color-mix(in oklch, var(--tm-ink) 5%, var(--tm-bg));
+}
+.tm-era[data-alt="true"] .tm-era-name {
+  background: color-mix(in oklch, var(--tm-ink) 9%, var(--tm-bg));
+}
+.tm-era-name b {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tm-era-name i {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--tm-ink-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- plates: archival photographs pinned to their events ---- */
+.tm-leader-plate {
+  background: color-mix(in oklch, var(--c) 55%, var(--tm-hair-strong));
+}
+.tm-plate {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  z-index: 13;
+}
+.tm-plate[data-side="0"] {
+  flex-direction: column-reverse;
+}
+.tm-plate-frame {
+  display: block;
+  height: var(--img-h);
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in oklch, var(--tm-ink) 7%, var(--tm-bg));
+  outline: 1px solid color-mix(in oklch, var(--tm-ink) 55%, transparent);
+  outline-offset: -1px;
+  /* the edge the leader lands on carries the category */
+  border-bottom: 3px solid var(--c);
+}
+.tm-plate[data-side="1"] .tm-plate-frame {
+  border-bottom: 0;
+  border-top: 3px solid var(--c);
+}
+.tm-plate-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* one treatment for every source: ink on paper */
+  filter: grayscale(1) contrast(1.08);
+  mix-blend-mode: multiply;
+  transition: filter 0.2s;
+}
+.tm-plate[data-kind="logo"] .tm-plate-frame img,
+.tm-plate[data-kind="diagram"] .tm-plate-frame img {
+  object-fit: contain;
+  padding: 10px;
+}
+.tm-plate:hover .tm-plate-frame img,
+.tm-plate[data-sel="true"] .tm-plate-frame img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+.tm-plate[data-sel="true"] .tm-plate-frame {
+  outline: 2px solid var(--tm-ink);
+}
+.tm-plate-cap {
+  height: var(--cap-h);
+  padding: 4px 1px 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-size: 11.5px;
+  line-height: 1.24;
+  background: var(--tm-bg);
+}
+.tm-plate[data-side="1"] .tm-plate-cap {
+  justify-content: flex-start;
+}
+.tm-plate-cap > span,
+.tm-plate-cap {
+  overflow: hidden;
+}
+.tm-plate-cap b {
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.tm-plate[data-imp="5"] .tm-plate-cap b {
+  font-weight: 650;
+}
+.tm-plate-cap i {
+  display: none;
+}
+.tm-plate:hover .tm-plate-cap b,
+.tm-plate[data-sel="true"] .tm-plate-cap b {
+  color: var(--c);
+}
+
+/* picture credit under the cover in the detail panel */
+.tm-cover-credit {
+  margin: -12px 0 14px;
+  font-family: var(--tm-font-m);
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: var(--tm-ink-faint);
+}
+.tm-cover-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .tm-lab {
+    display: none;
+  }
+}
+
+.tm-mini-bars rect.cat {
+  opacity: 0.6;
+}

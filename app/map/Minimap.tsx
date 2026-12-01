@@ -14,7 +14,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import type { TimelineEvent } from "@/lib/types";
+import { CATEGORIES, type TimelineEvent } from "@/lib/types";
 import { dateToU, minimapScale, type ScaleMode, type View } from "./lib";
 
 const BINS = 96;
@@ -24,9 +24,17 @@ interface Props {
   view: View;
   mode: ScaleMode;
   onNavigate: (o: number) => void;
+  /** Lab: stack each bar by category instead of drawing it in one grey. */
+  byCategory?: boolean;
 }
 
-export default function Minimap({ filtered, view, mode, onNavigate }: Props) {
+export default function Minimap({
+  filtered,
+  view,
+  mode,
+  onNavigate,
+  byCategory,
+}: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
   const [trackW, setTrackW] = useState(0);
@@ -50,6 +58,36 @@ export default function Minimap({ filtered, view, mode, onNavigate }: Props) {
     const max = Math.max(1, ...counts);
     return counts.map((c) => c / max);
   }, [filtered, mode]);
+
+  // Per-bin category counts as stacked segments, sharing the bars' scale.
+  const stacks = useMemo(() => {
+    if (!byCategory) return null;
+    const counts = Array.from({ length: BINS }, () =>
+      new Array<number>(CATEGORIES.length).fill(0),
+    );
+    for (const ev of filtered) {
+      const b = Math.min(BINS - 1, Math.floor(dateToU(ev.date, mode) * BINS));
+      counts[b][CATEGORIES.indexOf(ev.category)]++;
+    }
+    const max = Math.max(1, ...counts.map((c) => c.reduce((x, y) => x + y, 0)));
+    const segs: Array<{
+      key: string;
+      x: number;
+      y: number;
+      h: number;
+      cat: string;
+    }> = [];
+    counts.forEach((bin, i) => {
+      let y = 100;
+      bin.forEach((c, k) => {
+        if (c === 0) return;
+        const h = (c / max) * 100;
+        y -= h;
+        segs.push({ key: `${i}-${k}`, x: i, y, h, cat: CATEGORIES[k] });
+      });
+    });
+    return segs;
+  }, [byCategory, filtered, mode]);
 
   // Keep year labels at least 44px apart at the current track width.
   const scale = useMemo(() => {
@@ -114,17 +152,30 @@ export default function Minimap({ filtered, view, mode, onNavigate }: Props) {
           preserveAspectRatio="none"
           viewBox={`0 0 ${BINS} 100`}
         >
-          {bars.map((h, i) =>
-            h > 0 ? (
+          {stacks &&
+            stacks.map((g) => (
               <rect
-                key={i}
-                x={i + 0.12}
+                key={g.key}
+                className="cat"
+                x={g.x + 0.12}
                 width={0.76}
-                y={100 - h * 100}
-                height={h * 100}
+                y={g.y}
+                height={g.h}
+                style={{ fill: `var(--tm-cat-${g.cat})` }}
               />
-            ) : null,
-          )}
+            ))}
+          {!stacks &&
+            bars.map((h, i) =>
+              h > 0 ? (
+                <rect
+                  key={i}
+                  x={i + 0.12}
+                  width={0.76}
+                  y={100 - h * 100}
+                  height={h * 100}
+                />
+              ) : null,
+            )}
         </svg>
         <div
           className="tm-mini-win"

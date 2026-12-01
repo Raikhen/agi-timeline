@@ -65,6 +65,10 @@ export interface EventImage {
   credit?: string;
   /** Link to the original file / license page. */
   credit_url?: string;
+  /** Lab manifest only: what sort of picture this is. */
+  kind?: "portrait" | "photo" | "artifact" | "diagram" | "logo";
+  /** Lab manifest only: CSS object-position that keeps the subject in a crop. */
+  focus?: string;
 }
 
 export interface TimelineEvent {

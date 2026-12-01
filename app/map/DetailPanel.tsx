@@ -236,6 +236,25 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
               </div>
             </header>
 
+            {shown.image && (shown.image.caption || shown.image.credit) && (
+              <p className="tm-cover-credit">
+                {shown.image.caption}
+                {shown.image.caption && shown.image.credit ? " · " : ""}
+                {shown.image.credit &&
+                  (shown.image.credit_url ? (
+                    <a
+                      href={shown.image.credit_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {shown.image.credit}
+                    </a>
+                  ) : (
+                    shown.image.credit
+                  ))}
+              </p>
+            )}
+
             <p className="tm-panel-summary">{shown.summary}</p>
 
             {shown.reactions && shown.reactions.length > 0 && (
