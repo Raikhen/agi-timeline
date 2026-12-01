@@ -1167,6 +1167,14 @@ export default function TheMap({
                 </button>
               ))}
 
+              {/* cloud hover vine: above the other portraits, beneath the
+                  hovered one and its title chip */}
+              <svg className="tm-vine" width={1} height={1} aria-hidden>
+                <g ref={vineRef} style={{ display: "none" }}>
+                  <path className="halo" pathLength={1} />
+                  <path className="line" pathLength={1} />
+                </g>
+              </svg>
               <div className="tm-vine-lbl" ref={vineLblRef} aria-hidden>
                 <b />
                 <i />
@@ -1224,16 +1232,6 @@ export default function TheMap({
                 </div>
               ))}
             </div>
-
-            {/* cloud hover vine (world coordinates, above the portraits) */}
-            <svg className="tm-vine" width={dims.w} height={dims.h} aria-hidden>
-              <g transform={`translate(${-view.o * s},0)`}>
-                <g ref={vineRef} style={{ display: "none" }}>
-                  <path className="halo" pathLength={1} />
-                  <path className="line" pathLength={1} />
-                </g>
-              </g>
-            </svg>
 
             <div className="tm-cross" ref={crossRef} aria-hidden />
             <div className="tm-readout" ref={readoutRef} aria-hidden />

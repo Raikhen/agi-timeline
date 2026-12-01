@@ -1207,7 +1207,8 @@ export function hoverVine(
   const ex = m.x + dir * (m.r * 0.7 + 38);
   const ey = up ? m.y - rr - rise : m.y + rr + rise;
   return {
-    d: curveS(m.x, up ? m.y - rr : m.y + rr, ex, ey),
+    // both ends tuck a few px under the portrait and the chip
+    d: curveS(m.x, up ? m.y - rr + 6 : m.y + rr - 6, ex, up ? ey - 4 : ey + 4),
     x: ex - dir * 14,
     y: ey,
     dir,
