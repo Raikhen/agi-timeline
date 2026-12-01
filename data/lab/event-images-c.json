@@ -6,7 +6,7 @@
     "credit": "Tomasz Sienicki (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Padlock_kl%C3%B3dka_ubt.JPG",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "100% 50%"
   },
   "gpt-4-5-release": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/ChatGPT_essay_draft.png/960px-ChatGPT_essay_draft.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -888,7 +888,7 @@
     "credit": "Go Card USA (CC BY-SA 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Morris_Worm.jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 100%"
   },
   "anthropic-openai-embedded-evaluators-launch": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Stuart_Russell_01.jpg/960px-Stuart_Russell_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -996,7 +996,7 @@
     "credit": "BruceBlaus (CC BY 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Blausen_0657_MultipolarNeuron.png",
     "kind": "diagram",
-    "focus": "50% 50%"
+    "focus": "0% 50%"
   },
   "apollo-glm-5-3-update-aware-reasoning": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Zhongguancun_from_Huangzhuang_North_Footbridge_%2820201214122926%29.jpg/960px-Zhongguancun_from_Huangzhuang_North_Footbridge_%2820201214122926%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
