@@ -663,7 +663,7 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(var(--tm-panel-w, 420px), 92vw);
+  width: min(var(--tm-panel-w, max(46vw, 560px)), 92vw);
   background: var(--tm-bg-raised);
   border-left: 1px solid var(--tm-hair-strong);
   z-index: 40;
@@ -2150,11 +2150,12 @@ span.tm-fb {
   padding: 16%;
 }
 
-/* panel cover: logos and diagrams are shown whole on white in their own
-   block, with the title on a dark band beneath — never behind the text */
+/* panel cover: logos and diagrams keep the same header as photographs —
+   badges on top, title over the bottom — but are shown whole on white, with
+   the paper greying into the title's scrim only below the picture's middle */
 .tm-head-cover[data-kind="logo"],
 .tm-head-cover[data-kind="diagram"] {
-  min-height: 0;
+  min-height: 244px;
   background: #fff;
 }
 .tm-head-cover[data-kind="logo"]::before,
@@ -2165,11 +2166,9 @@ span.tm-fb {
 }
 .tm-head-cover[data-kind="logo"] .tm-cover-img,
 .tm-head-cover[data-kind="diagram"] .tm-cover-img {
-  position: static;
-  flex: none;
+  left: 0;
   translate: none;
   width: 100%;
-  height: 164px;
   object-fit: contain;
   object-position: 50% 50% !important;
   background: #fff;
@@ -2177,18 +2176,32 @@ span.tm-fb {
   mask-image: none;
 }
 .tm-head-cover[data-kind="logo"] .tm-cover-img {
-  height: 104px;
-  padding: 24px 64px;
-}
-/* the category and importance badges move down into the title band, so the
-   picture has the whole block to itself */
-.tm-head-cover[data-kind="logo"] .tm-meta-row,
-.tm-head-cover[data-kind="diagram"] .tm-meta-row {
-  padding: 10px 12px 0;
-  background: oklch(0.2 0.012 76);
+  padding: 44px 64px 96px;
 }
 .tm-head-cover[data-kind="logo"] .tm-head-text,
 .tm-head-cover[data-kind="diagram"] .tm-head-text {
-  padding-top: 10px;
-  background: oklch(0.2 0.012 76);
+  padding-top: 64px;
+  background: linear-gradient(
+    to bottom,
+    oklch(0.3 0.012 76 / 0) 0%,
+    oklch(0.3 0.012 76 / 0.45) 34%,
+    oklch(0.22 0.012 76 / 0.88) 62%,
+    oklch(0.2 0.012 76 / 0.95) 100%
+  );
+}
+
+/* ---- an open event takes over the page ---- */
+.tm-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 39;
+  background: color-mix(in oklch, var(--tm-ink) 42%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.tm-scrim[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
 }

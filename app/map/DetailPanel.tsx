@@ -34,12 +34,12 @@ interface Props {
   onStep: (dir: -1 | 1) => void;
 }
 
-const PANEL_W_KEY = "tm-panel-w";
+const PANEL_W_KEY = "tm-panel-w2"; // v2: new, wider default
 const PANEL_MIN_W = 320;
 
 function clampPanelWidth(w: number) {
   return Math.round(
-    Math.min(Math.max(w, PANEL_MIN_W), Math.min(860, window.innerWidth * 0.92)),
+    Math.min(Math.max(w, PANEL_MIN_W), Math.min(1000, window.innerWidth * 0.92)),
   );
 }
 
@@ -133,7 +133,9 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
     if (!step) return;
     e.preventDefault();
     setWidth((prev) => {
-      const w = clampPanelWidth((prev ?? 420) + step);
+      const w = clampPanelWidth(
+        (prev ?? Math.max(560, window.innerWidth * 0.46)) + step,
+      );
       saveWidth(w);
       return w;
     });

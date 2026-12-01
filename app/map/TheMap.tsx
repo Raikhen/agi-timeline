@@ -666,6 +666,7 @@ export default function TheMap({
         return;
       }
       if (inPanel) return;
+      if (selected) return; // the map is out of reach while an event is open
       const v = viewRef.current;
       const W = dimsRef.current.w || 1;
       const panPx = e.shiftKey ? 400 : 140;
@@ -889,7 +890,7 @@ export default function TheMap({
   return (
     <div className="tm-root" ref={rootRef} onKeyDown={onKeyDown}>
       {/* ---- control bar ---- */}
-      <div className="tm-bar">
+      <div className="tm-bar" inert={!!selectedEv}>
         <div className="tm-wordmark">
           <b>{SITE_NAME}</b>
           <button
@@ -1063,6 +1064,7 @@ export default function TheMap({
       {/* ---- stage ---- */}
       <div
         className="tm-stage"
+        inert={!!selectedEv}
         data-motion={lab.motion || undefined}
         data-textless={lab.labels === "hover" || undefined}
         data-fallback={lab.fallback}
@@ -1392,6 +1394,15 @@ export default function TheMap({
           setInteracted(true);
           setView((v) => clampView(o, v.z));
         }}
+      />
+
+      {/* ---- an open event takes over: the map greys out behind it and a
+          click anywhere outside the panel closes it ---- */}
+      <div
+        className="tm-scrim"
+        data-open={selectedEv ? true : undefined}
+        onClick={() => setSelected(null)}
+        aria-hidden
       />
 
       {/* ---- detail panel ---- */}
