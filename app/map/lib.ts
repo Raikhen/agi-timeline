@@ -1353,6 +1353,11 @@ export function thumbUrl(
   url: string,
   width: 120 | 250 | 330 | 500 | 960,
 ): string {
+  // Re-hosted pictures: a 250px rendition sits beside each full one.
+  if (/\/storage\/v1\/object\/public\/event-images\/[^/]+\.webp$/.test(url))
+    return width <= 250 && !url.endsWith("-250.webp")
+      ? url.replace(/\.webp$/, "-250.webp")
+      : url;
   if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(url)) return url;
   return url.replace(/\/\d+px-([^/?]+)(\?.*)?$/, `/${width}px-$1`);
 }

@@ -1,1001 +1,1112 @@
 {
   "shannon-computer-chess": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/C.E._Shannon._Tekniska_museet_43069_%282x3_crop%29.jpg/960px-C.E._Shannon._Tekniska_museet_43069_%282x3_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/shannon-computer-chess.webp",
     "alt": "Black-and-white portrait of Claude Shannon",
     "caption": "Claude Shannon, author of the 1950 paper on programming a computer to play chess, photographed around 1956.",
     "credit": "Bell Telephone Laboratories (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/C.E._Shannon._Tekniska_museet_43069_%282x3_crop%29.jpg/960px-C.E._Shannon._Tekniska_museet_43069_%282x3_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "logic-theorist": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Herbert_Simon%2C_RIT_NandE_Vol13Num11_1981_Mar19_Complete.jpg/960px-Herbert_Simon%2C_RIT_NandE_Vol13Num11_1981_Mar19_Complete.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/logic-theorist.webp",
     "alt": "Herbert Simon, an older man in glasses, in a 1981 newsletter photograph",
     "caption": "Herbert Simon, who built the Logic Theorist with Allen Newell and Cliff Shaw, pictured in 1981.",
     "credit": "Rochester Institute of Technology (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Herbert_Simon,_RIT_NandE_Vol13Num11_1981_Mar19_Complete.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Herbert_Simon%2C_RIT_NandE_Vol13Num11_1981_Mar19_Complete.jpg/960px-Herbert_Simon%2C_RIT_NandE_Vol13Num11_1981_Mar19_Complete.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "samuel-checkers-machine-learning": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg/960px-IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/samuel-checkers-machine-learning.webp",
     "alt": "A man and a woman operating an IBM 704 mainframe in 1957",
     "caption": "An IBM 704 at NACA Langley in 1957; Arthur Samuel ran his checkers-learning program on IBM 700-series machines of this kind.",
     "credit": "NASA (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg/960px-IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "lisp-language": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/John_McCarthy_Stanford.jpg/960px-John_McCarthy_Stanford.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/lisp-language.webp",
     "alt": "John McCarthy, an older man with a white beard and glasses",
     "caption": "John McCarthy, who published LISP in 1960, photographed at Stanford in 2006.",
     "credit": "null0 (CC BY-SA 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/John_McCarthy_Stanford.jpg/960px-John_McCarthy_Stanford.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "shakey-robot": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/SRI_Shakey_robot%2C_1969%2C_Computer_History_Museum.jpg/960px-SRI_Shakey_robot%2C_1969%2C_Computer_History_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/shakey-robot.webp",
     "alt": "Shakey, a tall boxy wheeled robot with a camera head, in a museum",
     "caption": "Shakey, SRI's mobile robot, on display at the Computer History Museum.",
     "credit": "The wub (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:SRI_Shakey_robot,_1969,_Computer_History_Museum.jpg",
     "kind": "artifact",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/SRI_Shakey_robot%2C_1969%2C_Computer_History_Museum.jpg/960px-SRI_Shakey_robot%2C_1969%2C_Computer_History_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "alpac-report": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/John_Robinson_Pierce.jpg/960px-John_Robinson_Pierce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/alpac-report.webp",
     "alt": "John R. Pierce in a NASA photograph",
     "caption": "John R. Pierce of Bell Labs, who chaired the ALPAC committee.",
     "credit": "NASA (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:John_Robinson_Pierce.jpg",
     "kind": "portrait",
-    "focus": "100% 30%"
+    "focus": "100% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/John_Robinson_Pierce.jpg/960px-John_Robinson_Pierce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "hal-9000-space-odyssey": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/HAL_9000.JPG/960px-HAL_9000.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/hal-9000-space-odyssey.webp",
     "alt": "A replica of HAL 9000's faceplate with its glowing red camera eye",
     "caption": "A replica of HAL 9000, the computer from 2001: A Space Odyssey.",
     "credit": "Photojunkie (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:HAL_9000.JPG",
     "kind": "artifact",
-    "focus": "50% 60%"
+    "focus": "50% 60%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/HAL_9000.JPG/960px-HAL_9000.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "shrdlu-blocks-world": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/WinogradSkeleton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/shrdlu-blocks-world.webp",
     "alt": "Terry Winograd at the CHI 2006 conference",
     "caption": "Terry Winograd, creator of SHRDLU, at the CHI conference in 2006.",
     "credit": "boltron (CC BY-SA 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:WinogradSkeleton.jpg",
     "kind": "portrait",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/WinogradSkeleton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "prolog-language": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/A-Colmerauer_web-800x423.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/prolog-language.webp",
     "alt": "Black-and-white photograph of Alain Colmerauer in 1988",
     "caption": "Alain Colmerauer, co-creator of Prolog, photographed in July 1988.",
     "credit": "Alaindavid2 (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:A-Colmerauer_web-800x423.jpg",
     "kind": "portrait",
-    "focus": "25% 15%"
+    "focus": "25% 15%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/A-Colmerauer_web-800x423.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "mycin-expert-system": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Edward_H._Shortliffe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/mycin-expert-system.webp",
     "alt": "Portrait of Edward H. Shortliffe",
     "caption": "Edward Shortliffe, who led the development of MYCIN at Stanford.",
     "credit": "Trapwrap (CC0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Edward_H._Shortliffe.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Edward_H._Shortliffe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "xcon-expert-systems-boom": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/VAX_11-780_intero.jpg/960px-VAX_11-780_intero.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/xcon-expert-systems-boom.webp",
     "alt": "A DEC VAX-11/780 computer cabinet",
     "caption": "A DEC VAX-11/780, the computer line whose orders XCON configured.",
     "credit": "Emiliano Russo, Associazione Culturale VerdeBinario (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:VAX_11-780_intero.jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/VAX_11-780_intero.jpg/960px-VAX_11-780_intero.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "hopfield-network": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/John_J._Hopfield_delivering_his_lecture_at_the_2024_Nobel_Prize_Lectures_in_Stockholm.jpg/960px-John_J._Hopfield_delivering_his_lecture_at_the_2024_Nobel_Prize_Lectures_in_Stockholm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/hopfield-network.webp",
     "alt": "John Hopfield speaking at a lectern in 2024",
     "caption": "John Hopfield delivering his Nobel lecture in Stockholm in 2024, four decades after his 1982 associative memory paper.",
     "credit": "Jay Dixit (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:John_J._Hopfield_delivering_his_lecture_at_the_2024_Nobel_Prize_Lectures_in_Stockholm.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/John_J._Hopfield_delivering_his_lecture_at_the_2024_Nobel_Prize_Lectures_in_Stockholm.jpg/960px-John_J._Hopfield_delivering_his_lecture_at_the_2024_Nobel_Prize_Lectures_in_Stockholm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "cyc-project": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Dbl-smiling.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/cyc-project.webp",
     "alt": "Doug Lenat smiling in his office",
     "caption": "Douglas Lenat, founder of the Cyc project, in his office at Cycorp in 2015.",
     "credit": "LordRedthorn (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Dbl-smiling.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Dbl-smiling.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "second-ai-winter": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Symbolics_3620_%281%29.jpg/960px-Symbolics_3620_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/second-ai-winter.webp",
     "alt": "A Symbolics 3620 Lisp machine in a museum display",
     "caption": "A Symbolics 3620 Lisp machine at the Computer History Museum; the collapse of this market marked the second AI winter.",
     "credit": "leighklotz (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Symbolics_3620_(1).jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Symbolics_3620_%281%29.jpg/960px-Symbolics_3620_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "td-gammon": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Backgammon_lg.png/960px-Backgammon_lg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/td-gammon.webp",
     "alt": "A backgammon board with checkers and dice",
     "caption": "A backgammon set; TD-Gammon learned the game to expert level through self-play.",
     "credit": "Ptkfgs (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Backgammon_lg.png",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Backgammon_lg.png/960px-Backgammon_lg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "chinook-checkers-champion": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Marion_Tinsley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/chinook-checkers-champion.webp",
     "alt": "Marion Tinsley seated at a checkers board in 1988",
     "caption": "Marion Tinsley, the world checkers champion whose withdrawal from the 1994 match gave Chinook the title.",
     "credit": "Mark T. Foley, Florida Photographic Collection (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Marion_Tinsley.jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Marion_Tinsley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "yudkowsky-staring-into-singularity": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Eliezer_Yudkowsky%2C_Stanford_2006_%28square_crop%29.jpg/960px-Eliezer_Yudkowsky%2C_Stanford_2006_%28square_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/yudkowsky-staring-into-singularity.webp",
     "alt": "Eliezer Yudkowsky at a 2006 Stanford summit",
     "caption": "Eliezer Yudkowsky in 2006, ten years after he wrote 'Staring into the Singularity'.",
     "credit": "null0 (CC BY-SA 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Eliezer_Yudkowsky,_Stanford_2006_(square_crop).jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Eliezer_Yudkowsky%2C_Stanford_2006_%28square_crop%29.jpg/960px-Eliezer_Yudkowsky%2C_Stanford_2006_%28square_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "singularity-institute-founded": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Eliezer_Yudkowsky.jpg/960px-Eliezer_Yudkowsky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/singularity-institute-founded.webp",
     "alt": "Eliezer Yudkowsky at the 2007 Singularity Summit",
     "caption": "Eliezer Yudkowsky at the Singularity Summit in 2007, an event run by the institute he co-founded.",
     "credit": "David Orban (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Eliezer_Yudkowsky.jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Eliezer_Yudkowsky.jpg/960px-Eliezer_Yudkowsky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "bostrom-existential-risks": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nick_Bostrom%2C_Stanford_2006_%28square_crop%29.jpg/960px-Nick_Bostrom%2C_Stanford_2006_%28square_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/bostrom-existential-risks.webp",
     "alt": "Nick Bostrom at a 2006 Stanford summit",
     "caption": "Nick Bostrom at Stanford in 2006, four years after publishing 'Existential Risks'.",
     "credit": "null0 (CC BY-SA 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Nick_Bostrom,_Stanford_2006_(square_crop).jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nick_Bostrom%2C_Stanford_2006_%28square_crop%29.jpg/960px-Nick_Bostrom%2C_Stanford_2006_%28square_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "kurzweil-singularity-is-near": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Raymond_Kurzweil_Fantastic_Voyage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/kurzweil-singularity-is-near.webp",
     "alt": "Portrait of Ray Kurzweil",
     "caption": "Ray Kurzweil, author of The Singularity Is Near, in a publicity portrait from around 2005.",
     "credit": "Michael Lutch (CC BY 1.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Raymond_Kurzweil_Fantastic_Voyage.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Raymond_Kurzweil_Fantastic_Voyage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "darpa-grand-challenge-stanley": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Stanley2.JPG/960px-Stanley2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/darpa-grand-challenge-stanley.webp",
     "alt": "Stanley, a blue Volkswagen Touareg fitted with roof-mounted sensors",
     "caption": "Stanley, the Stanford vehicle that won the 2005 DARPA Grand Challenge.",
     "credit": "US Government (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Stanley2.JPG",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Stanley2.JPG/960px-Stanley2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "netflix-prize": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Netflix_headquarters.jpg/960px-Netflix_headquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/netflix-prize.webp",
     "alt": "Netflix's headquarters building in Los Gatos, California",
     "caption": "Netflix's Los Gatos headquarters, photographed in 2008 while the Netflix Prize was running.",
     "credit": "Coolcaesar (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Netflix_headquarters.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Netflix_headquarters.jpg/960px-Netflix_headquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "checkers-solved": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Jonathan_Schaeffer.jpg/960px-Jonathan_Schaeffer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/checkers-solved.webp",
     "alt": "Jonathan Schaeffer speaking at the University of Alberta",
     "caption": "Jonathan Schaeffer, whose University of Alberta group solved checkers, pictured in 2014.",
     "credit": "Scott Mair (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Jonathan_Schaeffer.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Jonathan_Schaeffer.jpg/960px-Jonathan_Schaeffer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "hanson-yudkowsky-foom-debate": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Robin_Hanson_in_a_field_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/hanson-yudkowsky-foom-debate.webp",
     "alt": "Robin Hanson standing in a field",
     "caption": "Robin Hanson, Yudkowsky's opponent in the 2008 AI-foom debate, photographed in 2011.",
     "credit": "KatjaGrace (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Robin_Hanson_in_a_field_2.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Robin_Hanson_in_a_field_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "lesswrong-and-the-sequences": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Eliezer_Yudkowsky_in_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/lesswrong-and-the-sequences.webp",
     "alt": "Eliezer Yudkowsky in November 2008",
     "caption": "Eliezer Yudkowsky in November 2008, three months before he launched LessWrong.",
     "credit": "Anders Sandberg (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Eliezer_Yudkowsky_in_2008.jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Eliezer_Yudkowsky_in_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "gpu-deep-learning": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/NVIDIA_GeForce_GTX280_DSC00997_%2823791208991%29.jpg/960px-NVIDIA_GeForce_GTX280_DSC00997_%2823791208991%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/gpu-deep-learning.webp",
     "alt": "An Nvidia GeForce GTX 280 graphics chip",
     "caption": "An Nvidia GeForce GTX 280, a graphics processor of the generation used in the 2009 Stanford experiments.",
     "credit": "Fritzchens Fritz (CC0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_GTX280_DSC00997_(23791208991).jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/NVIDIA_GeForce_GTX280_DSC00997_%2823791208991%29.jpg/960px-NVIDIA_GeForce_GTX280_DSC00997_%2823791208991%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "siri-launch": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/IPhone_4S_No_shadow.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/siri-launch.webp",
     "alt": "A black iPhone 4S seen from the front",
     "caption": "The iPhone 4S, the phone on which Apple introduced Siri in October 2011.",
     "credit": "Zach Vega (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:IPhone_4S_No_shadow.png",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/IPhone_4S_No_shadow.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "google-brain-cat-neurons": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg/960px-Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/google-brain-cat-neurons.webp",
     "alt": "Andrew Ng speaking on stage in 2017",
     "caption": "Andrew Ng, who co-led the Google Brain 'cat neuron' experiment, at TechCrunch Disrupt in 2017.",
     "credit": "TechCrunch (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg/960px-Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "word2vec": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Tom%C3%A1%C5%A1_Mikolov_%282020%29.jpg/960px-Tom%C3%A1%C5%A1_Mikolov_%282020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/word2vec.webp",
     "alt": "Portrait of Tomáš Mikolov",
     "caption": "Tomáš Mikolov, lead author of word2vec, photographed in 2020.",
     "credit": "Jindřich Nosek (NoJin) (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1%C5%A1_Mikolov_(2020).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Tom%C3%A1%C5%A1_Mikolov_%282020%29.jpg/960px-Tom%C3%A1%C5%A1_Mikolov_%282020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "google-acquires-dnnresearch": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Bahen_Front_View.jpg/960px-Bahen_Front_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/google-acquires-dnnresearch.webp",
     "alt": "The Bahen Centre for Information Technology at the University of Toronto",
     "caption": "The Bahen Centre at the University of Toronto, home of the computer science department where DNNresearch was formed.",
     "credit": "Sabrerider (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Bahen_Front_View.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Bahen_Front_View.jpg/960px-Bahen_Front_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "facebook-founds-fair": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Laura_Chaubard_%26_Yann_Le_Cun_-_2024_%2853814052697%29_%28cropped%29.jpg/960px-Laura_Chaubard_%26_Yann_Le_Cun_-_2024_%2853814052697%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/facebook-founds-fair.webp",
     "alt": "Yann LeCun at an École Polytechnique ceremony in 2024",
     "caption": "Yann LeCun, hired in 2013 to lead Facebook's AI research lab, pictured in 2024.",
     "credit": "Jérémy Barande (CC BY-SA 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Laura_Chaubard_%26_Yann_Le_Cun_-_2024_%2853814052697%29_%28cropped%29.jpg/960px-Laura_Chaubard_%26_Yann_Le_Cun_-_2024_%2853814052697%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "seq2seq-learning": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Naveen_Rao_and_Ilya_Sutskever_Stanford_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/seq2seq-learning.webp",
     "alt": "Naveen Rao and Ilya Sutskever seated at a Stanford panel in 2014",
     "caption": "Ilya Sutskever (with Naveen Rao) at a Stanford deep learning panel in September 2014, the month the sequence-to-sequence paper appeared.",
     "credit": "Steve Jurvetson (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Naveen_Rao_and_Ilya_Sutskever_Stanford_2014.jpg",
     "kind": "photo",
-    "focus": "70% 35%"
+    "focus": "70% 35%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Naveen_Rao_and_Ilya_Sutskever_Stanford_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "musk-summoning-the-demon": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Great_Dome%2C_MIT_-_IMG_8390.JPG/960px-Great_Dome%2C_MIT_-_IMG_8390.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/musk-summoning-the-demon.webp",
     "alt": "MIT's Great Dome in early winter",
     "caption": "The Great Dome at MIT, where Elon Musk made his 'summoning the demon' remark in 2014.",
     "credit": "Daderot (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Great_Dome,_MIT_-_IMG_8390.JPG",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Great_Dome%2C_MIT_-_IMG_8390.JPG/960px-Great_Dome%2C_MIT_-_IMG_8390.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "fli-beneficial-ai-open-letter": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Stuart_Russell_01.jpg/960px-Stuart_Russell_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/fli-beneficial-ai-open-letter.webp",
     "alt": "Stuart Russell at the 2019 Nobel Week Dialogue",
     "caption": "Stuart Russell, a lead drafter and signatory of the 2015 open letter, pictured in 2019.",
     "credit": "Bengt Oberger (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Stuart_Russell_01.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Stuart_Russell_01.jpg/960px-Stuart_Russell_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "tensorflow-open-sourced": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jeff_Dean_in_2025_x.jpg/960px-Jeff_Dean_in_2025_x.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/tensorflow-open-sourced.webp",
     "alt": "Portrait of Jeff Dean in 2025",
     "caption": "Jeff Dean, who led the Google Brain team that built TensorFlow, photographed in 2025.",
     "credit": "Christopher Michel (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Jeff_Dean_in_2025_x.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jeff_Dean_in_2025_x.jpg/960px-Jeff_Dean_in_2025_x.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "microsoft-tay": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Building92microsoft.jpg/960px-Building92microsoft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/microsoft-tay.webp",
     "alt": "Building 92 on Microsoft's Redmond campus",
     "caption": "Building 92 at Microsoft's Redmond headquarters, photographed in May 2016, two months after Tay was withdrawn.",
     "credit": "Coolcaesar (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Building92microsoft.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Building92microsoft.jpg/960px-Building92microsoft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "google-neural-machine-translation": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Google_Campus%2C_Mountain_View%2C_CA.jpg/960px-Google_Campus%2C_Mountain_View%2C_CA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/google-neural-machine-translation.webp",
     "alt": "Aerial view of the Googleplex in Mountain View",
     "caption": "Google's Mountain View headquarters, where the neural machine translation system was developed.",
     "credit": "Austin McKinley (CC BY 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Google_Campus,_Mountain_View,_CA.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Google_Campus%2C_Mountain_View%2C_CA.jpg/960px-Google_Campus%2C_Mountain_View%2C_CA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "obama-white-house-ai-report": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/President_Barack_Obama.jpg/960px-President_Barack_Obama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/obama-white-house-ai-report.webp",
     "alt": "Official portrait of President Barack Obama in the Oval Office",
     "caption": "President Barack Obama, whose White House issued the 2016 AI report, in his 2012 official portrait.",
     "credit": "Pete Souza / The White House (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/President_Barack_Obama.jpg/960px-President_Barack_Obama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "asilomar-ai-principles": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Merrill_Hall_Asilomar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/asilomar-ai-principles.webp",
     "alt": "Merrill Hall, a wood-and-stone hall at the Asilomar Conference Grounds",
     "caption": "Merrill Hall at the Asilomar Conference Grounds in Pacific Grove, California, site of the 2017 conference.",
     "credit": "Marinrick (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Merrill_Hall_Asilomar.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Merrill_Hall_Asilomar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "libratus-poker": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/SD_2025_-_Tuomas_Sandholm_04_%28cropped%29.jpg/960px-SD_2025_-_Tuomas_Sandholm_04_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/libratus-poker.webp",
     "alt": "Tuomas Sandholm in December 2025",
     "caption": "Tuomas Sandholm, the Carnegie Mellon professor who built Libratus with Noam Brown, pictured in 2025.",
     "credit": "Xuthoria (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:SD_2025_-_Tuomas_Sandholm_04_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/SD_2025_-_Tuomas_Sandholm_04_%28cropped%29.jpg/960px-SD_2025_-_Tuomas_Sandholm_04_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "china-ai-development-plan": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/%E4%B8%AD%E5%8D%97%E6%B5%B7_%E5%82%8D%E6%99%9A_%E4%B8%9C%E5%8D%97%E4%BE%A7.jpg/960px-%E4%B8%AD%E5%8D%97%E6%B5%B7_%E5%82%8D%E6%99%9A_%E4%B8%9C%E5%8D%97%E4%BE%A7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/china-ai-development-plan.webp",
     "alt": "Xinhuamen, the gate of the Zhongnanhai compound in Beijing, at dusk",
     "caption": "Xinhuamen, the entrance to Zhongnanhai, seat of China's State Council.",
     "credit": "維基小霸王 (Wiki Little Overlord) (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%8D%97%E6%B5%B7_%E5%82%8D%E6%99%9A_%E4%B8%9C%E5%8D%97%E4%BE%A7.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/%E4%B8%AD%E5%8D%97%E6%B5%B7_%E5%82%8D%E6%99%9A_%E4%B8%9C%E5%8D%97%E4%BE%A7.jpg/960px-%E4%B8%AD%E5%8D%97%E6%B5%B7_%E5%82%8D%E6%99%9A_%E4%B8%9C%E5%8D%97%E4%BE%A7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "gender-shades": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Joy_Buolamwini_-_Wikimania_2018_01.jpg/960px-Joy_Buolamwini_-_Wikimania_2018_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/gender-shades.webp",
     "alt": "Joy Buolamwini at Wikimania 2018",
     "caption": "Joy Buolamwini, lead author of Gender Shades, at Wikimania in July 2018.",
     "credit": "Niccolò Caranti (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Joy_Buolamwini_-_Wikimania_2018_01.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Joy_Buolamwini_-_Wikimania_2018_01.jpg/960px-Joy_Buolamwini_-_Wikimania_2018_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "musk-leaves-openai-board": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg/960px-Elon_Musk_Royal_Society_%28crop2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/musk-leaves-openai-board.webp",
     "alt": "Elon Musk at the Royal Society in July 2018",
     "caption": "Elon Musk at the Royal Society in London in July 2018, five months after leaving OpenAI's board.",
     "credit": "Debbie Rowe (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society_(crop2).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg/960px-Elon_Musk_Royal_Society_%28crop2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "openai-charter": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Greg_Brockman%2C_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/openai-charter.webp",
     "alt": "Greg Brockman in a 2019 video interview",
     "caption": "Greg Brockman, OpenAI's co-founder and then chief technology officer, in 2019.",
     "credit": "Simulation (CC BY 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Greg_Brockman,_2019.jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Greg_Brockman%2C_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "google-project-maven-exit": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/MQ-9_Reaper_UAV_%28cropped%29.jpg/960px-MQ-9_Reaper_UAV_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/google-project-maven-exit.webp",
     "alt": "An MQ-9 Reaper drone in flight",
     "caption": "An MQ-9 Reaper; Project Maven applied machine learning to footage from military drones like this one.",
     "credit": "Lt. Col. Leslie Pratt, US Air Force (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:MQ-9_Reaper_UAV_(cropped).jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/MQ-9_Reaper_UAV_%28cropped%29.jpg/960px-MQ-9_Reaper_UAV_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "bert": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/BERT_masked_language_modelling_task.png/960px-BERT_masked_language_modelling_task.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/bert.webp",
     "alt": "Diagram of BERT predicting a masked word in a sentence",
     "caption": "BERT's masked language modelling task, drawn by Daniel Voigt Godoy.",
     "credit": "Daniel Voigt Godoy (CC BY 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:BERT_masked_language_modelling_task.png",
     "kind": "diagram",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/BERT_masked_language_modelling_task.png/960px-BERT_masked_language_modelling_task.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "bitter-lesson": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/SD_2025_-_Richard_Sutton_01_%28cropped%29.jpg/960px-SD_2025_-_Richard_Sutton_01_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/bitter-lesson.webp",
     "alt": "Richard Sutton in December 2025",
     "caption": "Richard Sutton, author of 'The Bitter Lesson', pictured in 2025.",
     "credit": "Xuthoria (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:SD_2025_-_Richard_Sutton_01_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/SD_2025_-_Richard_Sutton_01_%28cropped%29.jpg/960px-SD_2025_-_Richard_Sutton_01_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "turing-award-deep-learning": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Yoshua_Bengio_2019_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/turing-award-deep-learning.webp",
     "alt": "Yoshua Bengio in March 2019",
     "caption": "Yoshua Bengio in March 2019, the month he, Hinton and LeCun were named Turing Award winners.",
     "credit": "Maryse Boyce (CC BY 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Yoshua_Bengio_2019_cropped.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Yoshua_Bengio_2019_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "openai-five-dota": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ana_The_International_2018.jpg/960px-Ana_The_International_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/openai-five-dota.webp",
     "alt": "The Dota 2 player Ana at The International 2018",
     "caption": "Anathan 'ana' Pham of OG at The International 2018; OG were the world champions OpenAI Five beat in 2019.",
     "credit": "Dota 2 The International (CC BY-SA 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Ana_The_International_2018.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ana_The_International_2018.jpg/960px-Ana_The_International_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "microsoft-openai-1b": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Satya_smiling-print_%28cropped%29.jpg/960px-Satya_smiling-print_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/microsoft-openai-1b.webp",
     "alt": "Satya Nadella smiling",
     "caption": "Satya Nadella, Microsoft's CEO at the time of the $1 billion investment, photographed in 2017.",
     "credit": "Brian Smale and Microsoft (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Satya_smiling-print_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Satya_smiling-print_%28cropped%29.jpg/960px-Satya_smiling-print_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "mmlu-benchmark": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Campanile_Hi-Res_-_reduced_file_size.jpg/960px-Campanile_Hi-Res_-_reduced_file_size.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/mmlu-benchmark.webp",
     "alt": "Sather Tower, the campanile at UC Berkeley",
     "caption": "Sather Tower at UC Berkeley, where Dan Hendrycks was a graduate student when he released MMLU.",
     "credit": "Ryan Schwark (CC0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Campanile_Hi-Res_-_reduced_file_size.jpg",
     "kind": "photo",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Campanile_Hi-Res_-_reduced_file_size.jpg/960px-Campanile_Hi-Res_-_reduced_file_size.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "timnit-gebru-google-exit": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Timnit_Gebru_crop.jpg/960px-Timnit_Gebru_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/timnit-gebru-google-exit.webp",
     "alt": "Timnit Gebru speaking on stage in 2018",
     "caption": "Timnit Gebru at TechCrunch Disrupt in 2018, while a research scientist at Google.",
     "credit": "TechCrunch (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Timnit_Gebru_crop.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Timnit_Gebru_crop.jpg/960px-Timnit_Gebru_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "eleutherai-gpt-j": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Connor_Leahy_at_Web_Summit_Rio_2026.jpg/960px-Connor_Leahy_at_Web_Summit_Rio_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/eleutherai-gpt-j.webp",
     "alt": "Connor Leahy speaking at Web Summit Rio in 2026",
     "caption": "Connor Leahy, a co-founder of EleutherAI, pictured in 2026.",
     "credit": "Felipe.bzra (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Connor_Leahy_at_Web_Summit_Rio_2026.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Connor_Leahy_at_Web_Summit_Rio_2026.jpg/960px-Connor_Leahy_at_Web_Summit_Rio_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "github-copilot-preview": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/20060424_Nat_Friedman.jpg/960px-20060424_Nat_Friedman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/github-copilot-preview.webp",
     "alt": "Nat Friedman giving a talk in 2006",
     "caption": "Nat Friedman, GitHub's CEO when Copilot launched, pictured in 2006.",
     "credit": "Doc Searls (CC BY-SA 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:20060424_Nat_Friedman.jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/20060424_Nat_Friedman.jpg/960px-20060424_Nat_Friedman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "chain-of-thought-prompting": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG/960px-Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/chain-of-thought-prompting.webp",
     "alt": "Rodin's bronze sculpture The Thinker",
     "caption": "Rodin's The Thinker, here standing in for step-by-step reasoning, the idea behind chain-of-thought prompting.",
     "credit": "Kaisching (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Le_Penseur_by_Rodin_(Kunsthalle_Bielefeld)_2014-04-10.JPG",
     "kind": "artifact",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG/960px-Le_Penseur_by_Rodin_%28Kunsthalle_Bielefeld%29_2014-04-10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "chinchilla-scaling": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Chinchilla_lanigera_%28Wroclaw_zoo%29-2.JPG/960px-Chinchilla_lanigera_%28Wroclaw_zoo%29-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/chinchilla-scaling.webp",
     "alt": "A long-tailed chinchilla",
     "caption": "A long-tailed chinchilla, the animal DeepMind's Chinchilla model was named after.",
     "credit": "Guérin Nicolas (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Chinchilla_lanigera_(Wroclaw_zoo)-2.JPG",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Chinchilla_lanigera_%28Wroclaw_zoo%29-2.JPG/960px-Chinchilla_lanigera_%28Wroclaw_zoo%29-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "palm": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Tensor_Processing_Unit_3.0.jpg/960px-Tensor_Processing_Unit_3.0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/palm.webp",
     "alt": "A Google Tensor Processing Unit 3.0 board",
     "caption": "A Google TPU 3.0; PaLM was trained on pods of Google's later TPU v4 chips.",
     "credit": "Zinskauf (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Tensor_Processing_Unit_3.0.jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Tensor_Processing_Unit_3.0.jpg/960px-Tensor_Processing_Unit_3.0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "dalle-2": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/DALL-E_2_artificial_intelligence_digital_image_generated_photo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/dalle-2.webp",
     "alt": "AI-generated image of teddy bears working at computers underwater",
     "caption": "An image generated by DALL-E 2 in 2022 from the prompt 'Teddy bears working on new AI research underwater with 1990s technology'.",
     "credit": "DALL·E 2 (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:DALL-E_2_artificial_intelligence_digital_image_generated_photo.jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/DALL-E_2_artificial_intelligence_digital_image_generated_photo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "yudkowsky-agi-ruin": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Eliezer_Yudkowsky_portrait%2C_c._2023.jpg/960px-Eliezer_Yudkowsky_portrait%2C_c._2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/yudkowsky-agi-ruin.webp",
     "alt": "Portrait of Eliezer Yudkowsky, around 2023",
     "caption": "Eliezer Yudkowsky, author of 'AGI Ruin: A List of Lethalities', around 2023.",
     "credit": "Machine Intelligence Research Institute media kit (CC0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Eliezer_Yudkowsky_portrait,_c._2023.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Eliezer_Yudkowsky_portrait%2C_c._2023.jpg/960px-Eliezer_Yudkowsky_portrait%2C_c._2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "ai-art-wins-state-fair": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Th%C3%A9%C3%A2tre_D%E2%80%99op%C3%A9ra_Spatial.jpg/960px-Th%C3%A9%C3%A2tre_D%E2%80%99op%C3%A9ra_Spatial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/ai-art-wins-state-fair.webp",
     "alt": "AI-generated image of robed figures in a baroque hall looking into a huge glowing circular portal",
     "caption": "Théâtre D'opéra Spatial, the Midjourney image Jason Allen entered at the 2022 Colorado State Fair.",
     "credit": "Jason M. Allen / Midjourney (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_D%E2%80%99op%C3%A9ra_Spatial.jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Th%C3%A9%C3%A2tre_D%E2%80%99op%C3%A9ra_Spatial.jpg/960px-Th%C3%A9%C3%A2tre_D%E2%80%99op%C3%A9ra_Spatial.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "blueprint-ai-bill-of-rights": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Alondra_Nelson%2C_OSTP_Deputy_Director.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/blueprint-ai-bill-of-rights.webp",
     "alt": "Official portrait of Alondra Nelson",
     "caption": "Alondra Nelson, who led the Office of Science and Technology Policy's work on the Blueprint.",
     "credit": "Executive Office of the President (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Alondra_Nelson,_OSTP_Deputy_Director.jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Alondra_Nelson%2C_OSTP_Deputy_Director.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "meta-cicero-diplomacy": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Diplomacy_Game_Board_-_%22Classic%22.png/960px-Diplomacy_Game_Board_-_%22Classic%22.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/meta-cicero-diplomacy.webp",
     "alt": "Map board for the game Diplomacy showing Europe divided into provinces",
     "caption": "A Diplomacy board; Cicero played the game at human level by negotiating in natural language.",
     "credit": "EWhale (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Diplomacy_Game_Board_-_%22Classic%22.png",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Diplomacy_Game_Board_-_%22Classic%22.png/960px-Diplomacy_Game_Board_-_%22Classic%22.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "google-bard-demo-error": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/James_Webb_Space_Telescope_Mirrors_Will_Piece_Together_Cosmic_Puzzles_%2830108124923%29.jpg/960px-James_Webb_Space_Telescope_Mirrors_Will_Piece_Together_Cosmic_Puzzles_%2830108124923%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/google-bard-demo-error.webp",
     "alt": "The gold hexagonal primary mirror of the James Webb Space Telescope",
     "caption": "The James Webb Space Telescope's primary mirror; Bard's promotional demo made a false claim about the telescope.",
     "credit": "Chris Gunn / NASA (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirrors_Will_Piece_Together_Cosmic_Puzzles_(30108124923).jpg",
     "kind": "artifact",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/James_Webb_Space_Telescope_Mirrors_Will_Piece_Together_Cosmic_Puzzles_%2830108124923%29.jpg/960px-James_Webb_Space_Telescope_Mirrors_Will_Piece_Together_Cosmic_Puzzles_%2830108124923%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "llama-cpp-release": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/MacBook_Pro_16_%28M1_Pro%2C_2021%29_-_Wikipedia_%28cropped%29.jpg/960px-MacBook_Pro_16_%28M1_Pro%2C_2021%29_-_Wikipedia_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/llama-cpp-release.webp",
     "alt": "An open 16-inch MacBook Pro",
     "caption": "A 2021 MacBook Pro with Apple's M1 Pro chip, the kind of laptop llama.cpp was written to run on.",
     "credit": "Premeditated (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:MacBook_Pro_16_(M1_Pro,_2021)_-_Wikipedia_(cropped).jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/MacBook_Pro_16_%28M1_Pro%2C_2021%29_-_Wikipedia_%28cropped%29.jpg/960px-MacBook_Pro_16_%28M1_Pro%2C_2021%29_-_Wikipedia_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "stanford-alpaca": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Alpaca_in_Higashiyama_Zoo_-_1.jpg/960px-Alpaca_in_Higashiyama_Zoo_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/stanford-alpaca.webp",
     "alt": "An alpaca at a zoo",
     "caption": "An alpaca, the animal Stanford's fine-tuned LLaMA model was named after.",
     "credit": "KKPCW (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Alpaca_in_Higashiyama_Zoo_-_1.jpg",
     "kind": "photo",
-    "focus": "50% 35%"
+    "focus": "50% 35%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Alpaca_in_Higashiyama_Zoo_-_1.jpg/960px-Alpaca_in_Higashiyama_Zoo_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "claude-launch": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg/960px-Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/claude-launch.webp",
     "alt": "Office building at 500 Howard Street in San Francisco",
     "caption": "500 Howard Street in San Francisco, photographed in 2020; the building later became Anthropic's headquarters.",
     "credit": "HaeB (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Slack_offices,_Howard_Street,_San_Francisco_(viewed_from_the_south-west,_January_2020).jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg/960px-Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "sparks-of-agi-paper": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Sebastien_Bubeck_CHM_Mountain_View_March_2025.jpg/960px-Sebastien_Bubeck_CHM_Mountain_View_March_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/sparks-of-agi-paper.webp",
     "alt": "Sébastien Bubeck speaking at the Computer History Museum in 2025",
     "caption": "Sébastien Bubeck, lead author of the 'Sparks of AGI' paper, pictured in 2025.",
     "credit": "King of Hearts (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Sebastien_Bubeck_CHM_Mountain_View_March_2025.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Sebastien_Bubeck_CHM_Mountain_View_March_2025.jpg/960px-Sebastien_Bubeck_CHM_Mountain_View_March_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "autogpt-release": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Auto_GPT_Logo.png/960px-Auto_GPT_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/autogpt-release.webp",
     "alt": "Drawing of an octopus-like creature, the Auto-GPT project logo",
     "caption": "The octopus mascot used as Auto-GPT's logo in April 2023.",
     "credit": "AutoGPT Development Team (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Auto_GPT_Logo.png",
     "kind": "logo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Auto_GPT_Logo.png/960px-Auto_GPT_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "google-deepmind-merger": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Google%C2%B4s_Gradient_Canopy%2C_Mountain_View%2C_California_13.jpg/960px-Google%C2%B4s_Gradient_Canopy%2C_Mountain_View%2C_California_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/google-deepmind-merger.webp",
     "alt": "Gradient Canopy, a Google office with a sweeping scaled roof, in Mountain View",
     "caption": "Gradient Canopy, the Mountain View building that houses Google DeepMind teams, photographed in 2025.",
     "credit": "GualdimG (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Google%C2%B4s_Gradient_Canopy,_Mountain_View,_California_13.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Google%C2%B4s_Gradient_Canopy%2C_Mountain_View%2C_California_13.jpg/960px-Google%C2%B4s_Gradient_Canopy%2C_Mountain_View%2C_California_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "chatbot-arena-launch": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ion_Stoica_2025_%28cropped%29.jpg/960px-Ion_Stoica_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/chatbot-arena-launch.webp",
     "alt": "Ion Stoica speaking in 2025",
     "caption": "Ion Stoica, the Berkeley professor among Chatbot Arena's creators, pictured in 2025.",
     "credit": "TechCrunch (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Ion_Stoica_2025_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ion_Stoica_2025_%28cropped%29.jpg/960px-Ion_Stoica_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "google-no-moat-memo": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bodiam-castle-10My8-1197.jpg/960px-Bodiam-castle-10My8-1197.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/google-no-moat-memo.webp",
     "alt": "Bodiam Castle surrounded by its water-filled moat",
     "caption": "Bodiam Castle and its moat in East Sussex, illustrating the memo's metaphor.",
     "credit": "Antony McCallum (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Bodiam-castle-10My8-1197.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bodiam-castle-10My8-1197.jpg/960px-Bodiam-castle-10My8-1197.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "altman-senate-testimony": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Richard_Blumenthal_Official_Portrait.jpg/960px-Richard_Blumenthal_Official_Portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/altman-senate-testimony.webp",
     "alt": "Official portrait of Senator Richard Blumenthal",
     "caption": "Senator Richard Blumenthal, who chaired the Senate subcommittee hearing at which Sam Altman testified.",
     "credit": "United States Senate (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Richard_Blumenthal_Official_Portrait.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Richard_Blumenthal_Official_Portrait.jpg/960px-Richard_Blumenthal_Official_Portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "avianca-chatgpt-fake-citations": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Daniel_Patrick_Moynihan_United_States_Courthouse_%2855314001073%29.jpg/960px-Daniel_Patrick_Moynihan_United_States_Courthouse_%2855314001073%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/avianca-chatgpt-fake-citations.webp",
     "alt": "The Daniel Patrick Moynihan United States Courthouse in Manhattan",
     "caption": "The Daniel Patrick Moynihan courthouse in Manhattan, home of the federal court that heard Mata v. Avianca.",
     "credit": "ajay_suresh (CC BY 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Daniel_Patrick_Moynihan_United_States_Courthouse_(55314001073).jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Daniel_Patrick_Moynihan_United_States_Courthouse_%2855314001073%29.jpg/960px-Daniel_Patrick_Moynihan_United_States_Courthouse_%2855314001073%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "dpo-paper": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Gates_Computer_Science_Building_%282025%29-L1007406.jpg/960px-Gates_Computer_Science_Building_%282025%29-L1007406.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/dpo-paper.webp",
     "alt": "The Gates Computer Science Building at Stanford University",
     "caption": "Stanford's Gates Computer Science Building, home of the department where DPO was developed.",
     "credit": "Frank Schulenburg (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Gates_Computer_Science_Building_(2025)-L1007406.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Gates_Computer_Science_Building_%282025%29-L1007406.jpg/960px-Gates_Computer_Science_Building_%282025%29-L1007406.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "llama-2-release": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Llamas%2C_Vernagt-Stausee%2C_Italy.jpg/960px-Llamas%2C_Vernagt-Stausee%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/llama-2-release.webp",
     "alt": "Llamas on a mountainside",
     "caption": "Llamas, the animal that gives Meta's model family its name.",
     "credit": "Andrija12345678 (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Llamas,_Vernagt-Stausee,_Italy.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Llamas%2C_Vernagt-Stausee%2C_Italy.jpg/960px-Llamas%2C_Vernagt-Stausee%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "white-house-voluntary-ai-commitments": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853304834396%29_%28cropped%29.jpg/960px-UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853304834396%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/white-house-voluntary-ai-commitments.webp",
     "alt": "Nick Clegg at the Bletchley Park AI summit in November 2023",
     "caption": "Nick Clegg, who represented Meta at the White House commitments meeting in July 2023, pictured at Bletchley Park that November.",
     "credit": "UK Government (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:UK_Government_hosts_AI_Summit_at_Bletchley_Park_(53304834396)_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853304834396%29_%28cropped%29.jpg/960px-UK_Government_hosts_AI_Summit_at_Bletchley_Park_%2853304834396%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "anthropic-responsible-scaling-policy": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Positive-pressure_suit_%28orange_suit%29.jpg/960px-Positive-pressure_suit_%28orange_suit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/anthropic-responsible-scaling-policy.webp",
     "alt": "CDC scientists putting on orange positive-pressure suits for a biosafety level 4 lab",
     "caption": "CDC microbiologists suiting up for a BSL-4 laboratory; Anthropic's AI Safety Levels are modelled on biosafety levels.",
     "credit": "James Gathany / CDC (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Positive-pressure_suit_(orange_suit).jpg",
     "kind": "photo",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Positive-pressure_suit_%28orange_suit%29.jpg/960px-Positive-pressure_suit_%28orange_suit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "wga-ai-protections": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/AI_Protest_Sign_2023_WGA_Strike.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/wga-ai-protections.webp",
     "alt": "A picketer holding a sign reading 'A.I.'s not taking your dumb notes!'",
     "caption": "A picket sign about AI at the Writers Guild of America strike in May 2023.",
     "credit": "David James Henry (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:AI_Protest_Sign_2023_WGA_Strike.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/AI_Protest_Sign_2023_WGA_Strike.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "mistral-7b-release": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Arthur_Mensch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/mistral-7b-release.webp",
     "alt": "Arthur Mensch speaking in 2024",
     "caption": "Arthur Mensch, co-founder and CEO of Mistral AI, in 2024.",
     "credit": "Slush (CC BY 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Arthur_Mensch.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Arthur_Mensch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "swe-bench-paper": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Department_of_Computer_Science_-_Princeton_University_%2855144607966%29.jpg/960px-Department_of_Computer_Science_-_Princeton_University_%2855144607966%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/swe-bench-paper.webp",
     "alt": "Princeton University's computer science building",
     "caption": "Princeton's Department of Computer Science, where SWE-bench was created.",
     "credit": "ajay_suresh (CC BY 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Department_of_Computer_Science_-_Princeton_University_(55144607966).jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Department_of_Computer_Science_-_Princeton_University_%2855144607966%29.jpg/960px-Department_of_Computer_Science_-_Princeton_University_%2855144607966%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "chip-export-controls-october-2023": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Alan_F._Estevez%2C_Under_Secretary_of_Commerce_2.jpg/960px-Alan_F._Estevez%2C_Under_Secretary_of_Commerce_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/chip-export-controls-october-2023.webp",
     "alt": "Official portrait of Alan F. Estevez",
     "caption": "Alan Estevez, the Commerce under secretary whose bureau issued the October 2023 chip export rules.",
     "credit": "United States Department of Commerce (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Alan_F._Estevez,_Under_Secretary_of_Commerce_2.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Alan_F._Estevez%2C_Under_Secretary_of_Commerce_2.jpg/960px-Alan_F._Estevez%2C_Under_Secretary_of_Commerce_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "gemini-1-launch": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sundar_Pichai_%282023%29_cropped.jpg/960px-Sundar_Pichai_%282023%29_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/gemini-1-launch.webp",
     "alt": "Sundar Pichai at the European Commission in May 2023",
     "caption": "Sundar Pichai, Google's CEO when Gemini was announced, pictured in May 2023.",
     "credit": "Lukasz Kobus / European Commission (CC BY 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Sundar_Pichai_(2023)_cropped.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sundar_Pichai_%282023%29_cropped.jpg/960px-Sundar_Pichai_%282023%29_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "mixtral-8x7b-release": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Arthur_Mensch.png/960px-Arthur_Mensch.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/mixtral-8x7b-release.webp",
     "alt": "Arthur Mensch at a 2026 technology event",
     "caption": "Arthur Mensch, CEO of Mistral AI, which released Mixtral 8x7B, pictured in 2026.",
     "credit": "Jan2342342423 (CC0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Arthur_Mensch.png/960px-Arthur_Mensch.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "openai-axel-springer-deal": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Berlin%2C_Kreuzberg%2C_Rudi-Dutschke-Strasse%2C_Axel-Springer-Hochhaus.jpg/960px-Berlin%2C_Kreuzberg%2C_Rudi-Dutschke-Strasse%2C_Axel-Springer-Hochhaus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/openai-axel-springer-deal.webp",
     "alt": "The Axel Springer high-rise in Berlin",
     "caption": "Axel Springer's headquarters tower in Berlin-Kreuzberg.",
     "credit": "Jörg Zägel (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Berlin,_Kreuzberg,_Rudi-Dutschke-Strasse,_Axel-Springer-Hochhaus.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Berlin%2C_Kreuzberg%2C_Rudi-Dutschke-Strasse%2C_Axel-Springer-Hochhaus.jpg/960px-Berlin%2C_Kreuzberg%2C_Rudi-Dutschke-Strasse%2C_Axel-Springer-Hochhaus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "openai-military-ban-removal": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/960px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/openai-military-ban-removal.webp",
     "alt": "Aerial view of the Pentagon",
     "caption": "The Pentagon, headquarters of the US Department of Defense.",
     "credit": "Touch Of Light (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:The_Pentagon,_Headquarters_of_the_US_Department_of_Defense_(cropped2).jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/960px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "fcc-ai-robocall-ruling": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jessica_Rosenworcel_portrait_2018_%28cropped%29%28b%29.jpg/960px-Jessica_Rosenworcel_portrait_2018_%28cropped%29%28b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/fcc-ai-robocall-ruling.webp",
     "alt": "Official portrait of Jessica Rosenworcel",
     "caption": "Jessica Rosenworcel, FCC chair at the time of the ruling, in a 2018 portrait.",
     "credit": "FCC (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Jessica_Rosenworcel_portrait_2018_(cropped)(b).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Jessica_Rosenworcel_portrait_2018_%28cropped%29%28b%29.jpg/960px-Jessica_Rosenworcel_portrait_2018_%28cropped%29%28b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "air-canada-chatbot-ruling": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/C-FNOG_-_Boeing_787-9_Dreamliner_-_Air_Canada_LHR_140423_%28cropped%29.jpg/960px-C-FNOG_-_Boeing_787-9_Dreamliner_-_Air_Canada_LHR_140423_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/air-canada-chatbot-ruling.webp",
     "alt": "An Air Canada Boeing 787 taking off",
     "caption": "An Air Canada Boeing 787-9 departing London Heathrow in 2023.",
     "credit": "Steve Knight (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:C-FNOG_-_Boeing_787-9_Dreamliner_-_Air_Canada_LHR_140423_(cropped).jpg",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/C-FNOG_-_Boeing_787-9_Dreamliner_-_Air_Canada_LHR_140423_%28cropped%29.jpg/960px-C-FNOG_-_Boeing_787-9_Dreamliner_-_Air_Canada_LHR_140423_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "gemini-1-5-million-token-context": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/SD_2025_-_Jeff_Dean_03.jpg/960px-SD_2025_-_Jeff_Dean_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/gemini-1-5-million-token-context.webp",
     "alt": "Jeff Dean in December 2025",
     "caption": "Jeff Dean, Google's chief scientist and a leader of the Gemini effort, pictured in 2025.",
     "credit": "Xuthoria (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:SD_2025_-_Jeff_Dean_03.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/SD_2025_-_Jeff_Dean_03.jpg/960px-SD_2025_-_Jeff_Dean_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "inflection-microsoft-acquihire": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Mustafa_Suleyman_photo_%28cropped%29.jpg/960px-Mustafa_Suleyman_photo_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/inflection-microsoft-acquihire.webp",
     "alt": "Portrait of Mustafa Suleyman",
     "caption": "Mustafa Suleyman in April 2024, weeks after leaving Inflection to lead Microsoft AI.",
     "credit": "Christopher Wilson (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Mustafa_Suleyman_photo_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Mustafa_Suleyman_photo_%28cropped%29.jpg/960px-Mustafa_Suleyman_photo_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "alphafold-3": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg/960px-Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/alphafold-3.webp",
     "alt": "Molecular model of the Cas9 protein bound to guide RNA and target DNA",
     "caption": "A crystal structure of Cas9 bound to RNA and DNA, the kind of multi-molecule complex AlphaFold 3 was built to predict.",
     "credit": "Hiroshi Nishimasu et al. (CC BY-SA 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg",
     "kind": "diagram",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg/960px-Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "gpt-4o-release": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Scarlett_Johansson-8588.jpg/960px-Scarlett_Johansson-8588.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/gpt-4o-release.webp",
     "alt": "Scarlett Johansson at the 2025 Cannes Film Festival",
     "caption": "Scarlett Johansson, who said GPT-4o's 'Sky' voice resembled hers, pictured in 2025.",
     "credit": "Harald Krichel (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Scarlett_Johansson-8588.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Scarlett_Johansson-8588.jpg/960px-Scarlett_Johansson-8588.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "colorado-ai-act": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Jared_Polis_in_2026.jpg/960px-Jared_Polis_in_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/colorado-ai-act.webp",
     "alt": "Governor Jared Polis at a meeting in January 2026",
     "caption": "Jared Polis, the Colorado governor who signed the Colorado AI Act, pictured in 2026.",
     "credit": "U.S. Department of the Interior (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Jared_Polis_in_2026.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Jared_Polis_in_2026.jpg/960px-Jared_Polis_in_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "seoul-ai-summit": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Michelle_Donelan_Official_Cabinet_Portrait%2C_October_2022_%28cropped%29.jpg/960px-Michelle_Donelan_Official_Cabinet_Portrait%2C_October_2022_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/seoul-ai-summit.webp",
     "alt": "Official portrait of Michelle Donelan",
     "caption": "Michelle Donelan, the UK technology secretary who co-chaired the AI Seoul Summit, in a 2022 portrait.",
     "credit": "UK Government (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Michelle_Donelan_Official_Cabinet_Portrait,_October_2022_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Michelle_Donelan_Official_Cabinet_Portrait%2C_October_2022_%28cropped%29.jpg/960px-Michelle_Donelan_Official_Cabinet_Portrait%2C_October_2022_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "golden-gate-claude": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/960px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/golden-gate-claude.webp",
     "alt": "The Golden Gate Bridge seen from Battery East",
     "caption": "The Golden Gate Bridge, the feature Anthropic amplified to make 'Golden Gate Claude'.",
     "credit": "Frank Schulenburg (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/960px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "nvidia-most-valuable-company": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Nvdia_Endeavor_Grand_Opening_entry.jpg/960px-Nvdia_Endeavor_Grand_Opening_entry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/nvidia-most-valuable-company.webp",
     "alt": "The landscaped entrance to Nvidia's Endeavor building",
     "caption": "The approach to Endeavor, Nvidia's headquarters building in Santa Clara, at its 2017 opening.",
     "credit": "Daniel J. Prostak (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_entry.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Nvdia_Endeavor_Grand_Opening_entry.jpg/960px-Nvdia_Endeavor_Grand_Opening_entry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "ssi-founding": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/TechCrunch_Disrupt_San_Francisco_2018_-_day_2_%2843613758885%29.jpg/960px-TechCrunch_Disrupt_San_Francisco_2018_-_day_2_%2843613758885%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/ssi-founding.webp",
     "alt": "Daniel Gross speaking on stage in 2018",
     "caption": "Daniel Gross, who co-founded Safe Superintelligence with Ilya Sutskever and Daniel Levy, pictured in 2018.",
     "credit": "TechCrunch (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt_San_Francisco_2018_-_day_2_(43613758885).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/TechCrunch_Disrupt_San_Francisco_2018_-_day_2_%2843613758885%29.jpg/960px-TechCrunch_Disrupt_San_Francisco_2018_-_day_2_%2843613758885%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "claude-3-5-sonnet": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Mike_Krieger_in_2018_%28cropped%29.jpg/960px-Mike_Krieger_in_2018_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/claude-3-5-sonnet.webp",
     "alt": "Portrait of Mike Krieger in 2018",
     "caption": "Mike Krieger, Anthropic's chief product officer when Claude 3.5 Sonnet and Artifacts launched, photographed in 2018.",
     "credit": "Christopher Michel (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Mike_Krieger_in_2018_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Mike_Krieger_in_2018_%28cropped%29.jpg/960px-Mike_Krieger_in_2018_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "llama-3-1-405b": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/llama-3-1-405b.webp",
     "alt": "Mark Zuckerberg at a White House luncheon in September 2026",
     "caption": "Mark Zuckerberg, Meta's CEO, at the White House in September 2026.",
     "credit": "The White House (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "us-aisi-testing-agreements": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/NIST_campus_aerial_2019.jpg/960px-NIST_campus_aerial_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/us-aisi-testing-agreements.webp",
     "alt": "Aerial view of the NIST campus in Gaithersburg, Maryland",
     "caption": "The NIST campus in Gaithersburg, Maryland, home of the US AI Safety Institute, in 2019.",
     "credit": "Antony-22 (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:NIST_campus_aerial_2019.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/NIST_campus_aerial_2019.jpg/960px-NIST_campus_aerial_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "notebooklm-audio-overviews": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Steven_Berlin_Johnson_-_South_by_Southwest_2008_crop.jpg/960px-Steven_Berlin_Johnson_-_South_by_Southwest_2008_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/notebooklm-audio-overviews.webp",
     "alt": "Steven Johnson at South by Southwest in 2008",
     "caption": "Steven Johnson, the author who helped create NotebookLM at Google, pictured in 2008.",
     "credit": "Jesús Gorriti (CC BY-SA 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Steven_Berlin_Johnson_-_South_by_Southwest_2008_crop.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Steven_Berlin_Johnson_-_South_by_Southwest_2008_crop.jpg/960px-Steven_Berlin_Johnson_-_South_by_Southwest_2008_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "o1-release": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/960px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/o1-release.webp",
     "alt": "A single ripe garden strawberry",
     "caption": "A strawberry; 'Strawberry' was the internal codename of the model released as o1.",
     "credit": "Ivar Leidus (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/960px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "mira-murati-leaves-openai": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Guests_at_the_2026_Met_Gala_274_%28Mira_Murati%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/mira-murati-leaves-openai.webp",
     "alt": "Mira Murati at the 2026 Met Gala",
     "caption": "Mira Murati, OpenAI's chief technology officer until September 2024, pictured in 2026.",
     "credit": "SWinxy (CC BY 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Guests_at_the_2026_Met_Gala_274_(Mira_Murati).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Guests_at_the_2026_Met_Gala_274_%28Mira_Murati%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "claude-computer-use": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lenovo_USB_Optical_Wheel_Mouse.png/960px-Lenovo_USB_Optical_Wheel_Mouse.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/claude-computer-use.webp",
     "alt": "A black computer mouse on a white background",
     "caption": "A computer mouse; Claude's computer-use capability moves a cursor, clicks and types as a person would.",
     "credit": "Azriena Azman (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Lenovo_USB_Optical_Wheel_Mouse.png",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lenovo_USB_Optical_Wheel_Mouse.png/960px-Lenovo_USB_Optical_Wheel_Mouse.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "frontiermath-benchmark": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Terence_Tao_at_IPAM%27s_Fireside_Chat_2026_%2850m16s%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/frontiermath-benchmark.webp",
     "alt": "Terence Tao speaking at a 2026 event at UCLA",
     "caption": "Terence Tao, one of the mathematicians who reviewed FrontierMath's problems, pictured in 2026.",
     "credit": "Institute for Pure & Applied Mathematics (CC BY 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Terence_Tao_at_IPAM%27s_Fireside_Chat_2026_(50m16s)_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Terence_Tao_at_IPAM%27s_Fireside_Chat_2026_%2850m16s%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "deepseek-v3-release": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/%E6%A2%81%E6%96%87%E9%8B%92_Liang_WenFeng.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/deepseek-v3-release.webp",
     "alt": "Liang Wenfeng at a February 2025 symposium",
     "caption": "Liang Wenfeng, founder of DeepSeek, at a symposium in Beijing in February 2025.",
     "credit": "中国新闻社 (China News Service) (CC BY 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:%E6%A2%81%E6%96%87%E9%8B%92_Liang_WenFeng.png",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/%E6%A2%81%E6%96%87%E9%8B%92_Liang_WenFeng.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "eo-14179-removing-barriers": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/President_Donald_Trump_signing_executive_orders_%2804%29.jpg/960px-President_Donald_Trump_signing_executive_orders_%2804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/eo-14179-removing-barriers.webp",
     "alt": "President Trump signing an executive order on January 20, 2025",
     "caption": "President Trump signing executive orders on January 20, 2025, the day he rescinded Biden's AI order.",
     "credit": "The White House (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:President_Donald_Trump_signing_executive_orders_(04).jpg",
     "kind": "photo",
-    "focus": "12% 15%"
+    "focus": "12% 15%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/President_Donald_Trump_signing_executive_orders_%2804%29.jpg/960px-President_Donald_Trump_signing_executive_orders_%2804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "humanitys-last-exam": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Guillaume_Pousaz_%26_Alexandr_Wang_-_The_Grove_2022_%28Wang_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/humanitys-last-exam.webp",
     "alt": "Alexandr Wang speaking at a 2022 event",
     "caption": "Alexandr Wang, then CEO of Scale AI, which created Humanity's Last Exam with the Center for AI Safety, pictured in 2022.",
     "credit": "Village Global (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Guillaume_Pousaz_%26_Alexandr_Wang_-_The_Grove_2022_(Wang_crop).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Guillaume_Pousaz_%26_Alexandr_Wang_-_The_Grove_2022_%28Wang_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "openai-operator-launch": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/2019_-_Centre_Stage_-_Day_1_DF1_7652_%2849018236082%29.jpg/960px-2019_-_Centre_Stage_-_Day_1_DF1_7652_%2849018236082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/openai-operator-launch.webp",
     "alt": "Kevin Weil speaking on stage at Web Summit 2019",
     "caption": "Kevin Weil, OpenAI's chief product officer when Operator launched, pictured in 2019.",
     "credit": "Web Summit (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_1_DF1_7652_(49018236082).jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/2019_-_Centre_Stage_-_Day_1_DF1_7652_%2849018236082%29.jpg/960px-2019_-_Centre_Stage_-_Day_1_DF1_7652_%2849018236082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "karpathy-vibe-coding": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Andrej_Karpathy%2C_OpenAI.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/karpathy-vibe-coding.webp",
     "alt": "Andrej Karpathy in a 2019 video still",
     "caption": "Andrej Karpathy, who coined 'vibe coding', in 2019.",
     "credit": "Gladwin Analytics (CC BY 3.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Andrej_Karpathy,_OpenAI.png",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Andrej_Karpathy%2C_OpenAI.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "openai-deep-research": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/ChatGPT_with_magnifying_glass_%2852917074604%29.jpg/960px-ChatGPT_with_magnifying_glass_%2852917074604%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/openai-deep-research.webp",
     "alt": "A magnifying glass held over the word ChatGPT on a screen",
     "caption": "ChatGPT under a magnifying glass; Deep Research is the ChatGPT agent that compiles cited reports from web sources.",
     "credit": "Jernej Furman (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:ChatGPT_with_magnifying_glass_(52917074604).jpg",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/ChatGPT_with_magnifying_glass_%2852917074604%29.jpg/960px-ChatGPT_with_magnifying_glass_%2852917074604%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "grok-3-release": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/960px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/grok-3-release.webp",
     "alt": "Elon Musk in September 2025",
     "caption": "Elon Musk, founder of xAI, which released Grok 3, pictured in 2025.",
     "credit": "Gage Skidmore (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/960px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   }
 }
