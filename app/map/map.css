@@ -2040,3 +2040,20 @@ span.tm-fb {
   align-self: flex-start;
   margin-top: 2px;
 }
+
+/* cloud: pictureless dots are sized like the portraits, so the selection
+   ring wraps the whole dot instead of a 22px box at its centre */
+.tm-stage[data-textless] .tm-mark:not([data-photo]) {
+  width: var(--r);
+  height: var(--r);
+  z-index: 11;
+}
+.tm-stage[data-textless] .tm-mark:not([data-photo])[data-sel="true"]::after {
+  inset: -5px;
+}
+.tm-stage[data-textless] .tm-mark:not([data-photo])[data-hover="true"] .tm-dot {
+  transform: scale(1.12);
+}
+.tm-stage[data-textless] .tm-mark[data-sel="true"] {
+  z-index: 24;
+}
