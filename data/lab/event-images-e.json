@@ -1,0 +1,47 @@
+{
+  "nettalk": {
+    "url": "https://live.staticflickr.com/5053/5415645266_49c2aa7331_c.jpg",
+    "alt": "Terrence Sejnowski standing on a lecture-hall stage holding a microphone, with University of Granada signs behind him",
+    "caption": "Terrence Sejnowski, co-creator of NETtalk, beginning a lecture at the University of Granada in February 2011.",
+    "credit": "JJ Merelo (CC BY-SA 2.0)",
+    "credit_url": "https://www.flickr.com/photos/48600078653@N01/5415645266",
+    "kind": "photo",
+    "focus": "50% 55%"
+  },
+  "fifth-generation-project": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mita_Kokusai_Building_and_Tokyo_Tower_-_panoramio.jpg/500px-Mita_Kokusai_Building_and_Tokyo_Tower_-_panoramio.jpg",
+    "alt": "A white high-rise office tower on a Tokyo avenue with Tokyo Tower visible in the distance",
+    "caption": "The Mita Kokusai Building in Tokyo, whose 21st floor housed ICOT, the research institute that ran the Fifth Generation project; photographed in 2007.",
+    "credit": "heiwa4126 (CC BY-SA 3.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Mita_Kokusai_Building_and_Tokyo_Tower_-_panoramio.jpg",
+    "kind": "photo",
+    "focus": "40% 45%"
+  },
+  "many-shot-jailbreaking": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Jailbreak_Attack_Diagram.png/960px-Jailbreak_Attack_Diagram.png",
+    "alt": "Flow diagram: an attacker's adversarial prompt is sent to an LLM, whose response is steered toward the attacker's desired output",
+    "caption": "A schematic of a jailbreak attack on a language model, the general class of attack to which many-shot jailbreaking belongs; it is not a figure from Anthropic's paper.",
+    "credit": "CanChen-cc (CC BY 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Jailbreak_Attack_Diagram.png",
+    "kind": "diagram",
+    "focus": "50% 50%"
+  },
+  "alignment-faking-paper": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Jared_Kaplan_2025.jpg/960px-Jared_Kaplan_2025.jpg",
+    "alt": "Jared Kaplan, wearing glasses and a green T-shirt, speaking on stage while seated",
+    "caption": "Jared Kaplan, Anthropic co-founder and one of the twenty authors of the alignment-faking paper, speaking at a TechCrunch event in June 2025.",
+    "credit": "TechCrunch (CC BY 2.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Jared_Kaplan_2025.jpg",
+    "kind": "portrait",
+    "focus": "42% 22%"
+  },
+  "metr-anthropic-rd-acceleration-report": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg/960px-Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg",
+    "alt": "A mid-rise office building with a broad overhanging roof among taller glass towers in San Francisco",
+    "caption": "500 Howard Street in San Francisco (centre), photographed in 2020 when it housed Slack; it later became the headquarters of Anthropic, whose internal R&D pace METR assessed.",
+    "credit": "HaeB (CC BY-SA 4.0)",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Slack_offices,_Howard_Street,_San_Francisco_(viewed_from_the_south-west,_January_2020).jpg",
+    "kind": "photo",
+    "focus": "50% 45%"
+  }
+}
