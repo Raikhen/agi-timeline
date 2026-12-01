@@ -2150,18 +2150,45 @@ span.tm-fb {
   padding: 16%;
 }
 
-/* panel cover: logos and diagrams are shown whole on white, above the title */
-.tm-head-cover .tm-cover-img[data-kind="logo"],
-.tm-head-cover .tm-cover-img[data-kind="diagram"] {
-  left: 0;
+/* panel cover: logos and diagrams are shown whole on white in their own
+   block, with the title on a dark band beneath — never behind the text */
+.tm-head-cover[data-kind="logo"],
+.tm-head-cover[data-kind="diagram"] {
+  min-height: 0;
+  background: #fff;
+}
+.tm-head-cover[data-kind="logo"]::before,
+.tm-head-cover[data-kind="diagram"]::before,
+.tm-head-cover[data-kind="logo"] .tm-cover-blur,
+.tm-head-cover[data-kind="diagram"] .tm-cover-blur {
+  display: none;
+}
+.tm-head-cover[data-kind="logo"] .tm-cover-img,
+.tm-head-cover[data-kind="diagram"] .tm-cover-img {
+  position: static;
+  flex: none;
   translate: none;
   width: 100%;
+  height: 236px;
   object-fit: contain;
   object-position: 50% 50% !important;
   background: #fff;
-  padding: 46px 40px 104px;
+  padding: 46px 16px 14px;
   mask-image: none;
 }
-.tm-head-cover .tm-cover-img[data-kind="diagram"] {
-  padding: 40px 20px 96px;
+.tm-head-cover[data-kind="logo"] .tm-cover-img {
+  height: 170px;
+  padding: 52px 56px 22px;
+}
+.tm-head-cover[data-kind="logo"] .tm-meta-row,
+.tm-head-cover[data-kind="diagram"] .tm-meta-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.tm-head-cover[data-kind="logo"] .tm-head-text,
+.tm-head-cover[data-kind="diagram"] .tm-head-text {
+  padding-top: 14px;
+  background: oklch(0.2 0.012 76);
 }

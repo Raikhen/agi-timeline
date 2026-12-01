@@ -204,6 +204,7 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
           <div className="tm-panel-body" ref={bodyRef}>
             <header
               className={shown.image ? "tm-head-cover" : undefined}
+              data-kind={shown.image?.kind}
               data-fit={
 (shown.image && tallCover === shown.image.url) || undefined
               }
