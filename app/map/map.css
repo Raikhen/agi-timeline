@@ -1547,3 +1547,14 @@
 .tm-mini-bars rect.cat {
   opacity: 0.6;
 }
+
+/* primary-source preview card in the detail panel (events with no picture) */
+.tm-source-card {
+  margin: 0 0 22px;
+}
+.tm-source-card .tm-tweet-lcard {
+  margin: 0;
+}
+.tm-source-card .tm-tweet-lcard > img {
+  max-height: 200px;
+}

@@ -24,7 +24,7 @@ import {
   SOURCE_TYPE_LABEL,
   fmtEventDate,
 } from "./lib";
-import Reaction from "./ReactionEmbed";
+import Reaction, { LinkCard, useLinkPreview } from "./ReactionEmbed";
 
 interface Props {
   ev: TimelineEvent | null;
@@ -40,6 +40,21 @@ const PANEL_MIN_W = 320;
 function clampPanelWidth(w: number) {
   return Math.round(
     Math.min(Math.max(w, PANEL_MIN_W), Math.min(860, window.innerWidth * 0.92)),
+  );
+}
+
+/**
+ * For events with no picture of their own: the primary source as a link
+ * card, carrying whatever preview image its publisher set. Renders nothing
+ * unless the source has an image — the plain source list covers the rest.
+ */
+function PrimarySourceCard({ url }: { url: string }) {
+  const p = useLinkPreview(url);
+  if (!p || !p.image) return null;
+  return (
+    <div className="tm-source-card">
+      <LinkCard p={{ ...p, description: undefined }} />
+    </div>
   );
 }
 
@@ -256,6 +271,13 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
             )}
 
             <p className="tm-panel-summary">{shown.summary}</p>
+
+            {!shown.image && shown.sources[0] && (
+              <PrimarySourceCard
+                key={shown.sources[0].url}
+                url={shown.sources[0].url}
+              />
+            )}
 
             {shown.reactions && shown.reactions.length > 0 && (
               <>

@@ -143,7 +143,7 @@ function TweetText({
   );
 }
 
-interface LinkPreview {
+export interface LinkPreview {
   url: string;
   site: string;
   title: string;
@@ -152,7 +152,7 @@ interface LinkPreview {
 }
 
 /* undefined = loading, null = no usable preview. */
-function useLinkPreview(url: string | null): LinkPreview | null | undefined {
+export function useLinkPreview(url: string | null): LinkPreview | null | undefined {
   const [data, setData] = useState<LinkPreview | null | undefined>(
     url ? undefined : null,
   );
@@ -178,7 +178,7 @@ function useLinkPreview(url: string | null): LinkPreview | null | undefined {
   return data;
 }
 
-function LinkCard({ p }: { p: LinkPreview }) {
+export function LinkCard({ p }: { p: LinkPreview }) {
   return (
     <a
       className="tm-tweet-lcard"
