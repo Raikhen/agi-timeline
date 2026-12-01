@@ -50,13 +50,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Yann_LeCun_-_2018_%28cropped%29.jpg/960px-Yann_LeCun_-_2018_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "vinge-technological-singularity": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Vernor_Vinge_%282312352467%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/vinge-technological-singularity.webp",
     "alt": "Vernor Vinge, a man with glasses and a grey beard",
     "caption": "Vernor Vinge, author of the 1993 essay 'The Coming Technological Singularity', photographed in 2008.",
     "credit": "David Orban (CC BY 2.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Vernor_Vinge_(2312352467).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Vernor_Vinge_%282312352467%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "lstm-paper": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/lstm-paper.webp",
@@ -89,13 +90,14 @@
     "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Fei-Fei_Li_at_AI_for_Good_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "deepmind-founded": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Demis_Hassabis_Royal_Society.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/deepmind-founded.webp",
     "alt": "Demis Hassabis standing at the Royal Society",
     "caption": "Demis Hassabis, co-founder of DeepMind, at the Royal Society in 2018.",
     "credit": "Duncan Hull (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis_Royal_Society.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Demis_Hassabis_Royal_Society.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "watson-jeopardy": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/watson-jeopardy.webp",
@@ -258,13 +260,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Dario_Amodei_at_TechCrunch_Disrupt_2023_02_%28cropped%29.jpg/960px-Dario_Amodei_at_TechCrunch_Disrupt_2023_02_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "stable-diffusion-release": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/A_depiction_of_an_astronaut_riding_a_horse_2022-08-28.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/stable-diffusion-release.webp",
     "alt": "AI-generated image of an astronaut riding a horse",
     "caption": "An image generated with Stable Diffusion in August 2022 from the prompt 'a photograph of an astronaut riding a horse'.",
     "credit": "Asanagi, generated with Stable Diffusion (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:A_depiction_of_an_astronaut_riding_a_horse_2022-08-28.png",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/A_depiction_of_an_astronaut_riding_a_horse_2022-08-28.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "us-chip-export-controls-2022": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/us-chip-export-controls-2022.webp",
@@ -417,13 +420,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg/960px-European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "superalignment-team-dissolution": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Ilya_Sutskever_and_Sam_Altman_in_TAU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/superalignment-team-dissolution.webp",
     "alt": "Ilya Sutskever and Sam Altman at Tel Aviv University in 2023",
     "caption": "Ilya Sutskever with Sam Altman at Tel Aviv University in June 2023, a year before Sutskever left OpenAI.",
     "credit": "Eladkarmel (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Ilya_Sutskever_and_Sam_Altman_in_TAU.jpg",
     "kind": "photo",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Ilya_Sutskever_and_Sam_Altman_in_TAU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "sb-1047-veto": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/sb-1047-veto.webp",
@@ -446,13 +450,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Demis_Hassabis_and_John_Jumper_at_2024_Nobel_Prize_Conference_4.jpg/960px-Demis_Hassabis_and_John_Jumper_at_2024_Nobel_Prize_Conference_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "o3-arc-agi-announcement": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Fran%C3%A7ois_Chollet_Cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/o3-arc-agi-announcement.webp",
     "alt": "Portrait of François Chollet",
     "caption": "François Chollet, creator of the ARC-AGI benchmark on which o3 was scored, photographed in 2019.",
     "credit": "Kaicarver (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Chollet_Cropped.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Fran%C3%A7ois_Chollet_Cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "deepseek-r1-release": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/deepseek-r1-release.webp",
@@ -515,13 +520,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Time_Horizon_1.1_and_Time_Horizon_1.0_%282019-2025%29_%28METR%29.png/960px-Time_Horizon_1.1_and_Time_Horizon_1.0_%282019-2025%29_%28METR%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "claude-4-release": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Claude_chatbot_example_screenshot.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/claude-4-release.webp",
     "alt": "Screenshot of a Claude Sonnet 4 chat response",
     "caption": "A response from Claude Sonnet 4, one of the two Claude 4 models released in May 2025.",
     "credit": "Anthropic; screenshot by VulcanSphere (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Claude_chatbot_example_screenshot.webp",
     "kind": "artifact",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Claude_chatbot_example_screenshot.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "meta-superintelligence-labs": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/meta-superintelligence-labs.webp",
@@ -534,13 +540,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Mark_Zuckerberg_%282025%29_%28cropped%29.jpg/960px-Mark_Zuckerberg_%282025%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "grok-mechahitler": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Elon_Musk_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/grok-mechahitler.webp",
     "alt": "Elon Musk arriving at the Pentagon in March 2025",
     "caption": "Elon Musk, owner of xAI, the maker of Grok, pictured in March 2025.",
     "credit": "US Department of Defense (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_2025_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Elon_Musk_2025_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "americas-ai-action-plan": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/americas-ai-action-plan.webp",

@@ -470,13 +470,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Robert_F._Kennedy_Department_of_Justice_Building.jpg/960px-Robert_F._Kennedy_Department_of_Justice_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "grok-deepfake-national-bans": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Meutya_Hafid_at_the_Anugerah_Media_Humas_2025_01_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/grok-deepfake-national-bans.webp",
     "alt": "Meutya Hafid at an awards event in November 2025",
     "caption": "Meutya Hafid, Indonesia's minister of communication and digital affairs, whose ministry blocked Grok.",
     "credit": "Jeromi Mikhael (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Meutya_Hafid_at_the_Anugerah_Media_Humas_2025_01_(cropped).jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Meutya_Hafid_at_the_Anugerah_Media_Humas_2025_01_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "claude-cowork-launch": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/claude-cowork-launch.webp",
@@ -549,13 +550,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/New_York_Stock_Exchange_Facade_2015.jpg/960px-New_York_Stock_Exchange_Facade_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "claude-opus-4-6-release": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Nicholas_Carlini_AIME_presentation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/claude-opus-4-6-release.webp",
     "alt": "Nicholas Carlini giving a talk in 2022",
     "caption": "Nicholas Carlini, the Anthropic researcher who used teams of Opus 4.6 agents to build a C compiler, during a 2022 NIST talk.",
     "credit": "National Institute of Standards and Technology (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Nicholas_Carlini_AIME_presentation.jpg",
     "kind": "portrait",
-    "focus": "50% 30%"
+    "focus": "50% 30%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Nicholas_Carlini_AIME_presentation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "chatgpt-ads-test": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/chatgpt-ads-test.webp",
@@ -648,13 +650,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Walt_Disney_Studios_Alameda_Entrance.jpg/960px-Walt_Disney_Studios_Alameda_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "anthropic-v-dod-injunction": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Rita_F._Lin%2C_U.S._District_Court_Judge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/anthropic-v-dod-injunction.webp",
     "alt": "Official portrait of Judge Rita F. Lin",
     "caption": "Judge Rita F. Lin of the Northern District of California, who granted the preliminary injunction.",
     "credit": "United States District Court for the Northern District of California (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Rita_F._Lin,_U.S._District_Court_Judge.jpg",
     "kind": "portrait",
-    "focus": "50% 22%"
+    "focus": "50% 22%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Rita_F._Lin%2C_U.S._District_Court_Judge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "deepseek-v4-release": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/deepseek-v4-release.webp",
@@ -817,13 +820,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Mandalay_Bay_May_22_2023.jpg/960px-Mandalay_Bay_May_22_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "ai-designed-bacteriophage-genomes": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Bacteriophage_Phi_X_174_Electron_micrograph.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/ai-designed-bacteriophage-genomes.webp",
     "alt": "Electron micrograph of bacteriophage ΦX174 particles",
     "caption": "An electron micrograph of bacteriophage ΦX174, the virus used as the template for the AI-designed genomes.",
     "credit": "ShiftFn (CC BY-SA 4.0)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Bacteriophage_Phi_X_174_Electron_micrograph.gif",
     "kind": "photo",
-    "focus": "50% 50%"
+    "focus": "50% 50%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Bacteriophage_Phi_X_174_Electron_micrograph.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "astra-critical-cyber-pause": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/astra-critical-cyber-pause.webp",
@@ -876,13 +880,14 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg/960px-Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   "sony-warner-music-sue-anthropic": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Bachlut1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/sony-warner-music-sue-anthropic.webp",
     "alt": "Handwritten manuscript page of J. S. Bach's lute suite BWV 995",
     "caption": "A page of Bach's lute suite in manuscript; the labels allege Anthropic copied lyrics and sheet music to train Claude.",
     "credit": "Johann Sebastian Bach (Public domain)",
     "credit_url": "https://commons.wikimedia.org/wiki/File:Bachlut1.png",
     "kind": "artifact",
-    "focus": "50% 20%"
+    "focus": "50% 20%",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Bachlut1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   "anthropic-improving-alignment-security-sept2026": {
     "url": "https://zwlvzmiaztipazoavssm.supabase.co/storage/v1/object/public/event-images/anthropic-improving-alignment-security-sept2026.webp",
