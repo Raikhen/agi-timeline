@@ -188,7 +188,10 @@ export default function Minimap({
           <span
             key={t.label}
             style={{
-              left: `${t.u * 100}%`,
+              // Rounded: the log scale is built with Math.pow, whose last
+              // digit differs between the server's JS engine and the
+              // browser's — enough to fail hydration on the raw number.
+              left: `${(t.u * 100).toFixed(3)}%`,
               transform:
                 t.u < 0.03
                   ? "none"
