@@ -8,6 +8,7 @@ import { getAllEvents } from "@/lib/events";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { CATEGORIES, type Category } from "@/lib/types";
 import { LAB_IMAGES } from "@/lib/lab-images";
+import { withLocalThumb } from "@/lib/thumbs";
 import TheMap from "./map/TheMap";
 import { parseLab } from "./map/lib";
 import type { ScaleMode } from "./map/lib";
@@ -35,9 +36,10 @@ export default async function HomePage({
 }) {
   const [dbEvents, sp] = await Promise.all([getAllEvents(), searchParams]);
   const labImages = LAB_IMAGES;
-  const events = dbEvents.map((ev) =>
-    !ev.image && labImages[ev.slug] ? { ...ev, image: labImages[ev.slug] } : ev,
-  );
+  const events = dbEvents.map((ev) => {
+    const image = ev.image ?? labImages[ev.slug];
+    return image ? { ...ev, image: withLocalThumb(image) } : ev;
+  });
 
   // An absent `cats` param means "all"; a present one (even empty, i.e. all
   // categories cleared) is honored as-is.

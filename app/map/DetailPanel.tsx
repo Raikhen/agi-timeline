@@ -84,6 +84,15 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
     const tall = img.naturalWidth / img.naturalHeight < 1.25;
     setTallCover((cur) => (tall ? url : cur === url ? null : cur));
   };
+  // A cover that fails to load is dropped: the panel falls back to the
+  // layout of an event without a picture (source card instead of a banner).
+  const [deadCovers, setDeadCovers] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const cover =
+    shown?.image && !deadCovers.has(shown.image.url) ? shown.image : null;
+  const coverFailed = (url: string) =>
+    setDeadCovers((prev) => (prev.has(url) ? prev : new Set(prev).add(url)));
   const [width, setWidth] = useState<number | null>(null);
   const [resizing, setResizing] = useState(false);
   useEffect(() => {
@@ -205,37 +214,38 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
 
           <div className="tm-panel-body" ref={bodyRef}>
             <header
-              className={shown.image ? "tm-head-cover" : undefined}
-              data-kind={shown.image?.kind}
+              className={cover ? "tm-head-cover" : undefined}
+              data-kind={cover?.kind}
               data-fit={
-(shown.image && tallCover === shown.image.url) || undefined
+(cover && tallCover === cover.url) || undefined
               }
             >
-              {shown.image && (
+              {cover && (
                 <span
                   className="tm-cover-blur"
-                  style={{ backgroundImage: `url("${shown.image.url}")` }}
+                  style={{ backgroundImage: `url("${cover.url}")` }}
                   aria-hidden
                 />
               )}
-              {shown.image && (
+              {cover && (
                 <img
                   className="tm-cover-img"
-                  key={shown.image.url}
+                  key={cover.url}
                   ref={checkCover}
-                  data-url={shown.image.url}
-                  data-kind={shown.image.kind}
+                  data-url={cover.url}
+                  data-kind={cover.kind}
                   onLoad={(e) => checkCover(e.currentTarget)}
-                  style={{ objectPosition: shown.image.focus ?? undefined }}
-                  src={shown.image.url}
+                  onError={() => coverFailed(cover.url)}
+                  style={{ objectPosition: cover.focus ?? undefined }}
+                  src={cover.url}
                   // credit rides along in alt/tooltip instead of on-screen
                   alt={
-                    shown.image.credit
-                      ? `${shown.image.alt} — ${shown.image.credit}`
-                      : shown.image.alt
+                    cover.credit
+                      ? `${cover.alt} — ${cover.credit}`
+                      : cover.alt
                   }
                   title={
-                    [shown.image.caption, shown.image.credit]
+                    [cover.caption, cover.credit]
                       .filter(Boolean)
                       .join(" — ") || undefined
                   }
@@ -282,28 +292,28 @@ const DetailPanel = forwardRef<HTMLDivElement, Props>(function DetailPanel(
               </div>
             </header>
 
-            {shown.image && (shown.image.caption || shown.image.credit) && (
+            {cover && (cover.caption || cover.credit) && (
               <p className="tm-cover-credit">
-                {shown.image.caption}
-                {shown.image.caption && shown.image.credit ? " · " : ""}
-                {shown.image.credit &&
-                  (shown.image.credit_url ? (
+                {cover.caption}
+                {cover.caption && cover.credit ? " · " : ""}
+                {cover.credit &&
+                  (cover.credit_url ? (
                     <a
-                      href={shown.image.credit_url}
+                      href={cover.credit_url}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {shown.image.credit}
+                      {cover.credit}
                     </a>
                   ) : (
-                    shown.image.credit
+                    cover.credit
                   ))}
               </p>
             )}
 
             <p className="tm-panel-summary">{shown.summary}</p>
 
-            {!shown.image && shown.sources[0] && (
+            {!cover && shown.sources[0] && (
               <PrimarySourceCard
                 key={shown.sources[0].url}
                 url={shown.sources[0].url}

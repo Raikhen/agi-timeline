@@ -8,7 +8,8 @@
     "start": "next start",
     "seed": "bun run scripts/seed.ts",
     "seed:dry": "bun run scripts/seed.ts --dry-run",
-    "ingest": "bun run scripts/ingest.ts"
+    "ingest": "bun run scripts/ingest.ts",
+    "thumbs": "bun run scripts/sync-thumbs.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.120.0",

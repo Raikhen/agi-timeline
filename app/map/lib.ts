@@ -1058,8 +1058,16 @@ export interface LabConfig {
   labels: "auto" | "hover";
   /** Cloud: what a dot with no picture shows instead. */
   fallback: Fallback;
+  /**
+   * How dots come and go when the filters change. "pop": they shrink away
+   * and spring in, staggered in date order; "fade": they fade in place;
+   * "off": the map just redraws.
+   */
+  shift: ShiftStyle;
 }
 
+export type ShiftStyle = "pop" | "fade" | "off";
+const SHIFT_STYLES = ["pop", "fade", "off"] as const;
 export type Fallback = "glyph" | "year" | "rings" | "plain";
 const FALLBACKS = ["glyph", "year", "rings", "plain"] as const;
 
@@ -1083,6 +1091,7 @@ export const LAB_DEFAULT: LabConfig = {
   motion: true,
   labels: "hover",
   fallback: "glyph",
+  shift: "pop",
 };
 
 /** The retired "River" look, which the other archived versions vary. */
@@ -1114,6 +1123,7 @@ export function parseLab(
     motion: flag(sp.motion, D.motion),
     labels: pick(sp.labels, ["auto", "hover"] as const, D.labels),
     fallback: pick(sp.fallback, FALLBACKS, D.fallback),
+    shift: pick(sp.shift, SHIFT_STYLES, D.shift),
   };
 }
 
@@ -1128,6 +1138,7 @@ export function labQuery(c: LabConfig): Record<string, string> {
   if (c.motion !== D.motion) q.motion = c.motion ? "1" : "0";
   if (c.labels !== D.labels) q.labels = c.labels;
   if (c.fallback !== D.fallback) q.fallback = c.fallback;
+  if (c.shift !== D.shift) q.shift = c.shift;
   return q;
 }
 
@@ -1218,6 +1229,7 @@ export const LAB_ARCHIVE: LabPreset[] = [
       motion: false,
       labels: "auto",
       fallback: "plain",
+      shift: "off",
     },
   },
 ];
@@ -1360,6 +1372,18 @@ export function thumbUrl(
       : url;
   if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(url)) return url;
   return url.replace(/\/\d+px-([^/?]+)(\?.*)?$/, `/${width}px-$1`);
+}
+
+/**
+ * Where to load an event picture from at a given width. Small sizes use the
+ * copy shipped with the site when there is one; the rest come from the
+ * picture's own host.
+ */
+export function pictureSrc(
+  image: EventImage,
+  width: 120 | 250 | 330 | 500 | 960,
+): string {
+  return image.thumb && width <= 250 ? image.thumb : thumbUrl(image.url, width);
 }
 
 /* ----------------------------------------------------------------- misc */

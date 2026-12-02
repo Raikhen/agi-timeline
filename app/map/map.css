@@ -1941,6 +1941,52 @@ span.tm-fb {
 .tm-stage[data-morph] .tm-terrain path {
   transition: d 0.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
+/* ---- filter change: dots that drop out shrink away where they stood, the
+   rest glide to their new places, newcomers pop in (SHIFT_MS in TheMap).
+   The glide and the terrain's dissolve are played from script (see the
+   layout effect there); like these, they only move translate, scale and
+   opacity, so nothing here touches layout. ---- */
+@keyframes tm-pop-in {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+}
+@keyframes tm-pop-out {
+  to {
+    scale: 0;
+    opacity: 0;
+  }
+}
+/* `scale`, not `transform`: hover and the intro already drive the latter */
+.tm-mark[data-shift="in"] .tm-dot {
+  animation: tm-pop-in 0.42s cubic-bezier(0.34, 1.45, 0.5, 1)
+    calc(var(--sd, 0ms) + 90ms) backwards;
+}
+.tm-mark[data-shift="out"] {
+  z-index: 9;
+}
+.tm-mark[data-shift="out"] .tm-dot {
+  animation: tm-pop-out 0.28s cubic-bezier(0.5, 0, 0.9, 0.4) var(--sd, 0ms)
+    forwards;
+}
+/* variant (?shift=fade): no scaling, no stagger */
+@keyframes tm-dot-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tm-dot-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.tm-stage[data-shift-style="fade"] .tm-mark[data-shift="in"] .tm-dot {
+  animation: tm-dot-fade-in 0.4s ease-out 0.12s backwards;
+}
+.tm-stage[data-shift-style="fade"] .tm-mark[data-shift="out"] .tm-dot {
+  animation: tm-dot-fade-out 0.25s ease-in forwards;
+}
 @keyframes tm-fade-in {
   from {
     opacity: 0;

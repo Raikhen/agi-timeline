@@ -69,6 +69,11 @@ export interface EventImage {
   kind?: "portrait" | "photo" | "artifact" | "diagram" | "logo";
   /** Lab manifest only: CSS object-position that keeps the subject in a crop. */
   focus?: string;
+  /**
+   * Added when the page is rendered, never stored: path of the 250px
+   * rendition shipped with the site (see lib/thumbs.ts).
+   */
+  thumb?: string;
 }
 
 export interface TimelineEvent {

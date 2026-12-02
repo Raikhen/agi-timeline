@@ -13,6 +13,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -46,7 +47,7 @@ import {
   labelTier,
   layoutScene,
   terrainLayers,
-  thumbUrl,
+  pictureSrc,
   timeToU,
   U_PAD,
   uToTime,
@@ -55,6 +56,7 @@ import {
 } from "./lib";
 import Minimap from "./Minimap";
 import DetailPanel from "./DetailPanel";
+import { usePictureFallback } from "./pictures";
 
 const RULER_H = 30;
 const ERA_STRIP_H = 26;
@@ -65,6 +67,43 @@ const INTRO_SECS = 5;
 const V_GUTTER = 38;
 /** Log/linear switch: how long the glide lasts (matches map.css). */
 const MORPH_MS = 800;
+/** Filter change: dots leave, the rest close ranks, new ones arrive (matches map.css). */
+const SHIFT_MS = 700;
+/** Arrivals and departures are spread over this long, in date order. */
+const SHIFT_STAGGER_MS = 180;
+/** How long the dots that stay take to reach their new places. */
+const SHIFT_GLIDE: KeyframeAnimationOptions = {
+  duration: 500,
+  easing: "cubic-bezier(0.45, 0, 0.2, 1)",
+};
+
+/** Whether an event survives the category / importance filters. */
+function passesFilter(
+  ev: TimelineEvent,
+  cats: readonly Category[],
+  minImp: number,
+): boolean {
+  if (ev.importance < minImp) return false;
+  if (cats.length === CATEGORIES.length) return true;
+  return (
+    cats.includes(ev.category) ||
+    (ev.secondary_category != null && cats.includes(ev.secondary_category))
+  );
+}
+
+/** Dots in flight after a filter change. */
+interface FilterShift {
+  /** Markers that just lost their place, kept where they were to shrink away. */
+  leaving: SceneMarker[];
+  /** Slugs that just arrived. */
+  entering: ReadonlySet<string>;
+  /** Per-slug start delay (ms) for either. */
+  delay: ReadonlyMap<string, number>;
+  /** Where every dot stood, and how big, before the change. */
+  from: ReadonlyMap<string, { x: number; y: number; r: number }>;
+  /** The terrain as it was, to fade out over the new one. */
+  terrain: { cat: Category; d: string }[] | null;
+}
 
 /* ------------------------------------------------------- text measurement */
 
@@ -269,16 +308,30 @@ export default function TheMap({
 
   /* ----------------------------------------------------------- filters */
 
-  const filtered = useMemo(() => {
-    return events.filter((ev) => {
-      if (ev.importance < minImp) return false;
-      if (cats.length === CATEGORIES.length) return true;
-      return (
-        cats.includes(ev.category) ||
-        (ev.secondary_category != null && cats.includes(ev.secondary_category))
-      );
-    });
-  }, [events, cats, minImp]);
+  const filtered = useMemo(
+    () => events.filter((ev) => passesFilter(ev, cats, minImp)),
+    [events, cats, minImp],
+  );
+
+  // What the map draws: an event whose picture failed to load is laid out
+  // and drawn as one without a picture (its category glyph, in the cloud).
+  // The detail panel keeps the original and judges its own cover. (These
+  // pictures only exist once the stage is measured on the client, so the
+  // error handler is always attached before the load can fail.)
+  const { missing, onPictureError } = usePictureFallback();
+  const drawn = useMemo(
+    () =>
+      missing.size === 0
+        ? filtered
+        : filtered.map((ev) =>
+            ev.image && missing.has(ev.slug) ? { ...ev, image: null } : ev,
+          ),
+    [filtered, missing],
+  );
+  const pictureProps = (slug: string, src: string) => ({
+    src,
+    onError: () => onPictureError(slug, src),
+  });
 
   // Shareable URL state.
   useEffect(() => {
@@ -289,7 +342,7 @@ export default function TheMap({
     else p.delete("min");
     if (mode !== "log") p.set("scale", mode);
     else p.delete("scale");
-    for (const k of ["lab", "photos", "lines", "terrain", "eras", "motion", "labels"])
+    for (const k of ["lab", "photos", "lines", "terrain", "eras", "motion", "labels", "fallback", "shift"])
       p.delete(k);
     for (const [k, v] of Object.entries(labQuery(lab))) p.set(k, v);
     const qs = p.toString();
@@ -767,7 +820,7 @@ export default function TheMap({
     let L = Math.max(2400, dims.h * 3);
     let sc = null as ReturnType<typeof layoutScene> | null;
     for (let i = 0; i < 9; i++) {
-      sc = layoutScene(filtered, {
+      sc = layoutScene(drawn, {
         mode: "log",
         s: L,
         w: dims.h,
@@ -786,7 +839,7 @@ export default function TheMap({
       L *= 1.3;
     }
     return sc && { scene: sc, L: Math.round(L) };
-  }, [vertical, filtered, mode, dims, measure]);
+  }, [vertical, drawn, mode, dims, measure]);
   const vSceneRef = useRef(vScene);
   vSceneRef.current = vScene;
   const vTerrain = useMemo(
@@ -851,7 +904,7 @@ export default function TheMap({
   const scene = useMemo(() => {
     if (vertical) return null;
     if (dims.w <= 0 || dims.h <= 0) return null;
-    return layoutScene(filtered, {
+    return layoutScene(drawn, {
       mode,
       s,
       w: dims.w,
@@ -865,7 +918,7 @@ export default function TheMap({
       measureUi: measure.ui,
       measureMono: measure.mono,
     });
-  }, [vertical, filtered, mode, s, dims, tier, selected, measure, lab, AXIS_H]);
+  }, [vertical, drawn, mode, s, dims, tier, selected, measure, lab, AXIS_H]);
   sceneRef.current = scene;
   // Zooming repacks the cloud: keep the vine on its portrait.
   useEffect(() => {
@@ -981,22 +1034,139 @@ export default function TheMap({
 
   const future = (u: number) => (playU !== null && u > playU) || undefined;
 
-  const toggleCat = useCallback((c: Category) => {
-    setCats((prev) =>
-      prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c],
+  // Filter changes are animated: dots that drop out shrink away where they
+  // stood, the survivors glide to their new places, and newcomers pop in.
+  const [shift, setShift] = useState<FilterShift | null>(null);
+  const shiftTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(shiftTimer.current), []);
+  const changeFilter = (nextCats: Category[], nextMin: number) => {
+    const stage = stageRef.current;
+    const cur = vertical ? vScene?.scene.markers : scene?.markers;
+    if (
+      stage &&
+      cur &&
+      lab.shift !== "off" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const stagger = lab.shift === "pop" ? SHIFT_STAGGER_MS : 0;
+      const had = new Set(cur.map((m) => m.ev.slug));
+      const keep = new Set<string>();
+      const entering: string[] = [];
+      for (const ev of events) {
+        if (!passesFilter(ev, nextCats, nextMin)) continue;
+        keep.add(ev.slug);
+        if (!had.has(ev.slug)) entering.push(ev.slug);
+      }
+      const leaving = cur
+        .filter((m) => !keep.has(m.ev.slug))
+        .sort((a, b) => a.u - b.u);
+      const delay = new Map<string, number>();
+      leaving.forEach((m, i) =>
+        delay.set(m.ev.slug, (i / leaving.length) * stagger),
+      );
+      // `events` is in date order, so arrivals sweep forward through time.
+      entering.forEach((slug, i) =>
+        delay.set(slug, (i / entering.length) * stagger),
+      );
+      const from = new Map(
+        cur.map((m) => [m.ev.slug, { x: m.x, y: m.y, r: m.r }] as const),
+      );
+      setShift({
+        leaving,
+        entering: new Set(entering),
+        delay,
+        from,
+        terrain: (vertical ? vTerrain : terrain) ?? null,
+      });
+      endMorph();
+      window.clearTimeout(shiftTimer.current);
+      shiftTimer.current = window.setTimeout(() => setShift(null), SHIFT_MS);
+    }
+    setCats(nextCats);
+    setMinImp(nextMin);
+  };
+  // The dots that stay are already at their new place and size in the DOM;
+  // play them there from where they were. Only translate and scale move, so
+  // the glide runs on the compositor — transitioning left/top/size instead
+  // re-lays-out and repaints every portrait on every frame, which stutters.
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const now = vertical ? vScene?.scene.markers : scene?.markers;
+    if (!shift || !stage || !now) return;
+    const els = new Map<string, HTMLElement>();
+    stage
+      .querySelectorAll<HTMLElement>(".tm-mark")
+      .forEach((el) => els.set(el.dataset.slug ?? "", el));
+    const anims: Animation[] = [];
+    for (const m of now) {
+      const was = shift.from.get(m.ev.slug);
+      const el = els.get(m.ev.slug);
+      if (!was || !el) continue;
+      const dx = was.x - m.x;
+      const dy = was.y - m.y;
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5)
+        anims.push(
+          el.animate(
+            {
+              // the vertical layout draws the scene's x down the page
+              translate: [
+                vertical ? `${dy}px ${dx}px` : `${dx}px ${dy}px`,
+                "0px 0px",
+              ],
+            },
+            SHIFT_GLIDE,
+          ),
+        );
+      const k = was.r / m.r;
+      const dot = el.firstElementChild;
+      if (dot && Math.abs(k - 1) > 0.01)
+        anims.push(dot.animate({ scale: [String(k), "1"] }, SHIFT_GLIDE));
+    }
+    // Terrain: the old shape dissolves into the new one. (Morphing the
+    // paths would re-lay-out and repaint the whole stage on every frame.)
+    const old = stage.querySelector(".tm-terrain-old");
+    if (old) {
+      const fade = { duration: 500, easing: "ease-in-out" };
+      anims.push(old.animate({ opacity: [1, 0] }, { ...fade, fill: "forwards" }));
+      const fresh = stage.querySelector(".tm-terrain:not(.tm-terrain-old)");
+      if (fresh) anims.push(fresh.animate({ opacity: [0, 1] }, fade));
+    }
+    return () => anims.forEach((a) => a.cancel());
+    // Runs once per filter change, against the scene that change produced.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shift]);
+  const toggleCat = (c: Category) =>
+    changeFilter(
+      cats.includes(c) ? cats.filter((x) => x !== c) : [...cats, c],
+      minImp,
     );
-  }, []);
+  /** The scene's markers, then any still shrinking away after a filter change. */
+  const withLeaving = (markers: SceneMarker[]) => {
+    if (!shift || shift.leaving.length === 0) return markers;
+    const here = new Set(markers.map((m) => m.ev.slug));
+    return [...markers, ...shift.leaving.filter((m) => !here.has(m.ev.slug))];
+  };
 
   const allCatsOn = cats.length === CATEGORIES.length;
 
   /* ------------------------------------------------------------ render */
 
   const cloud = textless || vertical;
-  const markEl = (m: SceneMarker, left: number, top: number, below: boolean) => (
+  const markEl = (m: SceneMarker, left: number, top: number, below: boolean) => {
+    const phase = !shift
+      ? undefined
+      : shift.entering.has(m.ev.slug)
+        ? "in"
+        : shift.leaving.includes(m)
+          ? "out"
+          : undefined;
+    return (
                 <button
                   key={m.ev.slug}
                   className="tm-mark"
                   data-slug={m.ev.slug}
+                  data-shift={phase}
+                  tabIndex={phase === "out" ? -1 : undefined}
                   data-imp={m.ev.importance}
                   data-future={future(m.u)}
                   data-photo={m.photo || undefined}
@@ -1008,6 +1178,9 @@ export default function TheMap({
                       top,
                       "--c": `var(--tm-cat-${m.ev.category})`,
                       "--r": `${m.r * 2}px`,
+                      "--sd": phase
+                        ? `${Math.round(shift?.delay.get(m.ev.slug) ?? 0)}ms`
+                        : undefined,
                     } as CSSProperties
                   }
                   onClick={() => guardedSelect(m.ev.slug)}
@@ -1021,7 +1194,10 @@ export default function TheMap({
                   <span className="tm-dot" aria-hidden>
                     {m.photo && m.ev.image && (
                       <img
-                        src={thumbUrl(m.ev.image.url, m.r > 30 ? 250 : 120)}
+                        {...pictureProps(
+                          m.ev.slug,
+                          pictureSrc(m.ev.image, m.r > 30 ? 250 : 120),
+                        )}
                         alt=""
                         decoding="async"
                         draggable={false}
@@ -1049,7 +1225,8 @@ export default function TheMap({
                     <i>{fmtEventDate(m.ev)}</i>
                   </span>
                 </button>
-  );
+    );
+  };
 
 
   return (
@@ -1155,7 +1332,7 @@ export default function TheMap({
             <button
               className="tm-chip tm-chip-action"
               title="Show all categories"
-              onClick={() => setCats([...CATEGORIES])}
+              onClick={() => changeFilter([...CATEGORIES], minImp)}
             >
               All
             </button>
@@ -1164,7 +1341,7 @@ export default function TheMap({
             <button
               className="tm-chip tm-chip-action"
               title="Hide all categories"
-              onClick={() => setCats([])}
+              onClick={() => changeFilter([], minImp)}
             >
               Clear
             </button>
@@ -1184,7 +1361,7 @@ export default function TheMap({
                 key={n}
                 aria-pressed={minImp === n}
                 aria-label={`Show importance ${n} and above`}
-                onClick={() => setMinImp(n)}
+                onClick={() => changeFilter(cats, n)}
               >
                 {n}
               </button>
@@ -1236,6 +1413,7 @@ export default function TheMap({
         data-textless={cloud || undefined}
         data-vertical={vertical || undefined}
         data-fallback={lab.fallback}
+        data-shift-style={lab.shift}
         data-playing={playing || undefined}
         ref={stageRef}
         tabIndex={0}
@@ -1292,6 +1470,24 @@ export default function TheMap({
                     </g>
                   </svg>
                 )}
+                {shift?.terrain && (
+                  <svg
+                    className="tm-terrain tm-terrain-old"
+                    width={dims.w}
+                    height={vScene.L}
+                    aria-hidden
+                  >
+                    <g transform="matrix(0 1 1 0 0 0)">
+                      {shift.terrain.map((l) => (
+                        <path
+                          key={l.cat}
+                          d={l.d}
+                          style={{ "--c": `var(--tm-cat-${l.cat})` } as CSSProperties}
+                        />
+                      ))}
+                    </g>
+                  </svg>
+                )}
                 <div
                   className="tm-vaxis"
                   style={{ left: vScene.scene.axisY }}
@@ -1315,7 +1511,9 @@ export default function TheMap({
                     {t.label}
                   </span>
                 ))}
-                {vScene.scene.markers.map((m) => markEl(m, m.y, m.x, false))}
+                {withLeaving(vScene.scene.markers).map((m) =>
+                  markEl(m, m.y, m.x, false),
+                )}
               </div>
             </div>
             <div className="tm-vera" ref={vEraRef} aria-hidden />
@@ -1387,6 +1585,22 @@ export default function TheMap({
                 }
               >
                 {terrain.map((l) => (
+                  <path
+                    key={l.cat}
+                    d={l.d}
+                    style={{ "--c": `var(--tm-cat-${l.cat})` } as CSSProperties}
+                  />
+                ))}
+              </svg>
+            )}
+            {shift?.terrain && (
+              <svg
+                className="tm-terrain tm-terrain-old"
+                width={dims.w}
+                height={dims.h}
+                aria-hidden
+              >
+                {shift.terrain.map((l) => (
                   <path
                     key={l.cat}
                     d={l.d}
@@ -1474,7 +1688,7 @@ export default function TheMap({
                 >
                   <span className="tm-plate-frame">
                     <img
-                      src={thumbUrl(p.image.url, 330)}
+                      {...pictureProps(p.slug, pictureSrc(p.image, 330))}
                       alt=""
                       loading="lazy"
                       draggable={false}
@@ -1488,7 +1702,7 @@ export default function TheMap({
               ))}
 
               {/* markers */}
-              {scene.markers.map((m) =>
+              {withLeaving(scene.markers).map((m) =>
                 markEl(m, m.x, m.y, m.y <= scene.axisY),
               )}
 
@@ -1532,7 +1746,10 @@ export default function TheMap({
                         style={{ width: l.medal.d, height: l.medal.d }}
                       >
                         <img
-                          src={thumbUrl(l.medal.image.url, 250)}
+                          {...pictureProps(
+                            l.slug,
+                            pictureSrc(l.medal.image, 250),
+                          )}
                           alt=""
                           loading="lazy"
                           draggable={false}
